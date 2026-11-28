@@ -12,21 +12,21 @@ def glass(gid):
     ux, uy = dx / L, dy / L
     nx, ny = -uy, ux
     needles = []
-    n = 9
+    n = 12
     for i in range(n):
         t = 0.22 + 0.78 * i / (n - 1)
         px, py = x0 + dx * t, y0 + dy * t
-        ln = 4.2 - 1.6 * (i / (n - 1))
+        ln = 5.0 - 2.0 * (i / (n - 1))
         for side in (-1, 1):
             ex = px + ux * ln * 0.75 + side * nx * ln * 0.6
             ey = py + uy * ln * 0.75 + side * ny * ln * 0.6
             needles.append(f'<path d="M{px:.1f} {py:.1f} L{ex:.1f} {ey:.1f}"/>')
     tipx, tipy = x1 + ux * 2.2, y1 + uy * 2.2
     needles.append(f'<path d="M{x1} {y1} L{tipx:.1f} {tipy:.1f}"/>')
-    sprig = ('<g fill="none" stroke="#86c79a" stroke-width="1.5" stroke-linecap="round">'
-             f'<path d="M{x0} {y0} L{x1} {y1}" stroke="#6fb286" stroke-width="1.7"/>' + ''.join(needles) + '</g>')
+    sprig = ('<g fill="none" stroke="#2f7a45" stroke-width="1.05" stroke-linecap="round">'
+             f'<path d="M{x0} {y0} L{x1} {y1}" stroke="#245c36" stroke-width="1.5"/>' + ''.join(needles) + '</g>')
     return f'''<g>
-          <path d="M21.5 23 Q36 28 50.5 23 C50.5 35 44.5 41.5 36 41.5 C27.5 41.5 21.5 35 21.5 23 Z" fill="rgba(180,225,200,.20)"/>
+          <path d="M21.5 23 Q36 28 50.5 23 C50.5 35 44.5 41.5 36 41.5 C27.5 41.5 21.5 35 21.5 23 Z" fill="rgba(235,240,235,.16)"/>
           <path d="M19.5 17 C19 33 26.5 42.5 36 42.5 C45.5 42.5 53 33 52.5 17" fill="none" stroke="{g}" stroke-width="2.2" stroke-linecap="round"/>
           <ellipse cx="36" cy="17" rx="16.5" ry="3.6" fill="none" stroke="{g}" stroke-width="1.8"/>
           <rect x="34.9" y="42" width="2.2" height="15" rx="1" fill="{g}"/>
