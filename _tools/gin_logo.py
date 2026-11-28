@@ -5,26 +5,28 @@ P = 'C:/wk/Gin-Factory/index.html'
 
 def glass(gid):
     g = f'url(#{gid})'
-    # rosemary sprig: stem from inside the glass up past the rim
-    x0, y0, x1, y1 = 39, 30, 48.5, 12
-    dx, dy = x1 - x0, y1 - y0
-    L = math.hypot(dx, dy)
-    ux, uy = dx / L, dy / L
-    nx, ny = -uy, ux
-    needles = []
-    n = 12
+    # rosemary sprig: gebogener Holzstiel, viele schmale Nadelblaetter paarweise nach oben
+    P0, P1, P2 = (38.5, 33.5), (43.5, 24.0), (47.5, 10.5)
+    def bez(t):
+        x = (1-t)**2*P0[0] + 2*(1-t)*t*P1[0] + t*t*P2[0]
+        y = (1-t)**2*P0[1] + 2*(1-t)*t*P1[1] + t*t*P2[1]
+        dx = 2*(1-t)*(P1[0]-P0[0]) + 2*t*(P2[0]-P1[0]); dy = 2*(1-t)*(P1[1]-P0[1]) + 2*t*(P2[1]-P1[1])
+        return x, y, math.degrees(math.atan2(dy, dx))
+    leaves = []
+    n = 11
     for i in range(n):
-        t = 0.22 + 0.78 * i / (n - 1)
-        px, py = x0 + dx * t, y0 + dy * t
-        ln = 5.0 - 2.0 * (i / (n - 1))
-        for side in (-1, 1):
-            ex = px + ux * ln * 0.75 + side * nx * ln * 0.6
-            ey = py + uy * ln * 0.75 + side * ny * ln * 0.6
-            needles.append(f'<path d="M{px:.1f} {py:.1f} L{ex:.1f} {ey:.1f}"/>')
-    tipx, tipy = x1 + ux * 2.2, y1 + uy * 2.2
-    needles.append(f'<path d="M{x1} {y1} L{tipx:.1f} {tipy:.1f}"/>')
-    sprig = ('<g fill="none" stroke="#2f7a45" stroke-width="1.05" stroke-linecap="round">'
-             f'<path d="M{x0} {y0} L{x1} {y1}" stroke="#245c36" stroke-width="1.5"/>' + ''.join(needles) + '</g>')
+        t = 0.16 + 0.84 * i / (n - 1)
+        x, y, ang = bez(t)
+        ln = 5.2 - 2.2 * (i / (n - 1))          # Blaetter zur Spitze hin kuerzer
+        for side, col in ((-1, '#2f7a45'), (1, '#256a3b')):
+            a2 = ang + side * 38 + (3 if i % 2 else -3)
+            r = math.radians(a2)
+            cx, cy = x + math.cos(r) * ln / 2, y + math.sin(r) * ln / 2
+            leaves.append(f'<ellipse cx="{cx:.2f}" cy="{cy:.2f}" rx="{ln/2:.2f}" ry="0.46" transform="rotate({a2:.1f} {cx:.2f} {cy:.2f})" fill="{col}"/>')
+    x, y, ang = bez(1.0)
+    r = math.radians(ang)
+    leaves.append(f'<ellipse cx="{x + math.cos(r)*1.3:.2f}" cy="{y + math.sin(r)*1.3:.2f}" rx="1.4" ry="0.6" transform="rotate({ang:.1f} {x + math.cos(r)*1.3:.2f} {y + math.sin(r)*1.3:.2f})" fill="#2f7a45"/>')
+    sprig = (f'<path d="M{P0[0]} {P0[1]} Q{P1[0]} {P1[1]} {P2[0]} {P2[1]}" fill="none" stroke="#5a4326" stroke-width="1.1" stroke-linecap="round"/>' + ''.join(leaves))
     return f'''<g>
           <path d="M21.5 23 Q36 28 50.5 23 C50.5 35 44.5 41.5 36 41.5 C27.5 41.5 21.5 35 21.5 23 Z" fill="rgba(235,240,235,.16)"/>
           <path d="M19.5 17 C19 33 26.5 42.5 36 42.5 C45.5 42.5 53 33 52.5 17" fill="none" stroke="{g}" stroke-width="2.2" stroke-linecap="round"/>
