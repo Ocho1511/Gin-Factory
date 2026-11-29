@@ -300,6 +300,9 @@ input::placeholder, textarea::placeholder { color: #9a8893; opacity: 1; }
   transition: background .2s;
 }
 .wine-card:active { background: var(--card-hover); }
+.wine-card { content-visibility: auto; contain-intrinsic-size: auto 260px; }
+.wine-row { content-visibility: auto; contain-intrinsic-size: auto 58px; }
+.hist-entry { content-visibility: auto; contain-intrinsic-size: auto 64px; }
 @keyframes wineFlash {
   0%, 100% { box-shadow: none; border-color: var(--border); }
   50% { box-shadow: 0 0 12px rgba(28,154,141,.6); border-color: #1c9a8d; }
@@ -4017,7 +4020,6 @@ de: {
   tonic_bulk_done: "{n} Zuordnung(en) gespeichert ✓",
   tonic_bulk_none: "Alle Gins haben schon ein Tonic",
   l_abv: "Alkoholgehalt (% vol.)",
-  loc_none: "– noch kein Lagerplatz (später) –",
   loc_required: "Bitte einen Lagerplatz wählen (Regal, Ebene, Platz).",
   rack_need_hint: "Es gibt noch keinen freien Lagerplatz. Jetzt unter Setup ein Regal anlegen? (Die aktuelle Eingabe geht dabei verloren.)",
   loc_choose: "– Regal wählen –",
@@ -4027,8 +4029,6 @@ de: {
   l_fill: "Füllstand (falls angebrochen)",
   fill_hint: "1 = voll · 0,5 = halb · 0,25 = ein Viertel",
   fill_required: "Bitte den Füllstand angeben (1 = voll, 0,5 = halb).",
-  fill_full: "ungeöffnet (voll)",
-  fill_pct: "ca. {n} %",
   fill_ask: "Ist die Flasche noch ungeöffnet (voll)? OK = ja · Abbrechen = Füllstand jetzt angeben",
   fill_prompt: "Wie voll ist die Flasche ungefähr (in %)?",
   store_ask: "„{name}“ gespeichert ({n} Flasche(n) ohne Lagerplatz). OK = jetzt im Regal einlagern · Abbrechen = später",
@@ -4410,7 +4410,6 @@ de: {
   tast_delete: "Probe löschen",
   tast_delete_confirm: "Diese Gin-Probe wirklich löschen? Bereits angelegte Historie-Einträge bleiben erhalten.",
   tast_back: "Zurück",
-  tast_hist_note: "Gin-Probe „{t}“ · Ø {a} von {n} Gästen",
   occ_tasting: "Gin-Probe",
   cur_huf: "Ungarischer Forint",
   cur_czk: "Tschechische Krone",
@@ -4447,7 +4446,6 @@ de: {
   rack_clear_done: "„{name}“ geleert – {n} Flaschen sind jetzt nicht eingelagert.",
   rack_clear_empty: "„{name}“ ist bereits leer.",
   store_done: "✓ {name}: alle Flaschen eingelagert",
-  rack_ph_cap: "Flaschen/Platz",
   rack_levels_title: "Ebenen: Name und Flaschen pro Platz",
   rack_level_name: "Name",
   rack_delete: "Gin löschen",
@@ -4749,7 +4747,6 @@ en: {
   tonic_bulk_done: "{n} pairing(s) saved ✓",
   tonic_bulk_none: "All gins already have a tonic",
   l_abv: "ABV (% vol.)",
-  loc_none: "– no storage place yet (later) –",
   loc_required: "Please choose a storage place (rack, level, slot).",
   rack_need_hint: "There is no free storage place yet. Create a rack under Setup now? (The current entry will be lost.)",
   loc_choose: "– Choose rack –",
@@ -4759,8 +4756,6 @@ en: {
   l_fill: "Fill level (if opened)",
   fill_hint: "1 = full · 0.5 = half · 0.25 = a quarter",
   fill_required: "Please enter the fill level (1 = full, 0.5 = half).",
-  fill_full: "sealed (full)",
-  fill_pct: "about {n} %",
   fill_ask: "Is the bottle still sealed (full)? OK = yes · Cancel = enter the fill level now",
   fill_prompt: "About how full is the bottle (in %)?",
   store_ask: "“{name}” saved ({n} bottle(s) without a storage place). OK = store on a shelf now · Cancel = later",
@@ -5142,7 +5137,6 @@ en: {
   tast_delete: "Delete tasting",
   tast_delete_confirm: "Really delete this tasting? History entries already created are kept.",
   tast_back: "Back",
-  tast_hist_note: "Tasting “{t}” · avg {a} from {n} guests",
   occ_tasting: "Tasting",
   cur_huf: "Hungarian Forint",
   cur_czk: "Czech Koruna",
@@ -5179,7 +5173,6 @@ en: {
   rack_clear_done: "“{name}” emptied – {n} bottles are now not stored.",
   rack_clear_empty: "“{name}” is already empty.",
   store_done: "✓ {name}: all bottles stored",
-  rack_ph_cap: "Bottles/slot",
   rack_levels_title: "Levels: name and bottles per slot",
   rack_level_name: "Name",
   rack_delete: "Delete gin",
@@ -5481,7 +5474,6 @@ es: {
   tonic_bulk_done: "{n} combinación(es) guardada(s) ✓",
   tonic_bulk_none: "Todas las ginebras ya tienen tónica",
   l_abv: "ABV (% vol.)",
-  loc_none: "– aún sin ubicación (más tarde) –",
   loc_required: "Elige un lugar de almacenamiento (estante, nivel, hueco).",
   rack_need_hint: "Aún no hay ningún lugar libre. ¿Crear ahora un estante en Ajustes? (Se perderá lo introducido.)",
   loc_choose: "– Elegir estante –",
@@ -5491,8 +5483,6 @@ es: {
   l_fill: "Nivel de llenado (si está abierta)",
   fill_hint: "1 = llena · 0,5 = a la mitad · 0,25 = un cuarto",
   fill_required: "Indica el nivel de llenado (1 = llena, 0,5 = a la mitad).",
-  fill_full: "sin abrir (llena)",
-  fill_pct: "aprox. {n} %",
   fill_ask: "¿La botella sigue sin abrir (llena)? Aceptar = sí · Cancelar = indicar el nivel de llenado ahora",
   fill_prompt: "¿Cuánto llena está la botella aproximadamente (en %)?",
   store_ask: "“{name}” guardado ({n} botella(s) sin lugar de almacenamiento). Aceptar = guardar ahora en un estante · Cancelar = más tarde",
@@ -5874,7 +5864,6 @@ es: {
   tast_delete: "Eliminar cata",
   tast_delete_confirm: "¿Seguro que quieres eliminar esta cata de ginebra? Las entradas del historial ya creadas se conservan.",
   tast_back: "Atrás",
-  tast_hist_note: "Cata de ginebra «{t}» · Ø {a} de {n} invitados",
   occ_tasting: "Cata de ginebra",
   cur_huf: "Forinto húngaro",
   cur_czk: "Corona checa",
@@ -5911,7 +5900,6 @@ es: {
   rack_clear_done: "Estante «{name}» vaciado – {n} botellas están ahora sin almacenar.",
   rack_clear_empty: "El estante «{name}» ya está vacío.",
   store_done: "✓ {name}: todas las botellas colocadas",
-  rack_ph_cap: "Botellas/hueco",
   rack_levels_title: "Niveles: nombre y botellas por hueco",
   rack_level_name: "Nombre",
   rack_delete: "Eliminar ginebra",
@@ -6213,7 +6201,6 @@ sv: {
   tonic_bulk_done: "{n} par sparade ✓",
   tonic_bulk_none: "Alla gin har redan en tonic",
   l_abv: "ABV (% vol.)",
-  loc_none: "– ingen lagringsplats ännu (senare) –",
   loc_required: "Välj en förvaringsplats (hylla, nivå, plats).",
   rack_need_hint: "Det finns ingen ledig förvaringsplats än. Skapa en hylla under Inställningar nu? (Det du fyllt i går förlorat.)",
   loc_choose: "– Välj hylla –",
@@ -6223,8 +6210,6 @@ sv: {
   l_fill: "Fyllnadsnivå (om öppnad)",
   fill_hint: "1 = full · 0,5 = halv · 0,25 = en fjärdedel",
   fill_required: "Ange fyllnadsnivån (1 = full, 0,5 = halv).",
-  fill_full: "oöppnad (full)",
-  fill_pct: "ca {n} %",
   fill_ask: "Är flaskan fortfarande oöppnad (full)? OK = ja · Avbryt = ange fyllnadsnivå nu",
   fill_prompt: "Hur full är flaskan ungefär (i %)?",
   store_ask: "”{name}” sparad ({n} flaska/flaskor utan förvaringsplats). OK = lagra på en hylla nu · Avbryt = senare",
@@ -6606,7 +6591,6 @@ sv: {
   tast_delete: "Ta bort provning",
   tast_delete_confirm: "Vill du verkligen ta bort den här ginprovningen? Redan skapade poster i historiken finns kvar.",
   tast_back: "Tillbaka",
-  tast_hist_note: "Ginprovning ”{t}” · Ø {a} från {n} gäster",
   occ_tasting: "Ginprovning",
   cur_huf: "Ungersk forint",
   cur_czk: "Tjeckisk krona",
@@ -6643,7 +6627,6 @@ sv: {
   rack_clear_done: "”{name}” har tömts – {n} flaskor är nu inte inlagrade.",
   rack_clear_empty: "”{name}” är redan tom.",
   store_done: "✓ {name}: alla flaskor placerade",
-  rack_ph_cap: "Flaskor/plats",
   rack_levels_title: "Hyllor: namn och flaskor per plats",
   rack_level_name: "Namn",
   rack_delete: "Ta bort gin",
@@ -6945,7 +6928,6 @@ da: {
   tonic_bulk_done: "{n} par gemt ✓",
   tonic_bulk_none: "Alle gin har allerede en tonic",
   l_abv: "ABV (% vol.)",
-  loc_none: "– endnu ingen lagerplads (senere) –",
   loc_required: "Vælg en opbevaringsplads (reol, niveau, plads).",
   rack_need_hint: "Der er endnu ingen ledig opbevaringsplads. Opret en reol under Indstillinger nu? (Det indtastede går tabt.)",
   loc_choose: "– Vælg reol –",
@@ -6955,8 +6937,6 @@ da: {
   l_fill: "Fyldningsgrad (hvis åbnet)",
   fill_hint: "1 = fuld · 0,5 = halv · 0,25 = en fjerdedel",
   fill_required: "Angiv fyldningsgraden (1 = fuld, 0,5 = halv).",
-  fill_full: "uåbnet (fuld)",
-  fill_pct: "ca. {n} %",
   fill_ask: "Er flasken stadig uåbnet (fuld)? OK = ja · Annuller = angiv fyldningsgrad nu",
   fill_prompt: "Hvor fyldt er flasken omtrent (i %)?",
   store_ask: "“{name}” gemt ({n} flaske(r) uden opbevaringsplads). OK = læg på en hylde nu · Annuller = senere",
@@ -7338,7 +7318,6 @@ da: {
   tast_delete: "Slet smagning",
   tast_delete_confirm: "Vil du virkelig slette denne ginsmagning? Allerede oprettede historikposter bevares.",
   tast_back: "Tilbage",
-  tast_hist_note: "Ginsmagning »{t}« · Ø {a} fra {n} gæster",
   occ_tasting: "Ginsmagning",
   cur_huf: "Ungarsk forint",
   cur_czk: "Tjekkisk koruna",
@@ -7375,7 +7354,6 @@ da: {
   rack_clear_done: "»{name}« er tømt – {n} flasker er nu ikke lagret.",
   rack_clear_empty: "»{name}« er allerede tom.",
   store_done: "✓ {name}: alle flasker placeret",
-  rack_ph_cap: "Flasker/plads",
   rack_levels_title: "Hylder: navn og flasker pr. plads",
   rack_level_name: "Navn",
   rack_delete: "Slet gin",
@@ -7677,7 +7655,6 @@ fi: {
   tonic_bulk_done: "{n} paria tallennettu ✓",
   tonic_bulk_none: "Kaikilla gineillä on jo tonic",
   l_abv: "ABV (% vol.)",
-  loc_none: "– ei vielä säilytyspaikkaa (myöhemmin) –",
   loc_required: "Valitse säilytyspaikka (hylly, taso, paikka).",
   rack_need_hint: "Vapaata säilytyspaikkaa ei vielä ole. Luodaanko hylly nyt Asetuksissa? (Nykyiset tiedot menetetään.)",
   loc_choose: "– Valitse hylly –",
@@ -7687,8 +7664,6 @@ fi: {
   l_fill: "Täyttöaste (jos avattu)",
   fill_hint: "1 = täynnä · 0,5 = puolillaan · 0,25 = neljännes",
   fill_required: "Anna täyttöaste (1 = täynnä, 0,5 = puolillaan).",
-  fill_full: "avaamaton (täysi)",
-  fill_pct: "noin {n} %",
   fill_ask: "Onko pullo vielä avaamaton (täysi)? OK = kyllä · Peruuta = anna täyttöaste nyt",
   fill_prompt: "Kuinka täynnä pullo on likimain (%)?",
   store_ask: "”{name}” tallennettu ({n} pulloa ilman säilytyspaikkaa). OK = tallenna hyllylle nyt · Peruuta = myöhemmin",
@@ -8070,7 +8045,6 @@ fi: {
   tast_delete: "Poista tasting",
   tast_delete_confirm: "Poistetaanko tämä ginitasting varmasti? Jo luodut historiamerkinnät säilyvät.",
   tast_back: "Takaisin",
-  tast_hist_note: "Ginitasting ”{t}” · Ø {a}, {n} vierasta",
   occ_tasting: "Ginitasting",
   cur_huf: "Unkarin forintti",
   cur_czk: "Tšekin koruna",
@@ -8107,7 +8081,6 @@ fi: {
   rack_clear_done: "”{name}” tyhjennetty – {n} pulloa ei ole nyt varastoitu.",
   rack_clear_empty: "”{name}” on jo tyhjä.",
   store_done: "✓ {name}: kaikki pullot sijoitettu",
-  rack_ph_cap: "Pulloa/paikka",
   rack_levels_title: "Tasot: nimi ja pulloja per paikka",
   rack_level_name: "Nimi",
   rack_delete: "Poista gin",
@@ -8409,7 +8382,6 @@ ru: {
   tonic_bulk_done: "Сохранено пар: {n} ✓",
   tonic_bulk_none: "У всех джинов уже есть тоник",
   l_abv: "ABV (% vol.)",
-  loc_none: "– место хранения пока не выбрано (позже) –",
   loc_required: "Выберите место хранения (стеллаж, ярус, место).",
   rack_need_hint: "Свободного места хранения пока нет. Создать стеллаж в настройках сейчас? (Введённые данные будут потеряны.)",
   loc_choose: "– Выбрать стеллаж –",
@@ -8419,8 +8391,6 @@ ru: {
   l_fill: "Уровень наполнения (если открыта)",
   fill_hint: "1 = полная · 0,5 = наполовину · 0,25 = четверть",
   fill_required: "Укажите уровень наполнения (1 = полная, 0,5 = наполовину).",
-  fill_full: "не открыта (полная)",
-  fill_pct: "прибл. {n} %",
   fill_ask: "Бутылка ещё не открыта (полная)? OK = да · Отмена = указать уровень наполнения сейчас",
   fill_prompt: "Насколько примерно полна бутылка (в %)?",
   store_ask: "«{name}» сохранено ({n} бутылок без места хранения). OK = поместить на полку сейчас · Отмена = позже",
@@ -8802,7 +8772,6 @@ ru: {
   tast_delete: "Удалить дегустацию",
   tast_delete_confirm: "Действительно удалить эту дегустацию джина? Уже созданные записи в истории сохранятся.",
   tast_back: "Назад",
-  tast_hist_note: "Дегустация джина «{t}» · Ø {a} от гостей: {n}",
   occ_tasting: "Дегустация джина",
   cur_huf: "Венгерский форинт",
   cur_czk: "Чешская крона",
@@ -8839,7 +8808,6 @@ ru: {
   rack_clear_done: "Стеллаж «{name}» очищен – {n} бутылок теперь не размещены.",
   rack_clear_empty: "Стеллаж «{name}» уже пуст.",
   store_done: "✓ {name}: все бутылки размещены",
-  rack_ph_cap: "Бутылок/место",
   rack_levels_title: "Ярусы: название и бутылок на место",
   rack_level_name: "Название",
   rack_delete: "Удалить джин",
@@ -9141,7 +9109,6 @@ it: {
   tonic_bulk_done: "{n} abbinamenti salvati ✓",
   tonic_bulk_none: "Tutti i gin hanno già una tonica",
   l_abv: "ABV (% vol.)",
-  loc_none: "– ancora nessuna posizione (più tardi) –",
   loc_required: "Scegli un posto di conservazione (scaffale, ripiano, posto).",
   rack_need_hint: "Non c'è ancora un posto libero. Creare ora uno scaffale in Impostazioni? (I dati inseriti andranno persi.)",
   loc_choose: "– Scegli scaffale –",
@@ -9151,8 +9118,6 @@ it: {
   l_fill: "Livello di riempimento (se aperta)",
   fill_hint: "1 = piena · 0,5 = metà · 0,25 = un quarto",
   fill_required: "Indica il livello di riempimento (1 = piena, 0,5 = metà).",
-  fill_full: "non aperta (piena)",
-  fill_pct: "circa {n} %",
   fill_ask: "La bottiglia è ancora chiusa (piena)? OK = sì · Annulla = indica ora il livello di riempimento",
   fill_prompt: "Quanto è piena la bottiglia circa (in %)?",
   store_ask: "“{name}” salvato ({n} bottiglia/e senza posto di conservazione). OK = riponi ora su uno scaffale · Annulla = più tardi",
@@ -9534,7 +9499,6 @@ it: {
   tast_delete: "Elimina degustazione",
   tast_delete_confirm: "Vuoi davvero eliminare questa degustazione di gin? Le voci della cronologia già create vengono mantenute.",
   tast_back: "Indietro",
-  tast_hist_note: "Degustazione di gin «{t}» · Ø {a} da {n} ospiti",
   occ_tasting: "Degustazione di gin",
   cur_huf: "Fiorino ungherese",
   cur_czk: "Corona ceca",
@@ -9571,7 +9535,6 @@ it: {
   rack_clear_done: "«{name}» svuotato – {n} bottiglie ora non sono riposte.",
   rack_clear_empty: "«{name}» è già vuoto.",
   store_done: "✓ {name}: tutte le bottiglie riposte",
-  rack_ph_cap: "Bottiglie/posto",
   rack_levels_title: "Ripiani: nome e bottiglie per posto",
   rack_level_name: "Nome",
   rack_delete: "Elimina gin",
@@ -9873,7 +9836,6 @@ fr: {
   tonic_bulk_done: "{n} association(s) enregistrée(s) ✓",
   tonic_bulk_none: "Tous les gins ont déjà un tonic",
   l_abv: "ABV (% vol.)",
-  loc_none: "– pas encore d'emplacement (plus tard) –",
   loc_required: "Choisissez un emplacement (étagère, niveau, place).",
   rack_need_hint: "Il n'y a pas encore d'emplacement libre. Créer maintenant une étagère dans Réglages ? (La saisie en cours sera perdue.)",
   loc_choose: "– Choisir une étagère –",
@@ -9883,8 +9845,6 @@ fr: {
   l_fill: "Niveau de remplissage (si ouverte)",
   fill_hint: "1 = pleine · 0,5 = à moitié · 0,25 = un quart",
   fill_required: "Indiquez le niveau de remplissage (1 = pleine, 0,5 = à moitié).",
-  fill_full: "non ouverte (pleine)",
-  fill_pct: "env. {n} %",
   fill_ask: "La bouteille est-elle encore fermée (pleine) ? OK = oui · Annuler = indiquer le niveau de remplissage maintenant",
   fill_prompt: "Quel est à peu près le niveau de remplissage de la bouteille (en %) ?",
   store_ask: "« {name} » enregistré ({n} bouteille(s) sans emplacement de stockage). OK = ranger maintenant sur une étagère · Annuler = plus tard",
@@ -10266,7 +10226,6 @@ fr: {
   tast_delete: "Supprimer la dégustation",
   tast_delete_confirm: "Vraiment supprimer cette dégustation de gin ? Les entrées d'historique déjà créées sont conservées.",
   tast_back: "Retour",
-  tast_hist_note: "Dégustation de gin « {t} » · Ø {a} de {n} invités",
   occ_tasting: "Dégustation de gin",
   cur_huf: "Forint hongrois",
   cur_czk: "Couronne tchèque",
@@ -10303,7 +10262,6 @@ fr: {
   rack_clear_done: "Étagère « {name} » vidée – {n} bouteilles ne sont plus stockées.",
   rack_clear_empty: "L’étagère « {name} » est déjà vide.",
   store_done: "✓ {name} : toutes les bouteilles rangées",
-  rack_ph_cap: "Bouteilles/empl.",
   rack_levels_title: "Niveaux : nom et bouteilles par emplacement",
   rack_level_name: "Nom",
   rack_delete: "Supprimer le gin",
@@ -10605,7 +10563,6 @@ pl: {
   tonic_bulk_done: "Zapisano par: {n} ✓",
   tonic_bulk_none: "Wszystkie giny mają już tonik",
   l_abv: "ABV (% vol.)",
-  loc_none: "– jeszcze brak miejsca przechowywania (później) –",
   loc_required: "Wybierz miejsce przechowywania (regał, poziom, miejsce).",
   rack_need_hint: "Nie ma jeszcze wolnego miejsca. Utworzyć teraz regał w Ustawieniach? (Wprowadzone dane zostaną utracone.)",
   loc_choose: "– Wybierz regał –",
@@ -10615,8 +10572,6 @@ pl: {
   l_fill: "Poziom napełnienia (jeśli otwarta)",
   fill_hint: "1 = pełna · 0,5 = pół · 0,25 = ćwierć",
   fill_required: "Podaj poziom napełnienia (1 = pełna, 0,5 = pół).",
-  fill_full: "nieotwarta (pełna)",
-  fill_pct: "ok. {n} %",
   fill_ask: "Czy butelka jest nadal nieotwarta (pełna)? OK = tak · Anuluj = podaj poziom napełnienia teraz",
   fill_prompt: "Jak pełna jest mniej więcej butelka (w %)?",
   store_ask: "„{name}” zapisano ({n} butelek bez miejsca przechowywania). OK = odłóż teraz na półkę · Anuluj = później",
@@ -10998,7 +10953,6 @@ pl: {
   tast_delete: "Usuń degustację",
   tast_delete_confirm: "Na pewno usunąć tę degustację ginu? Już utworzone wpisy w historii zostaną zachowane.",
   tast_back: "Wstecz",
-  tast_hist_note: "Degustacja ginu „{t}” · Ø {a} od {n} gości",
   occ_tasting: "Degustacja ginu",
   cur_huf: "Forint węgierski",
   cur_czk: "Korona czeska",
@@ -11035,7 +10989,6 @@ pl: {
   rack_clear_done: "Regał „{name}” opróżniony – {n} butelek ma teraz status „nieprzechowywane”.",
   rack_clear_empty: "Regał „{name}” jest już pusty.",
   store_done: "✓ {name}: wszystkie butelki ułożone",
-  rack_ph_cap: "Butelek/miejsce",
   rack_levels_title: "Poziomy: nazwa i butelek na miejsce",
   rack_level_name: "Nazwa",
   rack_delete: "Usuń gin",
@@ -11337,7 +11290,6 @@ hu: {
   tonic_bulk_done: "{n} párosítás mentve ✓",
   tonic_bulk_none: "Minden ginhez van már tonik",
   l_abv: "ABV (% vol.)",
-  loc_none: "– még nincs tárolóhely (később) –",
   loc_required: "Válassz tárolóhelyet (polc, szint, hely).",
   rack_need_hint: "Még nincs szabad tárolóhely. Létrehozol most egy polcot a Beállításokban? (A megadott adatok elvesznek.)",
   loc_choose: "– Polc választása –",
@@ -11347,8 +11299,6 @@ hu: {
   l_fill: "Töltöttségi szint (ha bontott)",
   fill_hint: "1 = tele · 0,5 = fél · 0,25 = negyed",
   fill_required: "Add meg a töltöttségi szintet (1 = tele, 0,5 = fél).",
-  fill_full: "bontatlan (tele)",
-  fill_pct: "kb. {n} %",
   fill_ask: "Az üveg még bontatlan (tele)? OK = igen · Mégse = töltöttségi szint megadása most",
   fill_prompt: "Körülbelül mennyire tele van az üveg (%-ban)?",
   store_ask: "„{name}” elmentve ({n} palack tárolóhely nélkül). OK = tárolás most polcra · Mégse = később",
@@ -11730,7 +11680,6 @@ hu: {
   tast_delete: "Kóstoló törlése",
   tast_delete_confirm: "Biztosan törlöd ezt a ginkóstolót? A már létrehozott naplóbejegyzések megmaradnak.",
   tast_back: "Vissza",
-  tast_hist_note: "Ginkóstoló „{t}” · Ø {a}, {n} vendégtől",
   occ_tasting: "Ginkóstoló",
   cur_huf: "Magyar forint",
   cur_czk: "Cseh korona",
@@ -11767,7 +11716,6 @@ hu: {
   rack_clear_done: "A(z) „{name}” állvány kiürítve – {n} palack most nincs tárolva.",
   rack_clear_empty: "A(z) „{name}” állvány már üres.",
   store_done: "✓ {name}: minden üveg elhelyezve",
-  rack_ph_cap: "Üveg/hely",
   rack_levels_title: "Szintek: név és üveg helyenként",
   rack_level_name: "Név",
   rack_delete: "Gin törlése",
@@ -12069,7 +12017,6 @@ cs: {
   tonic_bulk_done: "Uloženo dvojic: {n} ✓",
   tonic_bulk_none: "Všechny giny už mají tonik",
   l_abv: "ABV (% vol.)",
-  loc_none: "– zatím bez místa uložení (později) –",
   loc_required: "Vyberte místo uložení (regál, patro, místo).",
   rack_need_hint: "Zatím není žádné volné místo. Vytvořit nyní regál v Nastavení? (Zadané údaje se ztratí.)",
   loc_choose: "– Vybrat regál –",
@@ -12079,8 +12026,6 @@ cs: {
   l_fill: "Úroveň naplnění (pokud otevřená)",
   fill_hint: "1 = plná · 0,5 = půl · 0,25 = čtvrtina",
   fill_required: "Zadejte stav naplnění (1 = plná, 0,5 = půl).",
-  fill_full: "neotevřená (plná)",
-  fill_pct: "cca {n} %",
   fill_ask: "Je láhev stále neotevřená (plná)? OK = ano · Zrušit = zadat úroveň naplnění nyní",
   fill_prompt: "Jak je láhev přibližně plná (v %)?",
   store_ask: "„{name}“ uloženo ({n} lahví bez místa uložení). OK = uložit nyní do regálu · Zrušit = později",
@@ -12462,7 +12407,6 @@ cs: {
   tast_delete: "Smazat degustaci",
   tast_delete_confirm: "Opravdu smazat tuto degustaci ginu? Již vytvořené záznamy v historii zůstanou zachovány.",
   tast_back: "Zpět",
-  tast_hist_note: "Degustace ginu „{t}“ · Ø {a} od {n} hostů",
   occ_tasting: "Degustace ginu",
   cur_huf: "Maďarský forint",
   cur_czk: "Česká koruna",
@@ -12499,7 +12443,6 @@ cs: {
   rack_clear_done: "Regál „{name}“ vyprázdněn – {n} lahví je nyní neuskladněných.",
   rack_clear_empty: "Regál „{name}“ je již prázdný.",
   store_done: "✓ {name}: všechny lahve uloženy",
-  rack_ph_cap: "Lahví/místo",
   rack_levels_title: "Úrovně: název a lahví na místo",
   rack_level_name: "Název",
   rack_delete: "Smazat gin",
@@ -12801,7 +12744,6 @@ sk: {
   tonic_bulk_done: "Uložených dvojíc: {n} ✓",
   tonic_bulk_none: "Všetky giny už majú tonik",
   l_abv: "ABV (% vol.)",
-  loc_none: "– zatiaľ bez miesta uloženia (neskôr) –",
   loc_required: "Vyberte miesto uloženia (regál, poschodie, miesto).",
   rack_need_hint: "Zatiaľ nie je žiadne voľné miesto. Vytvoriť teraz regál v Nastaveniach? (Zadané údaje sa stratia.)",
   loc_choose: "– Vybrať regál –",
@@ -12811,8 +12753,6 @@ sk: {
   l_fill: "Úroveň naplnenia (ak otvorená)",
   fill_hint: "1 = plná · 0,5 = polovica · 0,25 = štvrtina",
   fill_required: "Zadajte stav naplnenia (1 = plná, 0,5 = polovica).",
-  fill_full: "neotvorená (plná)",
-  fill_pct: "cca {n} %",
   fill_ask: "Je fľaša stále neotvorená (plná)? OK = áno · Zrušiť = zadať úroveň naplnenia teraz",
   fill_prompt: "Ako je fľaša približne plná (v %)?",
   store_ask: "„{name}“ uložené ({n} fliaš bez miesta uloženia). OK = uložiť teraz do regálu · Zrušiť = neskôr",
@@ -13194,7 +13134,6 @@ sk: {
   tast_delete: "Zmazať degustáciu",
   tast_delete_confirm: "Naozaj zmazať túto degustáciu ginu? Už vytvorené záznamy v histórii zostanú zachované.",
   tast_back: "Späť",
-  tast_hist_note: "Degustácia ginu „{t}“ · Ø {a} od {n} hostí",
   occ_tasting: "Degustácia ginu",
   cur_huf: "Maďarský forint",
   cur_czk: "Česká koruna",
@@ -13231,7 +13170,6 @@ sk: {
   rack_clear_done: "Regál „{name}“ je vyprázdnený – {n} fliaš je teraz neuskladnených.",
   rack_clear_empty: "Regál „{name}“ je už prázdny.",
   store_done: "✓ {name}: všetky fľaše uložené",
-  rack_ph_cap: "Fliaš/miesto",
   rack_levels_title: "Úrovne: názov a fliaš na miesto",
   rack_level_name: "Názov",
   rack_delete: "Odstrániť gin",
@@ -13533,7 +13471,6 @@ ro: {
   tonic_bulk_done: "{n} asocieri salvate ✓",
   tonic_bulk_none: "Toate ginurile au deja o apă tonică",
   l_abv: "ABV (% vol.)",
-  loc_none: "– încă fără loc de depozitare (mai târziu) –",
   loc_required: "Alege un loc de depozitare (raft, nivel, loc).",
   rack_need_hint: "Nu există încă un loc liber. Creezi acum un raft în Setări? (Datele introduse se vor pierde.)",
   loc_choose: "– Alege raftul –",
@@ -13543,8 +13480,6 @@ ro: {
   l_fill: "Nivel de umplere (dacă e deschisă)",
   fill_hint: "1 = plină · 0,5 = pe jumătate · 0,25 = un sfert",
   fill_required: "Introdu nivelul de umplere (1 = plină, 0,5 = pe jumătate).",
-  fill_full: "nedeschisă (plină)",
-  fill_pct: "aprox. {n} %",
   fill_ask: "Sticla este încă nedeschisă (plină)? OK = da · Anulare = indică nivelul de umplere acum",
   fill_prompt: "Cât de plină este sticla, aproximativ (în %)?",
   store_ask: "„{name}” salvat ({n} sticlă/sticle fără loc de depozitare). OK = depozitează acum pe un raft · Anulare = mai târziu",
@@ -13926,7 +13861,6 @@ ro: {
   tast_delete: "Șterge degustarea",
   tast_delete_confirm: "Sigur ștergi această degustare de gin? Intrările din istoric deja create rămân păstrate.",
   tast_back: "Înapoi",
-  tast_hist_note: "Degustare de gin „{t}” · Ø {a} de la {n} invitați",
   occ_tasting: "Degustare de gin",
   cur_huf: "Forint maghiar",
   cur_czk: "Coroana cehă",
@@ -13963,7 +13897,6 @@ ro: {
   rack_clear_done: "Raftul „{name}” a fost golit – {n} sticle sunt acum nedepozitate.",
   rack_clear_empty: "Raftul „{name}” este deja gol.",
   store_done: "✓ {name}: toate sticlele așezate",
-  rack_ph_cap: "Sticle/loc",
   rack_levels_title: "Niveluri: nume și sticle pe loc",
   rack_level_name: "Nume",
   rack_delete: "Șterge gin",
@@ -14265,7 +14198,6 @@ hr: {
   tonic_bulk_done: "{n} par(ova) spremljeno ✓",
   tonic_bulk_none: "Svi ginovi već imaju tonik",
   l_abv: "ABV (% vol.)",
-  loc_none: "– još nema mjesta pohrane (kasnije) –",
   loc_required: "Odaberite mjesto pohrane (regal, razina, mjesto).",
   rack_need_hint: "Još nema slobodnog mjesta. Stvoriti sada regal u Postavkama? (Uneseni podaci bit će izgubljeni.)",
   loc_choose: "– Odaberi regal –",
@@ -14275,8 +14207,6 @@ hr: {
   l_fill: "Razina napunjenosti (ako je otvorena)",
   fill_hint: "1 = puna · 0,5 = pola · 0,25 = četvrtina",
   fill_required: "Unesite razinu napunjenosti (1 = puna, 0,5 = pola).",
-  fill_full: "neotvorena (puna)",
-  fill_pct: "oko {n} %",
   fill_ask: "Je li boca još neotvorena (puna)? U redu = da · Odustani = unesi razinu napunjenosti sada",
   fill_prompt: "Koliko je boca otprilike puna (u %)?",
   store_ask: "„{name}” spremljeno ({n} boca bez mjesta za pohranu). U redu = pohrani sada na policu · Odustani = kasnije",
@@ -14658,7 +14588,6 @@ hr: {
   tast_delete: "Izbriši degustaciju",
   tast_delete_confirm: "Doista izbrisati ovu gin degustaciju? Već stvoreni unosi u povijesti ostaju sačuvani.",
   tast_back: "Natrag",
-  tast_hist_note: "Gin degustacija „{t}“ · Ø {a} od {n} gostiju",
   occ_tasting: "Gin degustacija",
   cur_huf: "Mađarska forinta",
   cur_czk: "Češka kruna",
@@ -14695,7 +14624,6 @@ hr: {
   rack_clear_done: "Regal „{name}” je ispražnjen – {n} boca sada nije pohranjeno.",
   rack_clear_empty: "Regal „{name}” je već prazan.",
   store_done: "✓ {name}: sve boce pohranjene",
-  rack_ph_cap: "Boca/mjesto",
   rack_levels_title: "Razine: naziv i boca po mjestu",
   rack_level_name: "Naziv",
   rack_delete: "Izbriši gin",
@@ -14997,7 +14925,6 @@ pt: {
   tonic_bulk_done: "{n} combinação(ões) guardada(s) ✓",
   tonic_bulk_none: "Todos os gins já têm tónica",
   l_abv: "ABV (% vol.)",
-  loc_none: "– ainda sem local de armazenamento (mais tarde) –",
   loc_required: "Escolha um local de armazenamento (prateleira, nível, lugar).",
   rack_need_hint: "Ainda não há nenhum lugar livre. Criar agora uma prateleira em Definições? (O que introduziu será perdido.)",
   loc_choose: "– Escolher prateleira –",
@@ -15007,8 +14934,6 @@ pt: {
   l_fill: "Nível de enchimento (se aberta)",
   fill_hint: "1 = cheia · 0,5 = meio · 0,25 = um quarto",
   fill_required: "Indique o nível de enchimento (1 = cheia, 0,5 = meio).",
-  fill_full: "fechada (cheia)",
-  fill_pct: "aprox. {n} %",
   fill_ask: "A garrafa ainda está fechada (cheia)? OK = sim · Cancelar = indicar o nível de enchimento agora",
   fill_prompt: "Qual é, aproximadamente, o nível de enchimento da garrafa (em %)?",
   store_ask: "“{name}” guardado ({n} garrafa(s) sem local de armazenamento). OK = guardar agora numa prateleira · Cancelar = mais tarde",
@@ -15390,7 +15315,6 @@ pt: {
   tast_delete: "Eliminar prova",
   tast_delete_confirm: "Eliminar mesmo esta prova de gin? As entradas do histórico já criadas são mantidas.",
   tast_back: "Voltar",
-  tast_hist_note: "Prova de gin “{t}” · Ø {a} de {n} convidados",
   occ_tasting: "Prova de gin",
   cur_huf: "Forint húngaro",
   cur_czk: "Coroa checa",
@@ -15427,7 +15351,6 @@ pt: {
   rack_clear_done: "A estante “{name}” foi esvaziada – {n} garrafas estão agora não armazenadas.",
   rack_clear_empty: "A estante “{name}” já está vazia.",
   store_done: "✓ {name}: todas as garrafas arrumadas",
-  rack_ph_cap: "Garrafas/lugar",
   rack_levels_title: "Níveis: nome e garrafas por lugar",
   rack_level_name: "Nome",
   rack_delete: "Eliminar gin",
@@ -15729,7 +15652,6 @@ no: {
   tonic_bulk_done: "{n} kombinasjon(er) lagret ✓",
   tonic_bulk_none: "Alle ginene har allerede tonic",
   l_abv: "ABV (% vol.)",
-  loc_none: "– ingen lagringsplass ennå (senere) –",
   loc_required: "Velg en oppbevaringsplass (reol, nivå, plass).",
   rack_need_hint: "Det finnes ingen ledig oppbevaringsplass ennå. Opprette en reol under Innstillinger nå? (Det du har fylt ut går tapt.)",
   loc_choose: "– Velg reol –",
@@ -15739,8 +15661,6 @@ no: {
   l_fill: "Fyllingsgrad (hvis åpnet)",
   fill_hint: "1 = full · 0,5 = halv · 0,25 = en fjerdedel",
   fill_required: "Oppgi fyllingsnivået (1 = full, 0,5 = halv).",
-  fill_full: "uåpnet (full)",
-  fill_pct: "ca. {n} %",
   fill_ask: "Er flasken fortsatt uåpnet (full)? OK = ja · Avbryt = angi fyllingsgrad nå",
   fill_prompt: "Hvor full er flasken omtrent (i %)?",
   store_ask: "«{name}» lagret ({n} flaske(r) uten oppbevaringsplass). OK = lagre på en hylle nå · Avbryt = senere",
@@ -16122,7 +16042,6 @@ no: {
   tast_delete: "Slett smakingen",
   tast_delete_confirm: "Vil du virkelig slette denne ginsmakingen? Historikkoppføringer som allerede er opprettet, beholdes.",
   tast_back: "Tilbake",
-  tast_hist_note: "Ginsmaking «{t}» · Ø {a} fra {n} gjester",
   occ_tasting: "Ginsmaking",
   cur_huf: "Ungarsk forint",
   cur_czk: "Tsjekkisk krone",
@@ -16159,7 +16078,6 @@ no: {
   rack_clear_done: "«{name}» er tømt – {n} flasker er nå ikke lagret.",
   rack_clear_empty: "«{name}» er allerede tom.",
   store_done: "✓ {name}: alle flasker plassert",
-  rack_ph_cap: "Flasker/plass",
   rack_levels_title: "Hyller: navn og flasker per plass",
   rack_level_name: "Navn",
   rack_delete: "Slett gin",
@@ -16461,7 +16379,6 @@ nl: {
   tonic_bulk_done: "{n} combinatie(s) opgeslagen ✓",
   tonic_bulk_none: "Alle gins hebben al een tonic",
   l_abv: "ABV (% vol.)",
-  loc_none: "– nog geen opslagplaats (later) –",
   loc_required: "Kies een opslagplek (rek, niveau, plek).",
   rack_need_hint: "Er is nog geen vrije plek. Nu een rek aanmaken bij Instellingen? (De huidige invoer gaat verloren.)",
   loc_choose: "– Kies rek –",
@@ -16471,8 +16388,6 @@ nl: {
   l_fill: "Vulniveau (indien geopend)",
   fill_hint: "1 = vol · 0,5 = half · 0,25 = een kwart",
   fill_required: "Geef het vulniveau op (1 = vol, 0,5 = half).",
-  fill_full: "ongeopend (vol)",
-  fill_pct: "ca. {n} %",
   fill_ask: "Is de fles nog ongeopend (vol)? OK = ja · Annuleren = nu het vulniveau opgeven",
   fill_prompt: "Hoe vol is de fles ongeveer (in %)?",
   store_ask: "“{name}” opgeslagen ({n} fles(sen) zonder opbergplaats). OK = nu op een plank opbergen · Annuleren = later",
@@ -16854,7 +16769,6 @@ nl: {
   tast_delete: "Proeverij verwijderen",
   tast_delete_confirm: "Deze ginproeverij echt verwijderen? Reeds aangemaakte geschiedenisitems blijven behouden.",
   tast_back: "Terug",
-  tast_hist_note: "Ginproeverij „{t}” · Ø {a} van {n} gasten",
   occ_tasting: "Ginproeverij",
   cur_huf: "Hongaarse forint",
   cur_czk: "Tsjechische kroon",
@@ -16891,7 +16805,6 @@ nl: {
   rack_clear_done: "“{name}” is geleegd – {n} flessen zijn nu niet opgeslagen.",
   rack_clear_empty: "“{name}” is al leeg.",
   store_done: "✓ {name}: alle flessen opgeborgen",
-  rack_ph_cap: "Flessen/plek",
   rack_levels_title: "Niveaus: naam en flessen per plek",
   rack_level_name: "Naam",
   rack_delete: "Gin verwijderen",
@@ -17193,7 +17106,6 @@ el: {
   tonic_bulk_done: "{n} συνδυασμοί αποθηκεύτηκαν ✓",
   tonic_bulk_none: "Όλα τα τζιν έχουν ήδη tonic",
   l_abv: "ABV (% vol.)",
-  loc_none: "– δεν υπάρχει ακόμη θέση αποθήκευσης (αργότερα) –",
   loc_required: "Επιλέξτε θέση αποθήκευσης (ράφι, επίπεδο, θέση).",
   rack_need_hint: "Δεν υπάρχει ακόμη ελεύθερη θέση. Να δημιουργηθεί τώρα ράφι στις Ρυθμίσεις; (Τα στοιχεία που εισαγάγατε θα χαθούν.)",
   loc_choose: "– Επιλογή ραφιού –",
@@ -17203,8 +17115,6 @@ el: {
   l_fill: "Στάθμη γεμίσματος (αν έχει ανοιχτεί)",
   fill_hint: "1 = γεμάτο · 0,5 = μισό · 0,25 = ένα τέταρτο",
   fill_required: "Συμπληρώστε τη στάθμη (1 = γεμάτο, 0,5 = μισό).",
-  fill_full: "κλειστό (γεμάτο)",
-  fill_pct: "περ. {n} %",
   fill_ask: "Είναι το μπουκάλι ακόμη κλειστό (γεμάτο); OK = ναι · Άκυρο = δήλωση στάθμης γεμίσματος τώρα",
   fill_prompt: "Πόσο γεμάτο είναι περίπου το μπουκάλι (σε %);",
   store_ask: "«{name}» αποθηκεύτηκε ({n} μπουκάλι(α) χωρίς θέση αποθήκευσης). OK = αποθήκευση τώρα σε ράφι · Ακύρωση = αργότερα",
@@ -17586,7 +17496,6 @@ el: {
   tast_delete: "Διαγραφή γευσιγνωσίας",
   tast_delete_confirm: "Να διαγραφεί πράγματι αυτή η γευσιγνωσία τζιν; Οι εγγραφές ιστορικού που έχουν ήδη δημιουργηθεί διατηρούνται.",
   tast_back: "Πίσω",
-  tast_hist_note: "Γευσιγνωσία τζιν «{t}» · Ø {a} από {n} καλεσμένους",
   occ_tasting: "Γευσιγνωσία τζιν",
   cur_huf: "Ουγγρικό φιορίνι",
   cur_czk: "Τσεχική κορώνα",
@@ -17623,7 +17532,6 @@ el: {
   rack_clear_done: "Το ράφι «{name}» αδειάστηκε – {n} μπουκάλια είναι πλέον μη αποθηκευμένα.",
   rack_clear_empty: "Το ράφι «{name}» είναι ήδη άδειο.",
   store_done: "✓ {name}: όλες οι φιάλες τοποθετήθηκαν",
-  rack_ph_cap: "Φιάλες/θέση",
   rack_levels_title: "Επίπεδα: όνομα και φιάλες ανά θέση",
   rack_level_name: "Όνομα",
   rack_delete: "Διαγραφή τζιν",
@@ -17925,7 +17833,6 @@ uk: {
   tonic_bulk_done: "{n} пар(и) збережено ✓",
   tonic_bulk_none: "Усі джини вже мають тонік",
   l_abv: "ABV (% vol.)",
-  loc_none: "– місце зберігання ще не вибрано (пізніше) –",
   loc_required: "Виберіть місце зберігання (стелаж, ярус, місце).",
   rack_need_hint: "Вільного місця зберігання поки немає. Створити стелаж у налаштуваннях зараз? (Введені дані буде втрачено.)",
   loc_choose: "– Вибрати стелаж –",
@@ -17935,8 +17842,6 @@ uk: {
   l_fill: "Рівень наповнення (якщо відкрита)",
   fill_hint: "1 = повна · 0,5 = наполовину · 0,25 = чверть",
   fill_required: "Вкажіть рівень наповнення (1 = повна, 0,5 = наполовину).",
-  fill_full: "не відкрита (повна)",
-  fill_pct: "прибл. {n} %",
   fill_ask: "Пляшка ще не відкрита (повна)? OK = так · Скасувати = вказати рівень наповнення зараз",
   fill_prompt: "Наскільки приблизно повна пляшка (у %)?",
   store_ask: "«{name}» збережено ({n} пляшок без місця зберігання). OK = розмістити на полиці зараз · Скасувати = пізніше",
@@ -18318,7 +18223,6 @@ uk: {
   tast_delete: "Видалити дегустацію",
   tast_delete_confirm: "Справді видалити цю дегустацію джину? Уже створені записи в історії залишаться.",
   tast_back: "Назад",
-  tast_hist_note: "Дегустація джину «{t}» · Ø {a} від {n} гостей",
   occ_tasting: "Дегустація джину",
   cur_huf: "Угорський форинт",
   cur_czk: "Чеська крона",
@@ -18355,7 +18259,6 @@ uk: {
   rack_clear_done: "Стелаж «{name}» очищено – {n} пляшок тепер не розміщено.",
   rack_clear_empty: "Стелаж «{name}» уже порожній.",
   store_done: "✓ {name}: усі пляшки розміщено",
-  rack_ph_cap: "Пляшок/місце",
   rack_levels_title: "Рівні: назва та кількість пляшок у місці",
   rack_level_name: "Назва",
   rack_delete: "Видалити джин",
@@ -18657,7 +18560,6 @@ ja: {
   tonic_bulk_done: "{n}件の組み合わせを保存しました ✓",
   tonic_bulk_none: "すべてのジンにすでにトニックが設定されています",
   l_abv: "ABV (% vol.)",
-  loc_none: "– 保管場所は未設定（後で）–",
   loc_required: "保管場所を選んでください（棚・段・位置）。",
   rack_need_hint: "空いている保管場所がまだありません。今すぐ設定で棚を作成しますか？（入力中の内容は失われます。）",
   loc_choose: "– 棚を選択 –",
@@ -18667,8 +18569,6 @@ ja: {
   l_fill: "残量（開封済みの場合）",
   fill_hint: "1 = 満タン · 0.5 = 半分 · 0.25 = 4分の1",
   fill_required: "残量を入力してください（1 = 満タン、0.5 = 半分）。",
-  fill_full: "未開封（満量）",
-  fill_pct: "約{n} %",
   fill_ask: "ボトルはまだ未開封（満量）ですか？ OK = はい · キャンセル = 今すぐ残量を入力",
   fill_prompt: "ボトルの残量はおよそどのくらいですか（%）？",
   store_ask: "「{name}」を保存しました（保管場所のないボトル：{n}本）。OK = 今すぐ棚に保管 · キャンセル = 後で",
@@ -19050,7 +18950,6 @@ ja: {
   tast_delete: "試飲会を削除",
   tast_delete_confirm: "このジン試飲会を本当に削除しますか？すでに作成された履歴の記録は残ります。",
   tast_back: "戻る",
-  tast_hist_note: "ジン試飲会「{t}」 · ゲスト{n}人の平均 Ø {a}",
   occ_tasting: "ジン試飲会",
   cur_huf: "ハンガリー・フォリント",
   cur_czk: "チェコ・コルナ",
@@ -19087,7 +18986,6 @@ ja: {
   rack_clear_done: "ラック「{name}」を空にしました。{n}本のボトルが未保管になりました。",
   rack_clear_empty: "ラック「{name}」はすでに空です。",
   store_done: "✓ {name}: すべて配置しました",
-  rack_ph_cap: "ボトル数/場所",
   rack_levels_title: "段: 名前と1か所あたりのボトル数",
   rack_level_name: "名前",
   rack_delete: "ジンを削除",
@@ -19389,7 +19287,6 @@ ko: {
   tonic_bulk_done: "{n}개의 조합을 저장했어요 ✓",
   tonic_bulk_none: "모든 진에 이미 토닉이 있어요",
   l_abv: "ABV (% vol.)",
-  loc_none: "– 보관 위치 아직 없음(나중에) –",
   loc_required: "보관 위치를 선택하세요 (선반, 단, 칸).",
   rack_need_hint: "비어 있는 보관 위치가 아직 없습니다. 지금 설정에서 선반을 만들까요? (입력 중인 내용은 사라집니다.)",
   loc_choose: "– 선반 선택 –",
@@ -19399,8 +19296,6 @@ ko: {
   l_fill: "남은 양(개봉한 경우)",
   fill_hint: "1 = 가득 · 0.5 = 절반 · 0.25 = 4분의 1",
   fill_required: "남은 양을 입력하세요 (1 = 가득, 0.5 = 절반).",
-  fill_full: "미개봉(가득 참)",
-  fill_pct: "약 {n} %",
   fill_ask: "병이 아직 미개봉(가득 참) 상태인가요? 확인 = 예 · 취소 = 지금 남은 양 입력",
   fill_prompt: "병에 대략 얼마나 남아 있나요(%)?",
   store_ask: "“{name}” 저장됨 (보관 장소가 없는 병 {n}개). 확인 = 지금 선반에 보관 · 취소 = 나중에",
@@ -19782,7 +19677,6 @@ ko: {
   tast_delete: "시음회 삭제",
   tast_delete_confirm: "이 진 시음회를 정말 삭제할까요? 이미 만들어진 기록 항목은 그대로 남아요.",
   tast_back: "뒤로",
-  tast_hist_note: "진 시음회 “{t}” · 게스트 {n}명 평균 Ø {a}",
   occ_tasting: "진 시음회",
   cur_huf: "헝가리 포린트",
   cur_czk: "체코 코루나",
@@ -19819,7 +19713,6 @@ ko: {
   rack_clear_done: "랙 “{name}” 비우기 완료 – 병 {n}개가 이제 미보관 상태입니다.",
   rack_clear_empty: "랙 “{name}”은(는) 이미 비어 있습니다.",
   store_done: "✓ {name}: 모든 병 보관 완료",
-  rack_ph_cap: "칸당 병 수",
   rack_levels_title: "단: 이름과 칸당 병 수",
   rack_level_name: "이름",
   rack_delete: "진 삭제",
@@ -20121,7 +20014,6 @@ zh: {
   tonic_bulk_done: "已保存 {n} 组搭配 ✓",
   tonic_bulk_none: "所有金酒都已有汤力水",
   l_abv: "ABV (% vol.)",
-  loc_none: "– 暂无存放位置（稍后）–",
   loc_required: "请选择存放位置（货架、层、位置）。",
   rack_need_hint: "还没有空闲的存放位置。现在到设置中创建货架吗？（当前输入将丢失。）",
   loc_choose: "– 选择货架 –",
@@ -20131,8 +20023,6 @@ zh: {
   l_fill: "剩余量（如已开封）",
   fill_hint: "1 = 满瓶 · 0.5 = 一半 · 0.25 = 四分之一",
   fill_required: "请输入剩余量（1 = 满瓶，0.5 = 一半）。",
-  fill_full: "未开封（满瓶）",
-  fill_pct: "约 {n} %",
   fill_ask: "这瓶酒还未开封（满瓶）吗？确定 = 是 · 取消 = 现在填写剩余量",
   fill_prompt: "瓶中大约还剩多少（%）？",
   store_ask: "“{name}”已保存（{n}瓶没有存放位置）。确定 = 现在存放到架子上 · 取消 = 稍后",
@@ -20514,7 +20404,6 @@ zh: {
   tast_delete: "删除品鉴会",
   tast_delete_confirm: "确定要删除这场金酒品鉴会吗？已创建的历史记录会保留。",
   tast_back: "返回",
-  tast_hist_note: "金酒品鉴会“{t}” · {n}位客人平均 Ø {a}",
   occ_tasting: "金酒品鉴会",
   cur_huf: "匈牙利福林",
   cur_czk: "捷克克朗",
@@ -20551,7 +20440,6 @@ zh: {
   rack_clear_done: "酒架“{name}”已清空——{n} 瓶酒现为未存放状态。",
   rack_clear_empty: "酒架“{name}”已经是空的。",
   store_done: "✓ {name}：全部已存放",
-  rack_ph_cap: "瓶/位",
   rack_levels_title: "层：名称及每位瓶数",
   rack_level_name: "名称",
   rack_delete: "删除金酒",
@@ -20853,7 +20741,6 @@ hi: {
   tonic_bulk_done: "{n} जोड़ियाँ सहेजी गईं ✓",
   tonic_bulk_none: "सभी जिन के पास पहले से टॉनिक है",
   l_abv: "ABV (% vol.)",
-  loc_none: "– अभी कोई भंडारण स्थान नहीं (बाद में) –",
   loc_required: "कृपया भंडारण स्थान चुनें (रैक, स्तर, स्थान)।",
   rack_need_hint: "अभी कोई खाली भंडारण स्थान नहीं है। क्या अभी सेटअप में रैक बनाएँ? (वर्तमान प्रविष्टि खो जाएगी।)",
   loc_choose: "– रैक चुनें –",
@@ -20863,8 +20750,6 @@ hi: {
   l_fill: "भराव स्तर (यदि खोली गई हो)",
   fill_hint: "1 = पूरी · 0.5 = आधी · 0.25 = चौथाई",
   fill_required: "कृपया भराव स्तर दर्ज करें (1 = पूरी, 0.5 = आधी)।",
-  fill_full: "बिना खुली (पूरी भरी)",
-  fill_pct: "लगभग {n} %",
   fill_ask: "क्या बोतल अभी भी बिना खुली (पूरी भरी) है? ठीक है = हाँ · रद्द करें = अभी भराव स्तर बताएँ",
   fill_prompt: "बोतल लगभग कितनी भरी है (% में)?",
   store_ask: "“{name}” सहेजा गया ({n} बोतल बिना भंडारण स्थान के)। ठीक है = अभी शेल्फ़ पर रखें · रद्द करें = बाद में",
@@ -21246,7 +21131,6 @@ hi: {
   tast_delete: "टेस्टिंग हटाएँ",
   tast_delete_confirm: "क्या आप सच में यह जिन टेस्टिंग हटाना चाहते हैं? पहले से बनी इतिहास की प्रविष्टियाँ बनी रहेंगी।",
   tast_back: "वापस",
-  tast_hist_note: "जिन टेस्टिंग “{t}” · {n} मेहमानों से औसत Ø {a}",
   occ_tasting: "जिन टेस्टिंग",
   cur_huf: "हंगेरियन फ़ोरिंट",
   cur_czk: "चेक कोरुना",
@@ -21283,7 +21167,6 @@ hi: {
   rack_clear_done: "“{name}” खाली हो गया – {n} बोतलें अब संग्रहित नहीं हैं।",
   rack_clear_empty: "“{name}” पहले से खाली है।",
   store_done: "✓ {name}: सभी बोतलें रखी गईं",
-  rack_ph_cap: "बोतलें/स्थान",
   rack_levels_title: "स्तर: नाम और प्रति स्थान बोतलें",
   rack_level_name: "नाम",
   rack_delete: "जिन हटाएँ",
@@ -22201,7 +22084,30 @@ function matchState(w) {
   if (stateFilter === 'sealed') return (w.count || 1) - (w.opened || []).length > 0;
   return true;
 }
+// Lange Listen: erste Einträge sofort, der Rest in Häppchen (bei vielen Einträgen schneller sichtbar). Nicht am Seitenanfang -> komplett, damit die Scrollposition erhalten bleibt.
+var kellerColl = null;
+function chunkFill(el, items, head) {
+  const job = (el._cj = (el._cj || 0) + 1), FIRST = 60, STEP = 100;
+  el._cf = null; head = head || '';
+  const y = window.scrollY || (document.scrollingElement ? document.scrollingElement.scrollTop : 0) || 0;
+  if (items.length <= FIRST + 20 || y > 40) { el.innerHTML = head + items.join(''); return; }
+  el.innerHTML = head + items.slice(0, FIRST).join('');
+  let pos = FIRST;
+  const step = (all) => {
+    if (el._cj !== job) return;
+    const end = all ? items.length : Math.min(items.length, pos + STEP);
+    el.insertAdjacentHTML('beforeend', items.slice(pos, end).join(''));
+    pos = end;
+    if (pos >= items.length) { el._cf = null; return; }
+    requestAnimationFrame(() => step(false));
+  };
+  el._cf = () => step(true);
+  requestAnimationFrame(() => step(false));
+}
+function chunkCancel(el) { if (el) { el._cj = (el._cj || 0) + 1; el._cf = null; } }
+function kellerFlush() { const el = document.getElementById('wine-list'); const f = el && el._cf; if (f) { el._cf = null; f(); } }
 function renderKeller() {
+  chunkCancel(document.getElementById('wine-list'));   // laufenden Aufbau verwerfen
   const q = document.getElementById('search-input').value.toLowerCase();
   // stats
   const total = wines.reduce((s,w) => s + (w.count||1), 0);
@@ -22244,7 +22150,7 @@ function renderKeller() {
     if (!av && !bv) return 0;
     if (!av) return 1;
     if (!bv) return -1;
-    return av.localeCompare(bv, 'de');
+    return (kellerColl || (kellerColl = new Intl.Collator('de'))).compare(av, bv);
   };
   if (sortMode === 'name') list.sort(cmpText('name'));
   else if (sortMode === 'year') list.sort((a,b) => (a.year||9999) - (b.year||9999));
@@ -22261,7 +22167,7 @@ function renderKeller() {
   }
 
   if (viewMode === 'list') {
-    el.innerHTML = list.map(w => {
+    chunkFill(el, list.map(w => {
       const loc = formatLocation(w);
       const regionCountry = [w.region, w.country].filter(Boolean).join(', ');
       return `
@@ -22275,11 +22181,11 @@ function renderKeller() {
         <button class="wine-row-delete" onclick="emptyOne('${w.id}')" aria-label="${esc(t('dm_empty_title'))}" title="${esc(t('dm_empty_title'))}">🏁</button>
         <button class="wine-row-delete" onclick="deleteWine('${w.id}')">🗑</button>
       </div>`;
-    }).join('');
+    }));
     return;
   }
 
-  el.innerHTML = list.map(w => {
+  chunkFill(el, list.map(w => {
     const stars = w.rating ? '★'.repeat(w.rating) + '☆'.repeat(5-w.rating) : '☆☆☆☆☆';
     const loc = formatLocation(w);
     const regionCountry = [w.region, w.country].filter(Boolean).join(', ');
@@ -22308,7 +22214,7 @@ function renderKeller() {
         <button class="wine-btn danger" onclick="deleteWine('${w.id}')">🗑</button>
       </div>
     </div>`;
-  }).join('');
+  }));
 }
 
 // Ein Klick auf einen Sortenfilter (Rot, Weiß …) leert auch die Suche, damit die alte Suchanfrage die Liste nicht unbemerkt weiter einschränkt
@@ -23385,6 +23291,7 @@ function setHistFilterType(v) { histFilterType = v; renderHistory(); }
 function setHistFilterOcc(v) { histFilterOcc = v; renderHistory(); }
 
 function renderHistory() {
+  chunkCancel(document.getElementById('history-content'));
   // filter chips: Weinsorte + Anlass
   document.getElementById('hist-filter-type').innerHTML = TYPES.map(ty => `
     <button class="filter-chip ${histFilterType===ty?'active':''}" onclick="setHistFilterType('${ty}')">${TYPE_LABELS[ty]}</button>
@@ -23400,6 +23307,7 @@ function renderHistory() {
     .sort((a,b) => new Date(b.date) - new Date(a.date));
   const drunkVal = list.reduce((s,w) => s+drunkCost(w), 0);
 
+  let histItems = [];
   let html = `<div class="stats-title">${t('s_drunk')} (${list.length})</div>`;
   if (drunkVal > 0) {
     html += `<div class="stats-card" style="margin-bottom:12px"><div class="big" style="font-size:20px">${fmtMoney(Math.round(drunkVal))}</div><div class="label">${t('s_drunkvalue')}</div></div>`;
@@ -23409,17 +23317,18 @@ function renderHistory() {
   } else if (!list.length) {
     html += `<div class="empty-state"><div class="icon">🔍</div><p>${t('ripe_nomatch')}</p></div>`;
   } else {
-    list.forEach(w => {
-      const dt = new Date(w.date);
-      const d = dt.toLocaleDateString(dateLocale());
-      const time = dt.toLocaleTimeString(dateLocale(), {hour:'2-digit', minute:'2-digit'});
-      html += `<div class="stats-card" onclick="editHistory('${w.id}')" style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer">
+    const hfD = new Intl.DateTimeFormat(dateLocale()), hfT = new Intl.DateTimeFormat(dateLocale(), {hour:'2-digit', minute:'2-digit'});
+    histItems = list.map(w => {
+      const dt = new Date(w.date), okDt = !isNaN(dt);
+      const d = okDt ? hfD.format(dt) : '';
+      const time = okDt ? hfT.format(dt) : '';
+      return `<div class="stats-card hist-entry" onclick="editHistory('${w.id}')" style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer">
         <div><div style="font-size:13px">${esc(w.name)} <span style="font-size:11px;color:var(--text-dim)">✏️</span></div><div style="font-size:11px;color:var(--text-muted)">${w.year||''}${w.cl?' · 🥃 '+t('hist_cl',{n:w.cl}):''}${w.empty?' · 🏁 '+t('hist_empty'):''}${w.grape?' · '+esc(w.grape):''}${w.location?' · 📍 '+esc(w.location):''}${w.companions?' · 👥 '+esc(w.companions):''}${(w.occasions&&w.occasions.length)?' · 🎉 '+esc(occLabels(w.occasions)):''}</div></div>
         <div style="font-size:11px;color:var(--text-muted);white-space:nowrap;text-align:right">${d}<br>${time}</div>
       </div>`;
     });
   }
-  document.getElementById('history-content').innerHTML = html;
+  chunkFill(document.getElementById('history-content'), histItems, html);
 }
 
 let histEditId = null;
@@ -24529,6 +24438,7 @@ function goToWine(id) {
   if (search) search.value = '';
   showTab('keller', document.querySelector('.bottom-nav .nav-btn'));
   setTimeout(() => {
+    kellerFlush();
     const card = document.querySelector(`[data-wine-id="${id}"]`);
     if (card) {
       card.scrollIntoView({ behavior: 'smooth', block: 'center' });
