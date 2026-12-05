@@ -24104,7 +24104,9 @@ function tasteProfile() {
   };
   const best = (arr) => arr.filter(e => e.avg >= 3.5).sort((a, b) => b.avg - a.avg || b.n - a.n).slice(0, 3);
   const worst = (arr) => arr.filter(e => e.avg <= 2.5).sort((a, b) => a.avg - b.avg || b.n - a.n).slice(0, 3);
-  const grapes = group(it => tasteGrapes(it.grape)), regions = group(it => (it.region ? [String(it.region).trim()] : []).filter(Boolean));
+  // Eine Zutat, die in fast jedem bewerteten Eintrag steckt (z. B. Wacholder), sagt nichts über den Geschmack aus: ab 80 % der Einträge (und mindestens 5) nicht werten
+  const common = (arr) => TASTE_SPLIT && items.length >= 5 ? arr.filter(e => e.n / items.length < 0.8) : arr;
+  const grapes = common(group(it => tasteGrapes(it.grape))), regions = group(it => (it.region ? [String(it.region).trim()] : []).filter(Boolean));
   const types = group(it => (it.type && it.type !== 'other' ? [it.type] : []), raw => TYPE_LABELS[raw] || raw);
   const hi = items.filter(it => it.r >= 4 && it.price > 0).map(it => it.price).sort((a, b) => a - b);
   const price = hi.length >= TASTE_GROUP_MIN ? hi[Math.floor((hi.length - 1) / 2)] : 0;
