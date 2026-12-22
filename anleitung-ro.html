@@ -19,15 +19,15 @@
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('gin_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html" selected>Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
 <h1>Ghid de utilizare – Gin-Factory</h1>
-<p><small>Actualizat: 15 noiembrie 2026 · Versiunea aplicației 2.0</small></p>
+<p><small>Actualizat: 22 decembrie 2026 · Versiunea aplicației 1.0</small></p>
 
 <div class="toc">
 
 <strong>Cuprins</strong><ol>
 <li><a href="#start">Prezentare generală și primii pași</a></li>
 <li><a href="#add">Adăugarea unui gin și a unei ape tonice</a></li>
-<li><a href="#cellar">Barul (colecția ta)</a></li>
-<li><a href="#drink">Băutul unui gin</a><br><small>↳ <a href="#dram">4a. Sticle, dramuri și note de degustare</a></small><br><small>↳ <a href="#addflow">4b. Adăugarea unei sticle: scanare, nivel de umplere, loc de depozitare</a></small></li>
+<li><a href="#cellar">Barul (colecția ta)</a><br><small>↳ <a href="#shopcheck">3a. Verifică în magazin</a></small></li>
+<li><a href="#drink">Băutul unui gin</a><br><small>↳ <a href="#dram">4a. Sticle, dramuri și note de degustare</a></small><br><small>↳ <a href="#addflow">4b. Adăugarea unei sticle: scanare, nivel de umplere, loc de depozitare</a></small><br><small>↳ <a href="#tasting">4c. Degustări de gin</a></small></li>
 <li><a href="#racks">Rafturi și depozitare</a></li>
 <li><a href="#history">Istoric</a></li>
 <li><a href="#wish">Listă de dorințe</a></li>
@@ -48,7 +48,7 @@
 <p>În partea de jos (pe PC și iPad în mod peisaj: în stânga) găsești bara cu opt zone:</p>
 <table>
 <tbody><tr><th>Zonă</th><th>Scop</th></tr>
-<tr><td><strong>Bar</strong></td><td>Toate ginurile și apele tale tonice, căutare, filtre, sortare, adăugarea unui gin, băutul</td></tr>
+<tr><td><strong>Bar</strong></td><td>Toate ginurile și apele tale tonice, căutare, filtre, sortare, adăugarea unui gin, băutul, verificarea în magazin, degustări de gin</td></tr>
 <tr><td><strong>Statistici</strong></td><td>Evaluări ale stocului, prețurilor, depozitării și istoricului de băut</td></tr>
 <tr><td><strong>Rețete</strong></td><td>Gin tonic și cocktailuri, raftul cu ierburi și garnituri, rețetă de la IA</td></tr>
 <tr><td><strong>Istoric</strong></td><td>Ginurile pe care le-ai băut</td></tr>
@@ -78,10 +78,10 @@
 <li><strong>Anul îmbutelierii</strong> este anul în care a fost umplută sticla. <strong>Botanice</strong> sunt ierburile, condimentele și fructele din gin (de ex. ienupăr, coriandru, coajă de citrice), iar <strong>ABV (% vol.)</strong> este conținutul de alcool în procente.</li>
 <li><strong>Stoc, Min și Max:</strong> Dacă introduci un minim, aplicația te avertizează când stocul scade sub el și se oferă să pună ginul în lista de dorințe (<a href="#cellar">secțiunea 3</a>).</li>
 <li><strong>Apă tonică potrivită:</strong> vezi mai jos, „Apa tonică ca propria categorie”.</li>
-<li><strong>Imaginea sticlei (URL de pe internet):</strong> o imagine a sticlei de pe internet. <strong>Fotografie proprie:</strong> „Fă / alege o fotografie” atașează o fotografie la gin. Rămâne pe acest dispozitiv și este inclusă în backup-ul JSON, dar nu este sincronizată în cloud.</li>
+<li><strong>Imaginea sticlei (URL de pe internet):</strong> o imagine a sticlei de pe internet. <strong>Fotografie proprie:</strong> Cu <em>📷 Fă / alege o fotografie</em> atașezi o fotografie la gin. IA găsește sticla în ea, iar aplicația decupează fotografia pe sticlă („Se decupează fotografia pe sticlă …”). Pentru asta, o fotografie micșorată este trimisă la serviciul IA (<a href="#privacy">secțiunea 14</a>); în aplicația pentru iPhone este un apel IA, scăzut din creditul tău. Dacă nu este recunoscută nicio sticlă sau IA nu este disponibilă, fotografia este preluată fără decupare. Cu cloudul activat, la <em>Salvează fotografia</em> alegi între <em>☁️ În cloud (pe toate dispozitivele)</em> și <em>📱 Doar pe acest telefon</em>. Cu <em>Elimină fotografia</em> o ștergi.</li>
 </ul>
 <h3>b) Scanează eticheta (IA)</h3>
-<p>Apasă <em>Scanează eticheta (IA)</em> și fotografiază eticheta sticlei. IA citește numele, anul, stilul, regiunea, țara, distileria, botanicele și ABV-ul. Verifică valorile și salvează. Înainte de prima utilizare, aplicația îți cere consimțământul (<a href="#privacy">secțiunea 14</a>).</p>
+<p>Apasă <em>Scanează eticheta (IA)</em> și fotografiază eticheta sticlei. IA citește numele, anul, stilul, regiunea, țara, distileria, botanicele și ABV-ul. Verifică valorile și salvează. Înainte de prima utilizare, aplicația îți cere consimțământul (<a href="#privacy">secțiunea 14</a>). Fotografia etichetei este preluată totodată ca fotografie proprie a ginului, decupată pe sticlă dacă aceasta se vede în întregime (fără alt apel IA). Dacă eticheta pare să nu fie de gin, ci de exemplu de whisky sau vin, aplicația întreabă: „Adaugi oricum?”</p>
 <h3>c) Scanează codul de bare</h3>
 <p>Apasă <em>Scanează codul de bare</em> și ține codul de bare al sticlei în cadru. Aplicația caută numărul într-o bază de date gratuită de produse (fără costuri, fără credit IA) și, dacă îl găsește, completează <strong>numele, producătorul și stilul de gin</strong>. Completează anul îmbutelierii din nume sau îl cere.</p>
 <ul>
@@ -115,16 +115,29 @@
 <h3>Stoc, Min/Max și lista de cumpărături</h3>
 <p>Dacă introduci un minim (și opțional un maxim) pentru un gin, cardul arată „Stoc · Min · Max” și avertizează cu ⚠ când ești sub el. Butonul <em>De recumpărat</em> deschide <strong>lista de cumpărături</strong>: aceasta enumeră toate ginurile sub minim (ținta este maximul, altfel minimul). Poți partaja sau copia lista ori pune ginurile în lista de dorințe.</p>
 
+<h2 id="shopcheck">3a. Verifică în magazin</h2>
+
+<p>Ești în magazin și te întrebi dacă ai deja acest gin? În Bar, apasă în bara de filtre <em>🛒 Verifică în magazin</em> și scanează codul de bare al sticlei. Nu consumă niciun credit IA.</p>
+<ul>
+<li>Aplicația arată dacă ginul este <strong>În colecția ta</strong> (cu numărul de sticle și locul de depozitare), dacă l-ai <strong>Băut înainte</strong> (cu evaluare și dată) și dacă este <strong>Pe lista ta de dorințe</strong>. Semnul ♥ arată că se potrivește gustului tău. Atingerea unui gin din colecție îl deschide în Bar.</li>
+<li>Mai întâi se verifică ce se află pe acest dispozitiv. Dacă numărul nu este cunoscut aici, aplicația caută numele în baza de date gratuită de produse și compară după nume. Fără conexiune se verifică doar dispozitivul.</li>
+<li>Cu <em>În lista de dorințe</em> reții ginul, cu <em>Cumpără &amp; depozitează</em> îl adaugi; datele cunoscute și codul de bare sunt atunci deja completate.</li>
+<li><strong>Atribuirea unui cod de bare necunoscut:</strong> atinge <em>Atribuie unui produs existent</em> și alege intrarea potrivită din colecție, din lista de dorințe sau din Istoric (cu căutare). Codul de bare este salvat acolo, iar la următoarea scanare aplicația recunoaște imediat sticla. Dacă intrarea are deja un alt cod de bare, aplicația întreabă dacă să fie înlocuit.</li>
+</ul>
+
 <!-- ───────────────── 4 ───────────────── -->
 <h2 id="drink">4. Băutul unui gin</h2>
 
 <p>Apasă <em>Bea</em> pe cardul ginului. Se deschide fereastra <em>Bea gin</em>:</p>
 <ul>
-<li><strong>Din ce loc a fost luată?</strong> – alege locul de pe raft de unde a fost luată sticla sau „Sticlă fără loc”. Locul devine liber.</li>
+<li><strong>Cantitate (cl)</strong> – porția turnată: 2, 4, 6, 10 sau o valoare proprie (<a href="#dram">4a</a>).</li>
+<li><strong>Din ce loc a fost luată?</strong> – apare doar dacă sticla se golește astfel: alege locul de pe raft de unde provine sau „Sticlă fără loc”. Locul devine liber.</li>
 <li><strong>Cu cine ai băut?</strong> – numele invitaților tăi (opțional).</li>
-<li><strong>Ocazie</strong> – Primăvară, Vară, Toamnă, Iarnă, Zi de naștere, Petrecere sau „Pur și simplu” (sunt permise mai multe).</li>
+<li><strong>Notă de degustare (opțional)</strong> – aromă, gust, impresie, dacă vrei cu <em>📷 Fă / alege o fotografie</em>.</li>
+<li><strong>Evaluare (obligatorie)</strong> – de la 1 la 5 stele. Evaluarea de până acum a ginului este preselectată; cea nouă se aplică apoi și ginului.</li>
+<li><strong>Ocazie</strong> – Primăvară, Vară, Toamnă, Iarnă, Zi de naștere, Petrecere, „Pur și simplu” sau „Degustare de gin” (sunt permise mai multe).</li>
 </ul>
-<p><em>Bea</em> scoate o sticlă și creează o intrare în <a href="#history">Istoric</a>. Confetti și sunet sărbătoresc momentul (pot fi dezactivate în Setări). Dacă este <strong>ultima sticlă</strong>, aplicația te anunță: ginul este apoi eliminat din bar (dar rămâne în Istoric).</p>
+<p>Cu <em>🥂 Bea</em> porția este turnată și se creează o intrare în <a href="#history">Istoric</a>. O sticlă este scoasă din stoc abia când este goală. Confetti și sunet sărbătoresc momentul (pot fi dezactivate în Setări). Dacă astfel se golește <strong>ultima sticlă</strong>, aplicația te anunță: ginul este apoi eliminat din bar (dar rămâne în Istoric).</p>
 <div class="tip"><strong>Rapid prin scanare:</strong> Butonul rotund 🥂 din Bar fotografiază o etichetă, recunoaște ginul din barul tău și deschide imediat fereastra Bea.</div>
 
 <h2 id="dram">4a. Sticle, dramuri și note de degustare</h2>
@@ -157,25 +170,43 @@
 <li><strong>Nivel de umplere (obligatoriu):</strong> Câmpul este setat la 1 (plină). Introdu 0,5 pentru pe jumătate plină sau 0,25 pentru un sfert; funcționează și procente precum 50. Apasă <em>Enter</em> sau <em>OK ›</em> pentru a continua.</li>
 <li><strong>Loc de depozitare (obligatoriu):</strong> Raftul, nivelul și locul sunt completate cu ultimul loc folosit. Le poți modifica. Într-un loc încap oricâte sticle. Dacă nu există încă niciun raft, aplicația te întreabă dacă vrei să creezi unul în <em>Setări</em> (intrarea curentă se pierde).</li>
 <li><strong>De la un câmp la altul:</strong> După nivelul de umplere, cursorul sare la raft, apoi la nivel, apoi la loc și, în final, la butonul <em>Salvează</em>. Nu se salvează nimic până nu îl apeși.</li>
-<li><strong>Fotografiile tale:</strong> Cu <em>Fă / alege o fotografie</em> salvezi o imagine proprie a sticlei. Alege <em>📱 Doar pe acest telefon</em> sau <em>☁️ În cloud (pe toate dispozitivele)</em>. Fotografia din cloud apare pe fiecare dispozitiv cu același cod de sincronizare.</li>
+<li><strong>Fotografiile tale:</strong> Cu <em>Fă / alege o fotografie</em> salvezi o imagine proprie a sticlei; IA o decupează pe sticlă (<a href="#add">secțiunea 2</a>). Alege <em>📱 Doar pe acest telefon</em> sau <em>☁️ În cloud (pe toate dispozitivele)</em>. Fotografia din cloud apare pe fiecare dispozitiv cu același cod de sincronizare.</li>
 </ul>
+
+<h2 id="tasting">4c. Degustări de gin</h2>
+
+<p>Pentru o seară în grup: în Bar, apasă în bara de filtre <em>🍸 Degustări de gin</em>, apoi <em>Degustare de gin nouă</em>. Degustările rămân salvate împreună cu invitații și evaluările.</p>
+<h3>Planificare</h3>
+<ul>
+<li><strong>Titlu, Data, Locul, Tema / ocazia, Notă</strong> – toate opționale.</li>
+<li><strong>Invitați:</strong> tu ești deja în listă. Adaugi alte nume cu <em>Adaugă</em>.</li>
+<li><strong>Gin-urile în ordinea degustării:</strong> <em>+ Gin din bar</em> sau <em>+ Gin introdus manual</em>. Cu − și + setezi <strong>cl per invitat</strong>, cu ▲ și ▼ ordinea, cu ✕ elimini un gin.</li>
+<li><em>Fișă de degustare (PDF)</em> creează o foaie de tipărit cu câmpuri pentru evaluare și note.</li>
+</ul>
+<h3>Evaluare și rezultat</h3>
+<ul>
+<li><em>Introdu evaluările:</em> atinge un invitat, acordă stele, dacă vrei scrie o notă. O a doua atingere pe același număr șterge evaluarea.</li>
+<li><em>Vezi rezultatul</em> sortează ginurile după medie, arată <strong>Ginul preferat al serii</strong> și notele. <em>Rezultat (PDF)</em> îl salvează sau îl partajează.</li>
+</ul>
+<h3>Încheierea degustării</h3>
+<p>Cu <em>Încheie degustarea</em> alegi ce ginuri vrei să înregistrezi și apeși <em>Încheie</em>. Pentru fiecare gin se scad din sticlele tale <strong>cl per invitat × numărul de invitați</strong> (mai întâi din cele deschise; o sticlă golită iese din stoc) și se creează o intrare în Istoric – cu ocazia „Degustare de gin”, invitații, data degustării și media rotunjită a evaluărilor. Ginurile care nu sunt în Bar rămân doar în procesul-verbal. <em>Șterge degustarea</em> păstrează intrările din Istoric deja create.</p>
 
 <!-- ───────────────── 5 ───────────────── -->
 <h2 id="racks">5. Rafturi și depozitare</h2>
 
 <h3>Definirea și editarea rafturilor</h3>
-<p><strong>Setări → Rafturi</strong> (apasă titlul pentru a deschide): introdu numele, nivelurile, locurile pe nivel și sticlele pe loc, apoi apasă ＋. „Sticle/loc” este 1 pentru un suport de sticle și mai mare pentru podea sau ladă. În listă, fiecare raft are:</p>
+<p><strong>Setări → Rafturi</strong> (apasă titlul pentru a deschide): introdu numele, nivelurile și locurile pe nivel, apoi apasă ＋. Într-un loc încap oricâte sticle (și pe podea sau în ladă). În listă, fiecare raft are:</p>
 <ul>
 <li><strong>mânerul ⠿</strong> pentru a schimba ordinea și butonul <em>Sortează A–Z</em> sub listă,</li>
 <li>▦ pentru <strong>etichete QR</strong>, ✏️ pentru editare, 🧹 pentru golire și 🗑 pentru ștergere.</li>
 </ul>
-<p>Cu <strong>editare</strong> (✏️) poți redenumi raftul, schimba locurile pe nivel, adăuga niveluri sus sau jos, elimina niveluri și da fiecărui nivel propriul nume și număr de sticle. Sticlele care își pierd astfel locul sunt considerate ulterior „nedepozitate”; ginurile în sine rămân în Bar. Aplicația întreabă înainte de astfel de modificări.</p>
+<p>Cu <strong>editare</strong> (✏️) poți redenumi raftul, schimba locurile pe nivel, adăuga niveluri sus sau jos, elimina niveluri și da fiecărui nivel propriul nume. Sticlele care își pierd astfel locul sunt considerate ulterior „nedepozitate”; ginurile în sine rămân în Bar. Aplicația întreabă înainte de astfel de modificări.</p>
 <h3>Zona Rafturi</h3>
 <p>Sus alegi un raft cu ajutorul <strong>plăcilor</strong> (nume și „ocupate / locuri”). Ordinea poate fi schimbată și aici: pe PC trage o placă, pe ecrane tactile ține apăsată o placă aproximativ o jumătate de secundă, apoi trage. Dedesubt este <strong>planul barului</strong>: fiecare nivel cu locurile sale. Locurile ocupate arată o sticlă în culoarea stilului de gin.</p>
 <h3>Depozitarea</h3>
 <ol>
 <li>Apasă un gin din „Neatribuite” (lista poate fi filtrată după distilerie și țară) – sau apasă o indicație „nedepozitat” în Bar.</li>
-<li>Apasă un <strong>loc liber</strong>. Pentru podele și lăzi, aplicația depozitează câte sticle încap.</li>
+<li>Apasă un <strong>loc</strong>. Aplicația pune acolo toate sticlele încă nedepozitate ale acestui gin.</li>
 </ol>
 <p><strong>Scanează ginul și depozitează</strong> fotografiază eticheta, găsește ginul și te ghidează prin depozitare.</p>
 <h3>Locuri ocupate, mutare, eliminare</h3>
@@ -186,7 +217,7 @@
 <!-- ───────────────── 6 ───────────────── -->
 <h2 id="history">6. Istoric</h2>
 
-<p>Istoricul listează toate ginurile pe care le-ai băut, cu data, ginul, valoarea, invitații și ocazia. Poți filtra după stilul de gin și ocazie și poți edita o intrare (invitați, ocazie). Istoricul alimentează evaluările „Băute pe lună/an”, cheltuielile și frecvența din Statistici.</p>
+<p>Istoricul listează toate ginurile pe care le-ai băut, cu data, cantitatea, locul de depozitare, invitații, ocazia, <strong>stelele, nota de degustare și fotografia</strong> (o atingere pe fotografie o mărește). Poți filtra după stilul de gin și ocazie. O atingere pe o intrare deschide <em>Editează intrarea</em>: poți schimba invitații, nota, fotografia, evaluarea și ocazia. Sus apare valoarea ginurilor băute.</p>
 
 <!-- ───────────────── 7 ───────────────── -->
 <h2 id="wish">7. Listă de dorințe</h2>
@@ -238,13 +269,9 @@
 <p>De sus în jos:</p>
 <ul>
 <li><strong>Cifre cheie:</strong> sticle, ginuri, valoare totală, rating mediu.</li>
-<li><strong>După tip</strong> și <strong>Cele mai bune ginuri</strong> (după evaluare sau frecvență, filtrabile după stele).</li>
-<li><strong>După țară, regiune, distilerie:</strong> bare (până la 8, restul ca „+n în plus”); o apăsare caută în Bar. <strong>După an:</strong> coloane, derulabile lateral.</li>
-<li><strong>Prețuri:</strong> medie pe sticlă, cea mai ieftină, cea mai scumpă, categorii de preț (adaptate monedei tale) și valoare pe țară.</li>
-<li><strong>Depozit:</strong> ocupare în procente, locuri libere, sticle nedepozitate și o bară pentru fiecare raft (o apăsare sare la raft).</li>
-<li><strong>Băute:</strong> pe lună (ultimele 12) și pe an, plus cheltuielile pentru sticlele băute.</li>
-<li><strong>Cele mai bune țări și cele mai bune distilerii</strong> după evaluarea medie (Barul și Istoricul împreună).</li>
-<li><strong>De recumpărat:</strong> ginuri sub stocul minim (deschide lista de cumpărături), dorințele deschise și valoarea lor.</li>
+<li><strong>După tip:</strong> o bară pentru fiecare stil de gin (London Dry, Old Tom / Plymouth, Gin roz / cu fructe, Navy Strength, Altele); o atingere deschide Barul cu acest filtru.</li>
+<li><strong>Cele mai bune gin-uri</strong> după <em>★ Evaluare</em> sau <em>🥂 Frecvență</em>, filtrabile după stele; fără filtru apar primele zece. O atingere sare la gin.</li>
+<li><strong>Cantitate și prețuri:</strong> cantitatea în cl, sticle deschise, cantitatea turnată și numărul de porții, valoarea de piață comparată cu prețul de cumpărare și prețul mediu pe cl.</li>
 <li><!--taste--><strong>Gustul meu:</strong> De îndată ce ai evaluat cel puțin 10 ginuri, aplicația îți arată botanicele și regiunile preferate, stilul preferat, prețul tipic la 4–5 ★ și ce îți place mai puțin (fiecare de la 3 evaluări). O apăsare caută în Bar. Profilul se calculează din evaluările tale; nimic suplimentar nu este stocat pentru el.</li>
 </ul>
 <p>Secțiunile fără date (de ex. fără prețuri) sunt ascunse.</p>
@@ -258,12 +285,24 @@
 <tr><td>Exportă Excel</td><td>Ca fișier .xlsx</td></tr>
 <tr><td>Exportă PDF</td><td>Prezentare generală imprimabilă</td></tr>
 <tr id="kellerbuch"><td>Cartea pivniței (PDF)</td><td>Carte frumos concepută a colecției tale: pagină de sinteză, intrări grupate pe țări, totaluri pe pagină, totaluri generale și nivelul de umplere – utilizabilă și ca listă de inventar pentru asigurare (valorile provin din prețurile tale)</td></tr>
-<tr><td><strong>Backup JSON</strong></td><td><strong>Backup complet al datelor</strong> (ginuri, ape tonice, listă de dorințe, istoric, rafturi, rețete, nume afișat, fotografii proprii)</td></tr>
+<tr><td><strong>Backup JSON</strong></td><td><strong>Backup complet al datelor</strong> (ginuri, ape tonice, listă de dorințe, istoric, degustări de gin, rafturi, rețete proprii, favorite, raftul cu ierburi și garnituri, nume afișat, fotografii proprii)</td></tr>
 <tr><td>În clipboard</td><td>Copiază o listă text</td></tr>
 <tr><td>Importă JSON / CSV / Excel</td><td>Restaurează un backup sau citește un tabel</td></tr>
 </tbody></table>
 <p>Coloanele din CSV și Excel sunt: <strong>Nume, Anul îmbutelierii, Stil, Regiune, Țară, Botanice, ABV, Apă tonică potrivită, Raft, Nivel, Loc, Sticle, Evaluare, Preț, Notă</strong>. Importul acceptă și numele vechi ale coloanelor.</p>
 <div class="tip"><strong>Fă regulat un backup JSON.</strong> Importul JSON înlocuiește Barul cu backup-ul (aplicația întreabă mai întâi). Pe un dispozitiv nou, acesta restaurează totul. Alternativ, folosește sincronizarea în cloud (<a href="#sync">secțiunea 13</a>).</div>
+
+<h3>Backup automat</h3>
+<p>La <strong>Setări → Backup date</strong>, aplicația pentru iPhone poate crea singură backup-uri JSON:</p>
+<ul>
+<li><strong>Backup automat (JSON):</strong> Oprit, Zilnic, Săptămânal sau Lunar. Rulează la deschiderea aplicației și la revenirea în ea, de îndată ce un backup este scadent.</li>
+<li><strong>Backup-uri păstrate:</strong> 3, 7, 14 sau 30; cele mai vechi sunt șterse. Există un fișier pe zi.</li>
+<li><strong>Include și fotografiile (fișiere mai mari)</strong>.</li>
+<li><em>Fă backup acum</em> creează imediat un backup; <em>Partajează ultimul backup / salvează în iCloud</em> trimite mai departe cel mai nou fișier.</li>
+<li>Fișierele sunt în aplicația Fișiere, la „Pe iPhone-ul meu” › Gin-Factory › Sicherungen.</li>
+<li><strong>Restaurează din backup:</strong> atinge un fișier din listă. Aplicația întreabă înainte să înlocuiască datele existente.</li>
+</ul>
+<p>Versiunea web nu are backup automat; cu <em>Fă backup acum</em> poți salva sau partaja acolo un backup oricând.</p>
 
 <!-- ───────────────── 12 ───────────────── -->
 <h2 id="setup">12. Setări</h2>
@@ -275,12 +314,15 @@
 <li><strong>Limbă:</strong> 25 de variante de limbă, inclusiv germană, engleză, engleză (US) și multe altele. <strong>Moneda se schimbă automat</strong> (suedeză → coroană, engleză (US) → US $, engleză (UK) → £). Exemplu: când treci la suedeză, aplicația trece la SEK și întreabă dacă să <strong>convertească toate prețurile la cursul de astăzi al Băncii Centrale Europene</strong> („OK”) sau doar să schimbe eticheta („Anulează”). Nu există cursuri pentru RUB și UAH. Poți schimba moneda manual oricând.</li>
 <li><strong>Confetti și sunet la băut:</strong> ambele, doar confetti sau dezactivat.</li>
 <li><strong>Font:</strong> zece fonturi la alegere.</li>
+<li><strong>Scanează direct la adăugare:</strong> <em>Pornit – camera pornește cu +</em> sau <em>Oprit – completez formularul manual</em>.</li>
+<li><strong>🖼️ Atribuie mai multe fotografii:</strong> alege mai multe imagini din bibliotecă sau din fișiere și atribuie-le pe rând sticlelor tale (<em>Atribuie</em> sau <em>Omite</em>). Dacă numele fișierului se potrivește cu un gin, acesta este preselectat; 📷 marchează ginurile care au deja o fotografie (va fi înlocuită). Aceste fotografii nu sunt decupate și nu sunt trimise la IA.</li>
 </ul>
 <h3>Stocare</h3>
 <p><em>Doar acest dispozitiv</em> sau <em>Cloud</em> (cod de sincronizare, <a href="#sync">secțiunea 13</a>).</p>
 <!--cloud--><p>Cu <em>Cloud</em> selectat, găsești aici și <em>Versiuni în cloud</em>, cu care readuci stări anterioare din ultimele 30 de zile (<a href="#sync">secțiunea 13</a>).</p>
 <h3>Credite IA (doar aplicația pentru iPhone)</h3>
 <p>Arată scanările IA rămase, ID-ul dispozitivului și – la nevoie – <em>Reîncarcă credite</em> sau un cod de deblocare. Vezi <a href="#privacy">secțiunea 14</a>.</p>
+<p><em>Reîncarcă credite</em> oferă în aplicația pentru iPhone pachete de 50, 200 sau 500 de scanări IA ca achiziție unică; prețul este afișat în dialogul de cumpărare Apple. Dacă creditele nu pot fi adăugate imediat (de ex. fără conexiune), aplicația le recuperează la următoarea pornire sau la revenirea în ea.</p>
 <h3>Baza de date de gin-uri</h3>
 <ul>
 <li><strong>Actualizează toate gin-urile (AI):</strong> completează regiunea, țara, botanicele și prețul lipsă pentru toate ginurile (în versiunea web și imaginile sticlelor). Valorile existente rămân. <em>Sfat: exportă mai întâi un backup JSON.</em></li>
@@ -290,6 +332,7 @@
 <p>Vezi <a href="#racks">secțiunea 5</a>. Titlul arată numărul de rafturi.</p>
 <h3>Confidențialitate, asistență, ghid, contact</h3>
 <p>Linkurile <em>Politica de confidențialitate</em> și <em>Asistență și ajutor</em> duc la politica de confidențialitate și la pagina de asistență. Butonul <em>Ghid de utilizare</em> deschide acest ghid. În partea de jos găsești <strong>versiunea</strong> aplicației – te rugăm să o menționezi când ne contactezi. În zona derulantă <em>Contact</em> sunt numele dezvoltatorului și rândul „Last Build: data”.</p>
+<p>În aplicația din App Store există și <em>⭐ Evaluarea aplicației</em>. Din când în când, după un pahar cu o evaluare bună, aplicația cere ea însăși o evaluare prin fereastra Apple.</p>
 
 <!-- ───────────────── 13 ───────────────── -->
 <h2 id="sync">13. Sincronizarea a două dispozitive</h2>
@@ -298,9 +341,9 @@
 <ol>
 <li><strong>Primul dispozitiv:</strong> Setări → Stocare → <em>Cloud</em> → <em>Creează un cod de sincronizare nou</em>. Codul apare pe ecran; cu <em>Salvează codul prin e-mail</em> ți-l trimiți ție.</li>
 <li><strong>Al doilea dispozitiv:</strong> Setări → Stocare → <em>Cloud</em> → introdu codul (litere mici, fără spații) → Conectează. Dacă dispozitivul conține deja ginuri, aplicația întreabă dacă să le îmbine cu datele din cloud.</li>
-<li>După aceea, ambele dispozitive se sincronizează automat (de ex. la deschiderea aplicației); <em>Sincronizează acum</em> o declanșează manual. Regula este: <strong>câștigă cea mai recentă modificare</strong>.</li>
+<li>După aceea, ambele dispozitive se sincronizează automat (de ex. la deschiderea aplicației); <em>Sincronizează acum</em> o declanșează manual. Regula este: <strong>câștigă cea mai recentă modificare</strong> – și anume pentru fiecare intrare în parte (gin, dorință, intrare din Istoric, degustare de gin, rețetă). Ce ai șters rămâne șters.</li>
 </ol>
-<p>Ginurile, apele tonice, lista de dorințe, istoricul, rafturile, rețetele și setări precum limba și moneda sunt sincronizate. <strong>Nu sunt sincronizate</strong> fotografiile proprii și datele specifice dispozitivului. Oricine îți cunoaște codul îți poate vedea barul – partajează-l doar cu persoane în care ai încredere. Păstrează și un backup JSON.</p>
+<p>Ginurile, apele tonice, lista de dorințe, istoricul, degustările de gin, rafturile, rețetele, favoritele, raftul cu ierburi și garnituri și setări precum limba și moneda sunt sincronizate. Fotografiile proprii ale sticlelor sunt sincronizate dacă le salvezi <em>În cloud</em>; fotografiile din Istoric ajung automat în cloud când acesta este activat. <strong>Nu sunt sincronizate</strong> fotografiile <em>Doar pe acest telefon</em> și datele specifice dispozitivului. Oricine îți cunoaște codul îți poate vedea barul – partajează-l doar cu persoane în care ai încredere. Păstrează și un backup JSON.</p>
 <h3>iPhone nou: regăsirea backup-ului</h3>
 <p>În aplicația pentru iPhone, codul de sincronizare este păstrat suplimentar în iCloud Keychain. Dacă te conectezi pe un iPhone nou cu același Apple ID și iCloud Keychain este activat, aplicația găsește singură codul și se oferă să încarce backup-ul (<em>Încarcă backup-ul</em>). Sincronizarea Keychain poate dura câteva minute. Dacă nu funcționează, introdu codul manual. Versiunea web (Safari, ecranul principal) nu are acces la Keychain; acolo ai nevoie tu însuți de cod.</p>
 <h3>Versiuni în cloud</h3>
@@ -312,9 +355,10 @@
 <h2 id="privacy">14. IA, confidențialitate și costuri</h2>
 
 <ul>
-<li><strong>Pentru ce se folosește IA?</strong> Scanarea etichetei, căutarea ginului, găsirea prețurilor, atribuirea apei tonice, Perfect serve (Recomandare AI), rețeta pentru un gin și „Actualizează toate gin-urile”. Fotografia sau numele ginului este trimis prin serverul nostru către un serviciu IA (Anthropic, SUA) pentru evaluare – fără nume sau conturi. Aplicația îți cere consimțământul înainte de prima utilizare. <em>Sfat pe bază de reguli</em> și rețetele gata făcute din bibliotecă nu folosesc IA.</li>
+<li><strong>Pentru ce se folosește IA?</strong> Scanarea etichetei, căutarea ginului, găsirea prețurilor, atribuirea apei tonice, Perfect serve (Recomandare AI), rețeta pentru un gin, „Actualizează toate gin-urile” și decuparea fotografiilor proprii pe sticlă. Fotografia sau numele ginului este trimis prin serverul nostru către un serviciu IA (Anthropic, SUA) pentru evaluare – fără nume sau conturi. Aplicația îți cere consimțământul înainte de prima utilizare. <em>Sfat pe bază de reguli</em> și rețetele gata făcute din bibliotecă nu folosesc IA.</li>
+<li><strong>Fotografii proprii:</strong> la <em>Fă / alege o fotografie</em> (gin sau Istoric), o fotografie micșorată ajunge la IA, care stabilește doar poziția sticlei; decuparea se face pe dispozitivul tău. Fotografiile din <em>Atribuie mai multe fotografii</em> nu sunt trimise la IA.</li>
 <li><strong>Scanarea codului de bare</strong> trimite doar numărul către o bază de date gratuită de produse și nu consumă niciun credit IA.</li>
-<li><strong>Costuri (aplicația pentru iPhone):</strong> 50 de apeluri IA per instalare sunt incluse în prețul de achiziție; mai multe pot fi cumpărate ca achiziție unică opțională (fără abonament, creditele nu expiră). Tot restul din aplicație nu costă nimic în plus. Când creditele s-au terminat, totul în afară de funcțiile IA continuă să funcționeze.</li>
+<li><strong>Costuri (aplicația pentru iPhone):</strong> 50 de apeluri IA per instalare sunt incluse în prețul de achiziție; mai multe pot fi cumpărate ca achiziție unică opțională în pachete de 50, 200 sau 500 (fără abonament, creditele nu expiră). Tot restul din aplicație nu costă nimic în plus. Când creditele s-au terminat, totul în afară de funcțiile IA continuă să funcționeze.</li>
 <li><strong>Date:</strong> Totul rămâne pe dispozitivul tău atâta timp cât nu activezi cloud-ul. Fără reclame, fără urmărire, fără cont de utilizator. Detalii în <a href="datenschutz.html">politica de confidențialitate</a> (în germană).</li>
 </ul>
 

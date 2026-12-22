@@ -19,14 +19,14 @@
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('gf_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html" selected>English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
 <h1>User guide – Gin-Factory</h1>
-<p><small>Updated: 15 November 2026 · App version 2.0</small></p>
+<p><small>Updated: 22 December 2026 · App version 1.0</small></p>
 
 <div class="toc">
 <strong>Contents</strong><ol>
 <li><a href="#start">Overview and first steps</a></li>
 <li><a href="#add">Adding a gin</a></li>
-<li><a href="#cellar">The bar</a></li>
-<li><a href="#drink">Drinking a gin</a><br><small>↳ <a href="#dram">4a. Bottles, drams and tasting notes</a></small><br><small>↳ <a href="#addflow">4b. Adding a bottle: scan, fill level, storage place</a></small></li>
+<li><a href="#cellar">The bar</a><br><small>↳ <a href="#shopcheck">3a. Check in store</a></small></li>
+<li><a href="#drink">Drinking a gin</a><br><small>↳ <a href="#dram">4a. Bottles, drams and tasting notes</a></small><br><small>↳ <a href="#addflow">4b. Adding a bottle: scan, fill level, storage place</a></small><br><small>↳ <a href="#tasting">4c. Gin tastings</a></small></li>
 <li><a href="#racks">Racks and storing</a></li>
 <li><a href="#history">History</a></li>
 <li><a href="#wish">Wishlist</a></li>
@@ -47,7 +47,7 @@
 <p>At the bottom (on PC and iPad landscape: on the left) you find the bar with eight areas:</p>
 <table>
 <tbody><tr><th>Area</th><th>Purpose</th></tr>
-<tr><td><strong>Bar</strong></td><td>All gins and tonic waters, search, filters, sorting, add a gin, drink</td></tr>
+<tr><td><strong>Bar</strong></td><td>All gins and tonic waters, search, filters, sorting, add a gin, drink, check in store, gin tastings</td></tr>
 <tr><td><strong>Statistics</strong></td><td>Evaluations of stock, value, styles and ratings</td></tr>
 <tr><td><strong>Recipes</strong></td><td>Gin classics and cocktails, your own recipes, herb and garnish shelf</td></tr>
 <tr><td><strong>History</strong></td><td>The gins you have drunk</td></tr>
@@ -77,10 +77,10 @@
 <li><strong>Bottling year:</strong> the year the bottle was filled. <strong>Botanicals</strong> are the ingredients such as juniper, coriander, citrus peel or cucumber, <strong>ABV (% vol.)</strong> is the alcohol content in percent.</li>
 <li><strong>Stock, Min and Max:</strong> If you enter a minimum, the app warns you when the stock falls below it and offers to put the gin on the wishlist (<a href="#cellar">section 3</a>).</li>
 <li><strong>Matching tonic water:</strong> the tonic that goes with this gin (see below).</li>
-<li><strong>Own photo:</strong> “Take / choose photo” attaches a photo to the gin. It stays on this device and is included in the JSON backup, but is not synchronised to the cloud.</li>
+<li><strong>Own photo:</strong> <em>📷 Take / choose photo</em> attaches a photo to the gin. The AI finds the bottle in it and the app crops the photo to the bottle. For this a reduced photo is sent to the AI service (<a href="#privacy">section 14</a>); in the iPhone app this is an AI request that uses your credit. If no bottle is found or the AI is not available, the photo is kept uncropped. With the cloud turned on, choose under <em>Save photo</em> between <em>☁️ In the cloud (on all devices)</em> and <em>📱 Only on this phone</em>. <em>Remove photo</em> takes it away again.</li>
 </ul>
 <h3>b) Scan label (AI)</h3>
-<p>Tap <em>Scan label (AI)</em> and photograph the bottle label. The AI reads name, bottling year, style, region, country, botanicals and ABV. Check the values and save. Before the first use the app asks for your consent (<a href="#privacy">section 14</a>).</p>
+<p>Tap <em>Scan label (AI)</em> and photograph the bottle label. The AI reads name, bottling year, style, region, country, botanicals and ABV. Check the values and save. Before the first use the app asks for your consent (<a href="#privacy">section 14</a>). The label photo is also kept as the gin's own photo, cropped to the bottle if the whole bottle is visible (no extra AI request). If the label apparently does not show a gin but, for example, a whiskey or wine, the app asks: “Add it anyway?”</p>
 <h3>c) Scan barcode</h3>
 <p>Tap <em>Scan barcode</em> and hold the bottle's barcode in the frame. The app looks the number up in a free product database (no cost, no AI credit) and, if found, fills in <strong>name, producer and gin style</strong>. It completes the bottling year from the name or asks for it.</p>
 <ul>
@@ -114,16 +114,29 @@
 <h3>Stock, Min/Max and the shopping list</h3>
 <p>If you enter a minimum (and optionally a maximum) for a gin, the card shows “Stock · Min · Max” and warns with ⚠ when you are below it. The <em>Reorder</em> button opens the <strong>shopping list</strong>: it lists all gins under their minimum (the target is the maximum, otherwise the minimum). You can share or copy the list, or put the gins on the wishlist.</p>
 
+<h2 id="shopcheck">3a. Check in store</h2>
+
+<p>Standing in a shop and wondering whether you already have this gin? In the bar, tap <em>🛒 Check in store</em> in the filter row and scan the barcode of the bottle. This uses no AI credit.</p>
+<ul>
+<li>The app shows whether the gin is <strong>In your collection</strong> (with number of bottles and storage slot), whether you have <strong>Drunk before</strong> it (with rating and date) and whether it is <strong>On your wish list</strong>. A ♥ shows that it matches your taste. Tapping a gin from your collection opens it in the bar.</li>
+<li>First the data on this device is checked. If the number is unknown there, the app looks the name up in the free product database and compares by name. Without a connection only the device is checked.</li>
+<li><em>Add to wish list</em> notes the gin, <em>Buy &amp; store</em> creates it; the known details and the barcode are already filled in.</li>
+<li><strong>Assigning an unknown barcode:</strong> tap <em>Assign to an existing product</em> and choose the matching entry from your collection, wish list or history (with search). The barcode is saved there and the next scan recognises the bottle right away. If the entry already has a different barcode, the app asks whether to replace it.</li>
+</ul>
+
 <!-- ───────────────── 4 ───────────────── -->
 <h2 id="drink">4. Drinking a gin</h2>
 
 <p>Tap <em>Drink</em> on the gin card. The <em>Drink gin</em> dialog opens:</p>
 <ul>
-<li><strong>Taken from which slot?</strong> – choose the rack slot the bottle came from, or “Bottle not stored”. The slot becomes free.</li>
+<li><strong>Amount (cl)</strong> – the serving that is poured: 2, 4, 6, 10 or your own value (<a href="#dram">4a</a>).</li>
+<li><strong>Taken from which slot?</strong> – appears only if this empties the bottle: choose the rack slot it came from, or “Bottle not in a slot”. The slot becomes free.</li>
 <li><strong>Drunk with whom?</strong> – names of your guests (optional).</li>
-<li><strong>Occasion</strong> – Spring, Summer, Autumn, Winter, Birthday, Party or “Just because” (several allowed).</li>
+<li><strong>Tasting note (optional)</strong> – aroma, taste, impression, with <em>📷 Take / choose photo</em> if you like.</li>
+<li><strong>Rating (required)</strong> – 1 to 5 stars. An existing rating of the gin is preselected; the new one then also applies to the gin.</li>
+<li><strong>Occasion</strong> – Spring, Summer, Autumn, Winter, Birthday, Party, “Just because” or “Tasting” (several allowed).</li>
 </ul>
-<p><em>Drink</em> removes one bottle and creates an entry in the <a href="#history">History</a>. Confetti and sound celebrate it (can be switched off in Setup). If it is the <strong>last bottle</strong>, the app tells you: the gin then disappears from the bar (but stays in the History).</p>
+<p><em>🥂 Drink</em> pours the serving and creates an entry in the <a href="#history">History</a>. A bottle is only taken out of stock once it is empty. Confetti and sound celebrate it (can be switched off in Setup). If this empties the <strong>last bottle</strong>, the app tells you: the gin then disappears from the bar (but stays in the History).</p>
 <p>How to enjoy the gin at its best is told by the <a href="#serve">perfect serve</a>.</p>
 <div class="tip"><strong>Quick by scan:</strong> The round 🥂 button in the bar photographs a label, recognises the gin in your bar and opens the Drink dialog right away.</div>
 
@@ -157,25 +170,43 @@
 <li><strong>Fill level (required):</strong> The field is set to 1 (full). Enter 0.5 for half full or 0.25 for a quarter; percentages such as 50 also work. Press <em>Return</em> or <em>OK ›</em> to continue.</li>
 <li><strong>Storage place (required):</strong> Rack, level and slot are pre-filled with the place you used last. You can change them. Any number of bottles fit in one slot. If there is no rack yet, the app asks whether you want to create one under <em>Setup</em> (your current entry is lost in the process).</li>
 <li><strong>Field to field:</strong> After the fill level the cursor jumps to the rack, then the level, then the slot, and finally to the <em>Save</em> button. Nothing is saved until you tap it.</li>
-<li><strong>Your own photos:</strong> Use <em>Take / choose photo</em> to save your own picture of the bottle. Choose <em>Only on this phone</em> or <em>In the cloud (on all devices)</em>. A cloud photo appears on every device with the same sync code.</li>
+<li><strong>Your own photos:</strong> Use <em>Take / choose photo</em> to save your own picture of the bottle; the AI crops it to the bottle (<a href="#add">section 2</a>). Choose <em>Only on this phone</em> or <em>In the cloud (on all devices)</em>. A cloud photo appears on every device with the same sync code.</li>
 </ul>
+
+<h2 id="tasting">4c. Gin tastings</h2>
+
+<p>For an evening together: in the bar, tap <em>🍸 Gin tastings</em> in the filter row, then <em>New tasting</em>. Tastings stay saved with their guests and ratings.</p>
+<h3>Planning</h3>
+<ul>
+<li><strong>Title, Date, Place, Theme / occasion, Note</strong> – all optional.</li>
+<li><strong>Guests:</strong> you are already on the list. Enter more names with <em>Add</em>.</li>
+<li><strong>Gins in tasting order:</strong> <em>+ Gin from the bar</em> or <em>+ Gin by hand</em>. Set <strong>cl per guest</strong> with − and +, the order with ▲ and ▼, and remove a gin with ✕.</li>
+<li><em>Tasting sheet (PDF)</em> creates a sheet to print with fields for rating and notes.</li>
+</ul>
+<h3>Rating and result</h3>
+<ul>
+<li><em>Enter ratings:</em> tap a guest, give stars, add a note if you like. Tapping the same number again clears the rating.</li>
+<li><em>View result</em> sorts the gins by average and shows the <strong>Favourite of the evening</strong> and the notes. <em>Result (PDF)</em> saves or shares it.</li>
+</ul>
+<h3>Finishing the tasting</h3>
+<p>With <em>Finish tasting</em> you choose which gins to book and tap <em>Finish</em>. For each gin, <strong>cl per guest × number of guests</strong> is taken from your bottles (open ones first; an emptied bottle leaves the stock) and entered in the History – with the occasion “Tasting”, the guests, the date of the tasting and the rounded average rating. Gins that are not in the bar stay in the record only. <em>Delete tasting</em> keeps history entries already created.</p>
 
 <!-- ───────────────── 5 ───────────────── -->
 <h2 id="racks">5. Racks and storing</h2>
 
 <h3>Defining and editing racks</h3>
-<p><strong>Setup → Racks</strong>: enter name, levels, slots per level and bottles per slot, then tap ＋. “Bottles/slot” is 1 for a bottle rack and larger for a floor or crate. In the list each rack has:</p>
+<p><strong>Setup → Racks</strong>: enter name, levels and places per level, then tap ＋. Any number of bottles fit in one slot (floor or crate too). In the list each rack has:</p>
 <ul>
 <li>the <strong>handle ⠿</strong> to change the order, and the <em>Sort A–Z</em> button below the list,</li>
 <li>▦ for <strong>QR labels</strong>, ✏️ to edit, 🧹 to empty and 🗑 to delete.</li>
 </ul>
-<p>With <strong>edit</strong> (✏️) you can rename the rack, change the slots per level, add levels on top or at the bottom, remove levels, and give each level its own name and bottle count. Bottles that lose their slot this way count as “not stored” afterwards; the gins themselves stay in the bar. The app asks before such changes.</p>
+<p>With <strong>edit</strong> (✏️) you can rename the rack, change the slots per level, add levels on top or at the bottom, remove levels, and give each level its own name. Bottles that lose their slot this way count as “not stored” afterwards; the gins themselves stay in the bar. The app asks before such changes.</p>
 <h3>The Racks area</h3>
 <p>At the top you choose a rack with the <strong>tiles</strong> (name and “filled / slots”). The order can also be changed here: on a PC drag a tile, on touch screens press and hold a tile for about half a second, then drag. Below is the <strong>bar plan</strong>: each level with its slots. Occupied slots show a bottle in the colour of the gin style.</p>
 <h3>Storing</h3>
 <ol>
 <li>Tap a gin under “Unassigned” (the list can be filtered by distillery and country) – or tap a “not stored” hint in the bar.</li>
-<li>Tap a <strong>free slot</strong>. For floors and crates the app stores as many bottles as fit.</li>
+<li>Tap a <strong>slot</strong>. The app puts all bottles of this gin that are not stored yet there.</li>
 </ol>
 <p><strong>Scan &amp; store gin</strong> photographs the label, finds the gin and guides you through storing.</p>
 <h3>Occupied slots, moving, removing</h3>
@@ -186,7 +217,7 @@
 <!-- ───────────────── 6 ───────────────── -->
 <h2 id="history">6. History</h2>
 
-<p>The History lists all gins you have drunk with date, gin, value, guests and occasion. You can filter by gin style and occasion and edit an entry (guests, occasion). At the top is the total value of the gins you drank.</p>
+<p>The History lists all gins you have drunk with date, amount, storage slot, guests, occasion, <strong>stars, tasting note and photo</strong> (tap the photo to enlarge it). You can filter by gin style and occasion. Tapping an entry opens <em>Edit entry</em>: guests, note, photo, rating and occasion can all be changed. At the top is the value of the gins you drank.</p>
 
 <!-- ───────────────── 7 ───────────────── -->
 <h2 id="wish">7. Wishlist</h2>
@@ -251,6 +282,7 @@
 <li><strong>Key figures:</strong> bottles, gins, total value, avg rating.</li>
 <li><strong>By type:</strong> a bar per gin style (London Dry, Old Tom / Plymouth, Pink / Fruit gin, Navy Strength, Other); a tap opens the bar with that filter.</li>
 <li><strong>Top gins</strong> by <em>★ Rating</em> or <em>🥂 Frequency</em>, filterable by stars; without a filter the best ten appear. A tap jumps to the gin.</li>
+<li><strong>Volume and prices:</strong> volume in cl, open bottles, amount poured and number of servings, market value compared with the purchase price, and average price per cl.</li>
 <li><!--taste--><strong>My taste:</strong> Once you have rated at least 10 gins, the app shows your favorite botanicals and regions, your preferred style, the typical price for 4–5 ★ and what you like less (each needs at least 3 ratings). Tapping an entry searches the bar. The profile is calculated from your ratings; nothing extra is stored for it.</li>
 </ul>
 <p>Sections without data (e.g. without prices) are hidden.</p>
@@ -264,13 +296,25 @@
 <tr><td>Export Excel</td><td>As .xlsx file</td></tr>
 <tr><td>Export PDF</td><td>Printable overview</td></tr>
 <tr id="kellerbuch"><td>Cellar book (PDF)</td><td>Nicely designed book of your collection: summary page, entries grouped by country, page and grand totals and fill level – also usable as an inventory list for insurance (values come from your own prices)</td></tr>
-<tr><td><strong>JSON backup</strong></td><td><strong>Complete data backup</strong> (gins, wishlist, history, racks, display name, own photos)</td></tr>
+<tr><td><strong>JSON backup</strong></td><td><strong>Complete data backup</strong> (gins, wishlist, history, tastings, racks, your own recipes, favourites, herb shelf, display name, own photos)</td></tr>
 <tr><td>To clipboard</td><td>Copy a text list</td></tr>
 <tr><td>Import JSON / CSV / Excel</td><td>Restore a backup or read in a table</td></tr>
 </tbody></table>
 <p>The columns in CSV and Excel are: <strong>Name, Abfüllung, Stil, Region, Land, Botanicals, Regal, Ebene, Platz, Flaschen, Bewertung, Preis, Alkohol %, Notiz</strong> (the headings are exported in German: bottling year, style, region, country, botanicals, rack, level, slot, bottles, rating, price, alcohol %, note).</p>
 <p>At the very bottom of the Export/Import area you find the collapsible <strong>Contact</strong> section: the developer's name, e-mail address and “<strong>Last Build: date</strong>” – the date of the installed version of the app.</p>
 <div class="tip"><strong>Make a JSON backup regularly.</strong> The JSON import replaces the bar with the backup (the app asks first). On a new device this restores everything. Alternatively use cloud sync (<a href="#sync">section 13</a>).</div>
+
+<h3>Automatic backup</h3>
+<p>Under <strong>Setup → Data backup</strong> the iPhone app can create JSON backups by itself:</p>
+<ul>
+<li><strong>Automatic backup (JSON):</strong> Off, Daily, Weekly or Monthly. It runs when you open the app or return to it, as soon as a backup is due.</li>
+<li><strong>Backups to keep:</strong> 3, 7, 14 or 30; older ones are deleted. There is one file per day.</li>
+<li><strong>Include photos (larger files)</strong>.</li>
+<li><em>Back up now</em> creates a backup immediately; <em>Share last backup / save to iCloud</em> passes on the newest file.</li>
+<li>The files are in the Files app under “On My iPhone” › Gin-Factory › Sicherungen.</li>
+<li><strong>Restore from backup:</strong> tap a file in the list. The app asks before existing data is replaced.</li>
+</ul>
+<p>The web version has no automatic backup; there you can save or share a backup at any time with <em>Back up now</em>.</p>
 
 <!-- ───────────────── 12 ───────────────── -->
 <h2 id="setup">12. Setup (settings)</h2>
@@ -282,12 +326,15 @@
 <li><strong>Language:</strong> 25 language variants, including German, English, English (US) and many more. <strong>The currency changes automatically</strong> (e.g. Swedish → krona); the app tells you briefly. Prices you have already entered are not converted. You can change the currency by hand at any time.</li>
 <li><strong>Confetti &amp; sound when drinking:</strong> both, confetti only, or off.</li>
 <li><strong>Font:</strong> ten fonts to choose from.</li>
+<li><strong>Scan right away when adding:</strong> <em>On – camera starts with the +</em> or <em>Off – fill in the form by hand</em>.</li>
+<li><strong>🖼️ Assign several photos:</strong> choose several pictures from your library or Files and assign them to your bottles one after another (<em>Assign</em> or <em>Skip</em>). If the file name matches a gin, it is preselected; 📷 marks gins that already have a photo (it gets replaced). These photos are not cropped and not sent to the AI.</li>
 </ul>
 <h3>Storage</h3>
 <p><em>This device only</em> or <em>Cloud</em> (sync code, <a href="#sync">section 13</a>).</p>
 <!--cloud--><p>With <em>Cloud</em> selected you will also find <em>Cloud versions</em> here, which bring back earlier versions from the last 30 days (<a href="#sync">section 13</a>).</p>
 <h3>AI credits (iPhone app only)</h3>
 <p>Shows the remaining AI scans, the device ID and – when needed – <em>Add credits</em> or an unlock code. See <a href="#privacy">section 14</a>.</p>
+<p><em>Add credits</em> offers packs of 50, 200 or 500 AI scans as a one-time purchase in the iPhone app; the price is shown in Apple's purchase dialog. If the credits cannot be added right away (e.g. without a connection), the app catches up at the next start or when you return to it.</p>
 <h3>Gin database</h3>
 <ul>
 <li><strong>Update all gins (AI):</strong> fills in missing region, country, botanicals and price for all gins (in the web version also bottle images). Existing values stay. <em>Tip: export a JSON backup first.</em></li>
@@ -297,6 +344,7 @@
 <p>See <a href="#racks">section 5</a>.</p>
 <h3>Privacy, guide, support</h3>
 <p>The three buttons <em>Privacy policy</em>, <em>Guide</em> (opens this guide in your language) and <em>Support &amp; help</em> lead to the respective pages.</p>
+<p>The app from the App Store also has <em>⭐ Rate the app</em>. Now and then, after a good rating when drinking, the app also asks by itself with Apple's rating window.</p>
 
 <!-- ───────────────── 13 ───────────────── -->
 <h2 id="sync">13. Syncing two devices</h2>
@@ -305,9 +353,9 @@
 <ol>
 <li><strong>First device:</strong> Setup → Storage → <em>Cloud</em> → <em>Create new sync code</em>. The code appears on screen; with <em>Save code via email</em> you send it to yourself.</li>
 <li><strong>Second device:</strong> Setup → Storage → <em>Cloud</em> → enter the code (lowercase, no spaces) → Connect. If the device already contains gins, the app asks whether to merge them with the cloud data.</li>
-<li>After that both devices sync automatically (e.g. when the app is opened); <em>Sync now</em> triggers it by hand. The rule is: <strong>the latest change wins</strong>.</li>
+<li>After that both devices sync automatically (e.g. when the app is opened); <em>Sync now</em> triggers it by hand. The rule is: <strong>the latest change wins</strong> – for each entry separately (gin, wish, history entry, tasting, recipe). What you have deleted stays deleted.</li>
 </ol>
-<p>Gins and tonics, wishlist, history, racks, recipes, favourites, herb and garnish shelf and settings such as language and currency are synchronised. <strong>Not synchronised</strong> are own photos and device-specific data. Anyone who knows your code can see your gins – only share it with people you trust. Also keep a JSON backup.</p>
+<p>Gins and tonics, wishlist, history, tastings, racks, recipes, favourites, herb and garnish shelf and settings such as language and currency are synchronised. Your own bottle photos are synchronised if you save them <em>In the cloud</em>; with the cloud turned on, photos in the History go along automatically. <strong>Not synchronised</strong> are photos saved <em>Only on this phone</em> and device-specific data. Anyone who knows your code can see your gins – only share it with people you trust. Also keep a JSON backup.</p>
 <h3>New iPhone: finding your backup again</h3>
 <p>In the iPhone app the sync code is also kept in iCloud Keychain. If you sign in on a new iPhone with the same Apple ID and iCloud Keychain is turned on, the app finds the code by itself and offers to load the backup (<em>Load backup</em>). The Keychain can take a few minutes to sync. If it does not work, enter the code by hand. The web version (Safari, Home Screen) has no Keychain access; there you need the code yourself.</p>
 <h3>Cloud versions</h3>
@@ -319,9 +367,10 @@
 <h2 id="privacy">14. AI, privacy and costs</h2>
 
 <ul>
-<li><strong>What is AI used for?</strong> Scan label, look up gin, find prices, “Update all gins”, tonic pairing, the AI recommendation for the perfect serve and “Create recipe”. The photo or the gin name is sent via our server to an AI service (Anthropic, USA) for evaluation – without names or accounts. The app asks for your consent before the first use.</li>
+<li><strong>What is AI used for?</strong> Scan label, look up gin, find prices, “Update all gins”, tonic pairing, the AI recommendation for the perfect serve, “Create recipe” and cropping your own photos to the bottle. The photo or the gin name is sent via our server to an AI service (Anthropic, USA) for evaluation – without names or accounts. The app asks for your consent before the first use.</li>
+<li><strong>Own photos:</strong> with <em>Take / choose photo</em> (gin or History) a reduced photo goes to the AI, which only determines where the bottle is; the cropping happens on your device. Photos from <em>Assign several photos</em> are not sent to the AI.</li>
 <li><strong>Barcode scan</strong> only sends the number to a free product database and costs no AI credit. The rule-based tip in the perfect serve works offline and is free too.</li>
-<li><strong>Costs (iPhone app):</strong> 50 AI calls per installation are included in the purchase price; more can be bought as an optional one-time purchase (no subscription, credits do not expire). Everything else in the app costs nothing extra. When the credits are used up, everything except the AI functions keeps working.</li>
+<li><strong>Costs (iPhone app):</strong> 50 AI calls per installation are included in the purchase price; more can be bought as an optional one-time purchase in packs of 50, 200 or 500 (no subscription, credits do not expire). Everything else in the app costs nothing extra. When the credits are used up, everything except the AI functions keeps working.</li>
 <li><strong>Data:</strong> Everything stays on your device as long as you do not enable the cloud. No ads, no tracking, no user account. Details in the <a href="datenschutz.html">privacy policy</a> (German).</li>
 </ul>
 

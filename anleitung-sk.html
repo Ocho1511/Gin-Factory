@@ -19,15 +19,15 @@
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('gin_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html" selected>Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
 <h1>Používateľská príručka – Gin-Factory</h1>
-<p><small>Aktualizované: 15. novembra 2026 · Verzia aplikácie 2.0</small></p>
+<p><small>Aktualizované: 22. decembra 2026 · Verzia aplikácie 1.0</small></p>
 
 <div class="toc">
 
 <strong>Obsah</strong><ol>
 <li><a href="#start">Prehľad a prvé kroky</a></li>
 <li><a href="#add">Pridanie ginu a toniku</a></li>
-<li><a href="#cellar">Bar (vaša zbierka)</a></li>
-<li><a href="#drink">Vypitie ginu</a><br><small>↳ <a href="#dram">4a. Fľaše, dramy a degustačné poznámky</a></small><br><small>↳ <a href="#addflow">4b. Pridanie fľaše: skenovanie, stav naplnenia, miesto uloženia</a></small></li>
+<li><a href="#cellar">Bar (vaša zbierka)</a><br><small>↳ <a href="#shopcheck">3a. Skontrolovať v obchode</a></small></li>
+<li><a href="#drink">Vypitie ginu</a><br><small>↳ <a href="#dram">4a. Fľaše, dramy a degustačné poznámky</a></small><br><small>↳ <a href="#addflow">4b. Pridanie fľaše: skenovanie, stav naplnenia, miesto uloženia</a></small><br><small>↳ <a href="#tasting">4c. Degustácie ginu</a></small></li>
 <li><a href="#racks">Regály a uskladnenie</a></li>
 <li><a href="#history">História</a></li>
 <li><a href="#wish">Zoznam želaní</a></li>
@@ -48,7 +48,7 @@
 <p>Dole (na PC a iPade na šírku: vľavo) nájdete lištu s ôsmimi oblasťami:</p>
 <table>
 <tbody><tr><th>Oblasť</th><th>Účel</th></tr>
-<tr><td><strong>Bar</strong></td><td>Všetky vaše giny a tonicy, vyhľadávanie, filtre, zoradenie, pridanie ginu, vypitie</td></tr>
+<tr><td><strong>Bar</strong></td><td>Všetky vaše giny a tonicy, vyhľadávanie, filtre, zoradenie, pridanie ginu, vypitie, kontrola v obchode, degustácie ginu</td></tr>
 <tr><td><strong>Štatistiky</strong></td><td>Vyhodnotenia zásob, cien, uskladnenia a histórie pitia</td></tr>
 <tr><td><strong>Recepty</strong></td><td>Gin s tonikom a kokteily, polica s bylinkami a ozdobami, recept od AI</td></tr>
 <tr><td><strong>História</strong></td><td>Giny, ktoré ste vypili</td></tr>
@@ -78,10 +78,10 @@
 <li><strong>Rok plnenia</strong> je rok, v ktorom bola fľaša naplnená. <strong>Botanicals</strong> sú bylinky, korenie a ovocie v ginoch (napr. borievka, koriander, citrusová kôra) a <strong>ABV (% vol.)</strong> je obsah alkoholu v percentách.</li>
 <li><strong>Zásoba, Min a Max:</strong> Ak zadáte minimum, aplikácia vás upozorní, keď zásoba klesne pod neho, a ponúkne, že gin pridá do zoznamu želaní (<a href="#cellar">kapitola 3</a>).</li>
 <li><strong>Vhodný tonik:</strong> pozri nižšie, časť „Tonic Water ako vlastná kategória“.</li>
-<li><strong>Foto fľaše (URL z internetu):</strong> obrázok fľaše z internetu. <strong>Vlastné foto:</strong> „Odfotiť / vybrať foto“ pripojí k ginu vlastnú fotografiu. Zostane v tomto zariadení a je súčasťou zálohy JSON, ale do cloudu sa nesynchronizuje.</li>
+<li><strong>Foto fľaše (URL z internetu):</strong> obrázok fľaše z internetu. <strong>Vlastné foto:</strong> Tlačidlom <em>📷 Odfotiť / vybrať foto</em> pripojíte k ginu vlastnú fotografiu. AI na nej nájde fľašu a aplikácia na ňu fotku oreže („Fotka sa orezáva na fľašu …“). Na to sa zmenšená fotka odošle službe AI (<a href="#privacy">kapitola 14</a>); v aplikácii pre iPhone je to jedno volanie AI, ktoré sa odpočíta z vašich kreditov. Ak sa fľaša nerozpozná alebo AI nie je k dispozícii, fotka sa prevezme bez orezania. Pri zapnutom cloude si v poli <em>Uložiť fotku</em> vyberiete medzi <em>☁️ V cloude (na všetkých zariadeniach)</em> a <em>📱 Iba v tomto telefóne</em>. Tlačidlom <em>Odstrániť foto</em> ju znova odstránite.</li>
 </ul>
 <h3>b) Naskenovať etiketu (AI)</h3>
-<p>Ťuknite na <em>Naskenovať etiketu (AI)</em> a odfoťte etiketu fľaše. AI prečíta názov, rok, štýl, región, krajinu, destilérku, botanicals a ABV. Skontrolujte hodnoty a uložte. Pred prvým použitím vás aplikácia požiada o súhlas (<a href="#privacy">kapitola 14</a>).</p>
+<p>Ťuknite na <em>Naskenovať etiketu (AI)</em> a odfoťte etiketu fľaše. AI prečíta názov, rok, štýl, región, krajinu, destilérku, botanicals a ABV. Skontrolujte hodnoty a uložte. Pred prvým použitím vás aplikácia požiada o súhlas (<a href="#privacy">kapitola 14</a>). Fotka etikety sa pritom zároveň prevezme ako vlastná fotka ginu, orezaná na fľašu, ak ju vidno celú (bez ďalšieho volania AI). Ak etiketa zjavne neukazuje gin, ale napríklad whisky alebo víno, aplikácia sa opýta: „Napriek tomu pridať?“</p>
 <h3>c) Naskenovať čiarový kód</h3>
 <p>Ťuknite na <em>Naskenovať čiarový kód</em> a podržte čiarový kód fľaše v rámčeku. Aplikácia vyhľadá číslo v bezplatnej databáze produktov (bez nákladov, bez kreditu AI) a ak ho nájde, vyplní <strong>názov, výrobcu a štýl ginu</strong>. Rok plnenia doplní z názvu alebo sa naň opýta.</p>
 <ul>
@@ -115,16 +115,29 @@
 <h3>Zásoba, Min/Max a nákupný zoznam</h3>
 <p>Ak pri ginu zadáte minimum (a voliteľne maximum), karta ukazuje „Zásoba · Min · Max“ a pomocou ⚠ upozorní, keď ste pod ním. Tlačidlo <em>Dokúpiť</em> otvorí <strong>nákupný zoznam</strong>: uvádza všetky giny pod minimom (cieľom je maximum, inak minimum). Zoznam môžete zdieľať alebo skopírovať, alebo giny pridať do zoznamu želaní.</p>
 
+<h2 id="shopcheck">3a. Skontrolovať v obchode</h2>
+
+<p>Stojíte v obchode a rozmýšľate, či tento gin už máte? V Bare ťuknite na lište filtrov na <em>🛒 Skontrolovať v obchode</em> a naskenujte čiarový kód fľaše. Nestojí to žiadny kredit AI.</p>
+<ul>
+<li>Aplikácia ukáže, či je gin <strong>Vo vašej zbierke</strong> (s počtom fliaš a miestom uloženia), či bol <strong>Skôr vypité</strong> (s hodnotením a dátumom) a či je <strong>Na vašom zozname želaní</strong>. Znak ♥ ukazuje, že zodpovedá vašej chuti. Ťuknutím na gin zo zbierky ho otvoríte v Bare.</li>
+<li>Najprv sa kontroluje to, čo je uložené v tomto zariadení. Ak tam číslo nie je známe, aplikácia vyhľadá názov v bezplatnej databáze produktov a porovná podľa názvu. Bez pripojenia sa kontroluje iba zariadenie.</li>
+<li>Tlačidlom <em>Na zoznam želaní</em> si gin poznačíte, tlačidlom <em>Kúpiť &amp; uložiť</em> ho založíte; známe údaje a čiarový kód sú potom už vyplnené.</li>
+<li><strong>Priradenie neznámeho čiarového kódu:</strong> ťuknite na <em>Priradiť k existujúcemu produktu</em> a vyberte zodpovedajúci záznam zo zbierky, zoznamu želaní alebo Histórie (s vyhľadávaním). Čiarový kód sa tam uloží a pri ďalšom skenovaní aplikácia fľašu hneď spozná. Ak má záznam už iný čiarový kód, aplikácia sa opýta, či ho nahradiť.</li>
+</ul>
+
 <!-- ───────────────── 4 ───────────────── -->
 <h2 id="drink">4. Vypitie ginu</h2>
 
 <p>Na karte ginu ťuknite na <em>Vypiť</em>. Otvorí sa dialóg <em>Vypiť gin</em>:</p>
 <ul>
-<li><strong>Z ktorého miesta bola vzatá?</strong> – vyberte miesto v regáli, odkiaľ fľaša pochádza, alebo „Fľaša bez miesta“. Miesto sa uvoľní.</li>
+<li><strong>Množstvo (cl)</strong> – nalievaná porcia: 2, 4, 6, 10 alebo vlastná hodnota (<a href="#dram">4a</a>).</li>
+<li><strong>Z ktorého miesta bola vzatá?</strong> – zobrazí sa iba vtedy, keď sa fľaša tým vyprázdni: vyberte miesto v regáli, odkiaľ pochádza, alebo „Fľaša bez miesta“. Miesto sa uvoľní.</li>
 <li><strong>S kým ste pili?</strong> – mená vašich hostí (voliteľné).</li>
-<li><strong>Príležitosť</strong> – Jar, Leto, Jeseň, Zima, Narodeniny, Oslava alebo „Len tak“ (možno vybrať viac).</li>
+<li><strong>Poznámka z degustácie (nepovinné)</strong> – vôňa, chuť, dojem, na želanie s <em>📷 Odfotiť / vybrať foto</em>.</li>
+<li><strong>Hodnotenie (povinné)</strong> – 1 až 5 hviezdičiek. Doterajšie hodnotenie ginu je predvybrané; nové potom platí aj pre gin.</li>
+<li><strong>Príležitosť</strong> – Jar, Leto, Jeseň, Zima, Narodeniny, Oslava, „Len tak“ alebo „Degustácia ginu“ (možno vybrať viac).</li>
 </ul>
-<p><em>Vypiť</em> odoberie jednu fľašu a vytvorí záznam v <a href="#history">Histórii</a>. Oslavujú to konfety a zvuk (dá sa vypnúť v Nastaveniach). Ak je to <strong>posledná fľaša</strong>, aplikácia vás upozorní: gin sa potom z Baru odstráni (ale zostane v Histórii).</p>
+<p>Tlačidlom <em>🥂 Vypiť</em> sa porcia naleje a vytvorí sa záznam v <a href="#history">Histórii</a>. Fľaša sa zo zásob odoberie až vtedy, keď je prázdna. Oslavujú to konfety a zvuk (dá sa vypnúť v Nastaveniach). Ak sa pritom vyprázdni <strong>posledná fľaša</strong>, aplikácia vás upozorní: gin sa potom z Baru odstráni (ale zostane v Histórii).</p>
 <div class="tip"><strong>Rýchlo skenom:</strong> Okrúhle tlačidlo 🥂 v Bare odfotí etiketu, spozná gin vo vašom bare a rovno otvorí dialóg Vypiť.</div>
 
 <h2 id="dram">4a. Fľaše, dramy a degustačné poznámky</h2>
@@ -157,25 +170,43 @@
 <li><strong>Stav naplnenia (povinné):</strong> Pole je nastavené na 1 (plná). Zadaj 0,5 pre polovicu alebo 0,25 pre štvrtinu; fungujú aj percentá, napríklad 50. Pokračuj stlačením <em>Enter</em> alebo <em>OK ›</em>.</li>
 <li><strong>Miesto uloženia (povinné):</strong> Regál, úroveň a miesto sú predvyplnené naposledy použitým miestom. Môžeš ich zmeniť. Na jedno miesto sa zmestí ľubovoľný počet fliaš. Ak ešte neexistuje regál, aplikácia sa opýta, či ho chceš vytvoriť v <em>Nastavenia</em> (aktuálny zápis sa tým stratí).</li>
 <li><strong>Z poľa do poľa:</strong> Po stave naplnenia kurzor skočí na regál, potom na úroveň, potom na miesto a nakoniec na tlačidlo <em>Uložiť</em>. Nič sa neuloží, kým naň neklepneš.</li>
-<li><strong>Vlastné fotky:</strong> Cez <em>Odfotiť / vybrať foto</em> uložíš vlastný obrázok fľaše. Vyber <em>📱 Iba v tomto telefóne</em> alebo <em>☁️ V cloude (na všetkých zariadeniach)</em>. Fotka v cloude sa zobrazí na každom zariadení s rovnakým synchronizačným kódom.</li>
+<li><strong>Vlastné fotky:</strong> Cez <em>Odfotiť / vybrať foto</em> uložíš vlastný obrázok fľaše; AI ho oreže na fľašu (<a href="#add">kapitola 2</a>). Vyber <em>📱 Iba v tomto telefóne</em> alebo <em>☁️ V cloude (na všetkých zariadeniach)</em>. Fotka v cloude sa zobrazí na každom zariadení s rovnakým synchronizačným kódom.</li>
 </ul>
+
+<h2 id="tasting">4c. Degustácie ginu</h2>
+
+<p>Na spoločný večer: v Bare ťuknite na lište filtrov na <em>🍸 Degustácie ginu</em> a potom na <em>Nová degustácia ginu</em>. Degustácie zostávajú uložené aj s hosťami a hodnoteniami.</p>
+<h3>Plánovanie</h3>
+<ul>
+<li><strong>Názov, Dátum, Miesto, Téma / príležitosť, Poznámka</strong> – všetko nepovinné.</li>
+<li><strong>Hostia:</strong> vy už na zozname ste. Ďalšie mená pridáte tlačidlom <em>Pridať</em>.</li>
+<li><strong>Giny v poradí degustácie:</strong> <em>+ Gin z baru</em> alebo <em>+ Gin ručne</em>. Tlačidlami − a + nastavíte <strong>cl na hosťa</strong>, tlačidlami ▲ a ▼ poradie, tlačidlom ✕ gin odstránite.</li>
+<li><em>Degustačný list (PDF)</em> vytvorí list na vytlačenie s poľami pre hodnotenie a poznámky.</li>
+</ul>
+<h3>Hodnotenie a výsledok</h3>
+<ul>
+<li><em>Zadať hodnotenia:</em> ťuknite na hosťa, udeľte hviezdičky, na želanie napíšte poznámku. Druhé ťuknutie na rovnaké číslo hodnotenie zmaže.</li>
+<li><em>Zobraziť výsledok</em> zoradí giny podľa priemeru, ukáže <strong>Obľúbený gin večera</strong> a poznámky. <em>Výsledok (PDF)</em> ho uloží alebo zdieľa.</li>
+</ul>
+<h3>Ukončenie degustácie</h3>
+<p>Tlačidlom <em>Ukončiť degustáciu</em> vyberiete, ktoré giny chcete zaúčtovať, a ťuknete na <em>Ukončiť</em>. Pri každom gine sa z vašich fliaš odpočíta <strong>cl na hosťa × počet hostí</strong> (najprv z otvorených; vyprázdnená fľaša opustí zásoby) a zapíše sa do Histórie – s príležitosťou „Degustácia ginu“, hosťami, dátumom degustácie a zaokrúhleným priemerným hodnotením. Giny, ktoré nie sú v Bare, zostanú iba v protokole. <em>Zmazať degustáciu</em> ponechá už vytvorené záznamy v Histórii.</p>
 
 <!-- ───────────────── 5 ───────────────── -->
 <h2 id="racks">5. Regály a uskladnenie</h2>
 
 <h3>Definovanie a úprava regálov</h3>
-<p><strong>Nastavenia → Regály</strong> (ťuknutím na nadpis otvoríte): zadajte názov, úrovne, miesta na úroveň a fľaše na miesto, potom ťuknite na ＋. „Fliaš/miesto“ je 1 pre stojan na fľaše a viac pre podlahu alebo debnu. V zozname má každý regál:</p>
+<p><strong>Nastavenia → Regály</strong> (ťuknutím na nadpis otvoríte): zadajte názov, úrovne a miesta na úroveň, potom ťuknite na ＋. Na jedno miesto sa zmestí ľubovoľný počet fliaš (aj na podlahe alebo v debne). V zozname má každý regál:</p>
 <ul>
 <li><strong>úchyt ⠿</strong> na zmenu poradia a pod zoznamom tlačidlo <em>Zoradiť A–Z</em>,</li>
 <li>▦ pre <strong>QR štítky</strong>, ✏️ na úpravu, 🧹 na vyprázdnenie a 🗑 na zmazanie.</li>
 </ul>
-<p>Pomocou <strong>úpravy</strong> (✏️) môžete regál premenovať, zmeniť počet miest na úroveň, pridať úrovne hore alebo dole, úrovne odstrániť a dať každej úrovni vlastný názov a počet fliaš. Fľaše, ktoré tým stratia miesto, sa potom počítajú ako „neuskladnené“; samotné giny zostávajú v Bare. Pred takýmito zmenami sa aplikácia opýta.</p>
+<p>Pomocou <strong>úpravy</strong> (✏️) môžete regál premenovať, zmeniť počet miest na úroveň, pridať úrovne hore alebo dole, úrovne odstrániť a dať každej úrovni vlastný názov. Fľaše, ktoré tým stratia miesto, sa potom počítajú ako „neuskladnené“; samotné giny zostávajú v Bare. Pred takýmito zmenami sa aplikácia opýta.</p>
 <h3>Oblasť Regály</h3>
 <p>Hore vyberiete regál pomocou <strong>dlaždíc</strong> (názov a „obsadené / miest“). Poradie sa dá zmeniť aj tu: na PC dlaždicu potiahnite, na dotykových obrazovkách dlaždicu asi pol sekundy podržte a potom potiahnite. Pod tým je <strong>plán baru</strong>: každá úroveň s jej miestami. Obsadené miesta ukazujú fľašu vo farbe štýlu ginu.</p>
 <h3>Uskladnenie</h3>
 <ol>
 <li>Ťuknite na gin pod „Nezaradené“ (zoznam sa dá filtrovať podľa destilérky a krajiny) – alebo ťuknite na upozornenie „neuskladnené“ v Bare.</li>
-<li>Ťuknite na <strong>voľné miesto</strong>. Pri podlahách a debnách aplikácia uloží toľko fliaš, koľko sa zmestí.</li>
+<li>Ťuknite na <strong>miesto</strong>. Aplikácia tam uloží všetky ešte neuskladnené fľaše tohto ginu.</li>
 </ol>
 <p><strong>Naskenovať gin a uskladniť</strong> odfotí etiketu, nájde gin a prevedie vás uskladnením.</p>
 <h3>Obsadené miesta, presun, odobratie</h3>
@@ -186,7 +217,7 @@
 <!-- ───────────────── 6 ───────────────── -->
 <h2 id="history">6. História</h2>
 
-<p>História uvádza všetky giny, ktoré ste vypili, s dátumom, ginom, hodnotou, hosťami a príležitosťou. Môžete filtrovať podľa štýlu ginu a príležitosti a upraviť záznam (hostia, príležitosť). História napája vyhodnotenia „Vypité za mesiac/rok“, výdavky a frekvenciu v Štatistikách.</p>
+<p>História uvádza všetky giny, ktoré ste vypili, s dátumom, množstvom, miestom uloženia, hosťami, príležitosťou, <strong>hviezdičkami, poznámkou z degustácie a fotkou</strong> (ťuknutím na fotku ju zväčšíte). Môžete filtrovať podľa štýlu ginu a príležitosti. Ťuknutím na záznam otvoríte <em>Upraviť záznam</em>: dajú sa zmeniť hostia, poznámka, fotka, hodnotenie a príležitosť. Hore je uvedená hodnota vypitých ginov.</p>
 
 <!-- ───────────────── 7 ───────────────── -->
 <h2 id="wish">7. Zoznam želaní</h2>
@@ -238,13 +269,9 @@
 <p>Zhora nadol:</p>
 <ul>
 <li><strong>Kľúčové čísla:</strong> fľaše, giny, celková hodnota, priemerné hodnotenie.</li>
-<li><strong>Podľa typu</strong> a <strong>Najlepšie giny</strong> (podľa hodnotenia alebo frekvencie, dá sa filtrovať podľa hviezdičiek).</li>
-<li><strong>Podľa krajiny, regiónu, destilérky:</strong> stĺpce (až 8, zvyšok ako „+n ďalších“); ťuknutie vyhľadá v Bare. <strong>Podľa roka:</strong> stĺpce, posuvné do strán.</li>
-<li><strong>Ceny:</strong> priemer na fľašu, najlacnejšie, najdrahšie, cenové kategórie (prispôsobené vašej mene) a hodnota podľa krajiny.</li>
-<li><strong>Sklad:</strong> obsadenosť v percentách, voľné miesta, neuskladnené fľaše a stĺpec pre každý regál (ťuknutím prejdete na regál).</li>
-<li><strong>Vypité:</strong> za mesiac (posledných 12) a za rok, plus výdavky na vypité fľaše.</li>
-<li><strong>Najlepšie krajiny a najlepšie destilérky</strong> podľa priemerného hodnotenia (Bar a História spolu).</li>
-<li><strong>Dokúpiť:</strong> giny pod minimálnou zásobou (otvorí nákupný zoznam), otvorené želania a ich hodnota.</li>
+<li><strong>Podľa typu:</strong> stĺpec pre každý štýl ginu (London Dry, Old Tom / Plymouth, Ružový / ovocný gin, Navy Strength, Ostatné); ťuknutie otvorí Bar s týmto filtrom.</li>
+<li><strong>Najlepšie giny</strong> podľa <em>★ Hodnotenie</em> alebo <em>🥂 Frekvencia</em>, s filtrom podľa hviezdičiek; bez filtra sa zobrazí desať najlepších. Ťuknutie prejde na gin.</li>
+<li><strong>Množstvo a ceny:</strong> množstvo v cl, otvorené fľaše, naliate množstvo a počet porcií, trhová hodnota v porovnaní s kúpnou cenou a priemerná cena za cl.</li>
 <li><!--taste--><strong>Moja chuť:</strong> Hneď ako ohodnotíte aspoň 10 ginov, aplikácia zobrazí vaše obľúbené botanicals a regióny, preferovaný štýl, typickú cenu pri 4–5 ★ a to, čo sa vám páči menej (vždy od 3 hodnotení). Ťuknutie vyhľadá v Bare. Profil sa počíta z vašich hodnotení; nič ďalšie sa pre neho neukladá.</li>
 </ul>
 <p>Sekcie bez údajov (napr. bez cien) sa skryjú.</p>
@@ -258,12 +285,24 @@
 <tr><td>Exportovať Excel</td><td>Ako súbor .xlsx</td></tr>
 <tr><td>Exportovať PDF</td><td>Tlačiteľný prehľad</td></tr>
 <tr id="kellerbuch"><td>Kniha pivnice (PDF)</td><td>Pekne vypracovaná kniha vašej zbierky: súhrnná strana, položky zoskupené podľa krajín, súčty za strany, celkové súčty a úroveň naplnenia – použiteľná aj ako inventárny zoznam pre poisťovňu (hodnoty pochádzajú z vašich vlastných cien)</td></tr>
-<tr><td><strong>Záloha JSON</strong></td><td><strong>Kompletná záloha dát</strong> (giny, tonicy, zoznam želaní, história, regály, recepty, zobrazované meno, vlastné fotografie)</td></tr>
+<tr><td><strong>Záloha JSON</strong></td><td><strong>Kompletná záloha dát</strong> (giny, tonicy, zoznam želaní, história, degustácie ginu, regály, vlastné recepty, obľúbené, polica s bylinkami a ozdobami, zobrazované meno, vlastné fotografie)</td></tr>
 <tr><td>Do schránky</td><td>Skopírovať textový zoznam</td></tr>
 <tr><td>Importovať JSON / CSV / Excel</td><td>Obnoviť zálohu alebo načítať tabuľku</td></tr>
 </tbody></table>
 <p>Stĺpce v CSV a Exceli sú: <strong>Názov, Rok plnenia, Štýl, Región, Krajina, Botanicals, ABV, Vhodný tonik, Regál, Úroveň, Miesto, Fľaše, Hodnotenie, Cena, Poznámka</strong>. Import prijíma aj staré názvy stĺpcov.</p>
 <div class="tip"><strong>Pravidelne zálohujte do JSON.</strong> Import JSON nahradí Bar zálohou (aplikácia sa predtým opýta). Na novom zariadení tým obnovíte všetko. Prípadne použite cloudovú synchronizáciu (<a href="#sync">kapitola 13</a>).</div>
+
+<h3>Automatická záloha</h3>
+<p>V <strong>Nastavenia → Zálohovanie dát</strong> môže aplikácia pre iPhone sama vytvárať zálohy JSON:</p>
+<ul>
+<li><strong>Automatická záloha (JSON):</strong> Vyp., Denne, Týždenne alebo Mesačne. Spustí sa pri otvorení aplikácie a pri návrate do nej, keď je záloha na rade.</li>
+<li><strong>Počet uchovávaných záloh:</strong> 3, 7, 14 alebo 30; staršie sa mažú. Na deň pripadá jeden súbor.</li>
+<li><strong>Zálohovať aj fotky (väčšie súbory)</strong>.</li>
+<li><em>Zálohovať teraz</em> vytvorí zálohu okamžite; <em>Zdieľať poslednú zálohu / uložiť do iCloudu</em> posunie najnovší súbor ďalej.</li>
+<li>Súbory nájdete v aplikácii Súbory v časti „Na mojom iPhone“ › Gin-Factory › Sicherungen.</li>
+<li><strong>Obnoviť zo zálohy:</strong> ťuknite na súbor v zozname. Skôr než aplikácia nahradí existujúce dáta, opýta sa.</li>
+</ul>
+<p>Vo webovej verzii automatická záloha nie je; tlačidlom <em>Zálohovať teraz</em> tam môžete zálohu kedykoľvek uložiť alebo zdieľať.</p>
 
 <!-- ───────────────── 12 ───────────────── -->
 <h2 id="setup">12. Nastavenia</h2>
@@ -275,12 +314,15 @@
 <li><strong>Jazyk:</strong> 25 jazykových variantov, vrátane nemčiny, angličtiny, angličtiny (US) a mnohých ďalších. <strong>Mena sa mení automaticky</strong> (švédčina → koruna, angličtina (US) → US $, angličtina (UK) → £). Príklad: keď prepnete na švédčinu, aplikácia prejde na SEK a opýta sa, či <strong>prepočítať všetky ceny dnešným kurzom Európskej centrálnej banky</strong> („OK“), alebo len zmeniť označenie („Zrušiť“). Pre RUB a UAH kurzy nie sú. Menu môžete kedykoľvek zmeniť ručne.</li>
 <li><strong>Konfety a zvuk pri pití:</strong> oboje, len konfety, alebo vypnuté.</li>
 <li><strong>Písmo:</strong> na výber je desať písiem.</li>
+<li><strong>Pri pridaní ihneď skenovať:</strong> <em>Zap. – fotoaparát sa spustí tlačidlom +</em> alebo <em>Vyp. – formulár vyplniť ručne</em>.</li>
+<li><strong>🖼️ Priradiť viac fotiek:</strong> vyberte viac obrázkov z knižnice fotiek alebo zo súborov a postupne ich priraďte svojim fľašiam (<em>Priradiť</em> alebo <em>Preskočiť</em>). Ak názov súboru zodpovedá niektorému ginu, je predvybraný; 📷 označuje giny, ktoré už fotku majú (nahradí sa). Tieto fotky sa neorezávajú a neposielajú sa do AI.</li>
 </ul>
 <h3>Úložisko</h3>
 <p><em>Len toto zariadenie</em> alebo <em>Cloud</em> (synchronizačný kód, <a href="#sync">kapitola 13</a>).</p>
 <!--cloud--><p>Pri vybranej možnosti <em>Cloud</em> tu nájdete aj <em>Verzie v cloude</em>, pomocou ktorých vrátite skoršie stavy z posledných 30 dní (<a href="#sync">kapitola 13</a>).</p>
 <h3>Kredity AI (iba aplikácia pre iPhone)</h3>
 <p>Ukazuje zostávajúce skeny AI, ID zariadenia a – v prípade potreby – <em>Dobiť kredity</em> alebo odomykací kód. Pozri <a href="#privacy">kapitolu 14</a>.</p>
+<p><em>Dobiť kredity</em> ponúka v aplikácii pre iPhone balíčky 50, 200 alebo 500 skenov AI ako jednorazový nákup; cenu ukáže nákupný dialóg Apple. Ak sa kredity nedajú pripísať hneď (napr. bez pripojenia), aplikácia to dobehne pri ďalšom spustení alebo po návrate do aplikácie.</p>
 <h3>Databáza ginov</h3>
 <ul>
 <li><strong>Aktualizovať všetky giny (AI):</strong> doplní chýbajúci región, krajinu, botanicals a cenu pri všetkých ginoch (vo webovej verzii aj obrázky fliaš). Existujúce hodnoty zostanú. <em>Tip: najprv exportujte zálohu JSON.</em></li>
@@ -290,6 +332,7 @@
 <p>Pozri <a href="#racks">kapitolu 5</a>. Nadpis ukazuje počet regálov.</p>
 <h3>Súkromie, podpora, príručka, kontakt</h3>
 <p>Odkazy <em>Zásady ochrany osobných údajov</em> a <em>Podpora a pomoc</em> vedú na zásady ochrany osobných údajov a na stránku podpory. Tlačidlo <em>Používateľská príručka</em> otvorí túto príručku. Úplne dole nájdete <strong>verziu</strong> aplikácie – uveďte ju, prosím, keď nás kontaktujete. V rozbaľovacej časti <em>Kontakt</em> je meno vývojára a riadok „Last Build: dátum“.</p>
+<p>V aplikácii z App Store je aj <em>⭐ Ohodnotiť aplikáciu</em>. Občas po vypití s dobrým hodnotením aplikácia sama požiada o hodnotenie pomocou okna od Apple.</p>
 
 <!-- ───────────────── 13 ───────────────── -->
 <h2 id="sync">13. Synchronizácia dvoch zariadení</h2>
@@ -298,9 +341,9 @@
 <ol>
 <li><strong>Prvé zariadenie:</strong> Nastavenia → Úložisko → <em>Cloud</em> → <em>Vytvoriť nový synchronizačný kód</em>. Kód sa zobrazí na obrazovke; pomocou <em>Uložiť kód e-mailom</em> si ho pošlete.</li>
 <li><strong>Druhé zariadenie:</strong> Nastavenia → Úložisko → <em>Cloud</em> → zadajte kód (malými písmenami, bez medzier) → Pripojiť. Ak už zariadenie obsahuje giny, aplikácia sa opýta, či ich zlúčiť s dátami v cloude.</li>
-<li>Potom sa obe zariadenia synchronizujú automaticky (napr. pri otvorení aplikácie); <em>Synchronizovať teraz</em> to spustí ručne. Pravidlo znie: <strong>vyhráva najnovšia zmena</strong>.</li>
+<li>Potom sa obe zariadenia synchronizujú automaticky (napr. pri otvorení aplikácie); <em>Synchronizovať teraz</em> to spustí ručne. Pravidlo znie: <strong>vyhráva najnovšia zmena</strong> – a to pri každom zázname osobitne (gin, želanie, záznam v Histórii, degustácia ginu, recept). Čo ste zmazali, zostane zmazané.</li>
 </ol>
-<p>Synchronizujú sa giny, tonicy, zoznam želaní, história, regály, recepty a nastavenia ako jazyk a mena. <strong>Nesynchronizujú sa</strong> vlastné fotografie a dáta špecifické pre zariadenie. Ktokoľvek, kto pozná váš kód, môže vidieť váš bar – zdieľajte ho len s ľuďmi, ktorým dôverujete. Uchovávajte aj zálohu JSON.</p>
+<p>Synchronizujú sa giny, tonicy, zoznam želaní, história, degustácie ginu, regály, recepty, obľúbené, polica s bylinkami a ozdobami a nastavenia ako jazyk a mena. Vlastné fotky fliaš sa synchronizujú, ak ich uložíte <em>V cloude</em>; fotky v Histórii sa pri zapnutom cloude prenášajú automaticky. <strong>Nesynchronizujú sa</strong> fotky uložené <em>Iba v tomto telefóne</em> a dáta špecifické pre zariadenie. Ktokoľvek, kto pozná váš kód, môže vidieť váš bar – zdieľajte ho len s ľuďmi, ktorým dôverujete. Uchovávajte aj zálohu JSON.</p>
 <h3>Nový iPhone: opätovné nájdenie zálohy</h3>
 <p>V aplikácii pre iPhone sa synchronizačný kód ukladá navyše do Kľúčenky na iCloude. Ak sa na novom iPhone prihlásite rovnakým Apple ID a Kľúčenka na iCloude je zapnutá, aplikácia kód sama nájde a ponúkne načítanie zálohy (<em>Načítať zálohu</em>). Synchronizácia Kľúčenky môže trvať niekoľko minút. Ak to nefunguje, zadajte kód ručne. Webová verzia (Safari, plocha) k Kľúčenke prístup nemá; tam musíte kód poznať sami.</p>
 <h3>Verzie v cloude</h3>
@@ -312,9 +355,10 @@
 <h2 id="privacy">14. AI, súkromie a náklady</h2>
 
 <ul>
-<li><strong>Na čo sa AI používa?</strong> Naskenovanie etikety, vyhľadanie ginu, hľadanie cien, priradenie toniku, Perfect serve (Odporúčanie AI), recept na gin a „Aktualizovať všetky giny“. Fotografia alebo názov ginu sa cez náš server odošle službe AI (Anthropic, USA) na vyhodnotenie – bez mien a účtov. Pred prvým použitím vás aplikácia požiada o súhlas. <em>Tip podľa pravidiel</em> a hotové recepty z knižnice AI nepoužívajú.</li>
+<li><strong>Na čo sa AI používa?</strong> Naskenovanie etikety, vyhľadanie ginu, hľadanie cien, priradenie toniku, Perfect serve (Odporúčanie AI), recept na gin, „Aktualizovať všetky giny“ a orezávanie vlastných fotiek na fľašu. Fotografia alebo názov ginu sa cez náš server odošle službe AI (Anthropic, USA) na vyhodnotenie – bez mien a účtov. Pred prvým použitím vás aplikácia požiada o súhlas. <em>Tip podľa pravidiel</em> a hotové recepty z knižnice AI nepoužívajú.</li>
+<li><strong>Vlastné fotky:</strong> pri <em>Odfotiť / vybrať foto</em> (gin alebo História) sa do AI posiela zmenšená fotka a AI určí iba polohu fľaše; orezáva sa vo vašom zariadení. Fotky z funkcie <em>Priradiť viac fotiek</em> sa do AI neposielajú.</li>
 <li><strong>Skenovanie čiarového kódu</strong> odosiela iba číslo do bezplatnej databázy produktov a nespotrebuje kredit AI.</li>
-<li><strong>Náklady (aplikácia pre iPhone):</strong> 50 volaní AI na inštaláciu je zahrnutých v kúpnej cene; ďalšie možno kúpiť ako voliteľný jednorazový nákup (žiadne predplatné, kredity nevypršia). Všetko ostatné v aplikácii je bez príplatku. Po vyčerpaní kreditov funguje všetko okrem funkcií AI ďalej.</li>
+<li><strong>Náklady (aplikácia pre iPhone):</strong> 50 volaní AI na inštaláciu je zahrnutých v kúpnej cene; ďalšie možno kúpiť ako voliteľný jednorazový nákup v balíčkoch po 50, 200 alebo 500 (žiadne predplatné, kredity nevypršia). Všetko ostatné v aplikácii je bez príplatku. Po vyčerpaní kreditov funguje všetko okrem funkcií AI ďalej.</li>
 <li><strong>Dáta:</strong> Všetko zostáva vo vašom zariadení, kým nezapnete cloud. Žiadne reklamy, žiadne sledovanie, žiadny používateľský účet. Podrobnosti v <a href="datenschutz.html">zásadách ochrany osobných údajov</a> (po nemecky).</li>
 </ul>
 

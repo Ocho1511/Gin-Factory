@@ -19,14 +19,14 @@
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('gf_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html" selected>Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
 <h1>Guía de usuario – Gin-Factory</h1>
-<p><small>Actualizado: 15 de noviembre de 2026 · Versión de la app 2.0</small></p>
+<p><small>Actualizado: 22 de diciembre de 2026 · Versión de la app 1.0</small></p>
 
 <div class="toc">
 <strong>Contenido</strong><ol>
 <li><a href="#start">Resumen y primeros pasos</a></li>
 <li><a href="#add">Añadir una ginebra</a></li>
-<li><a href="#cellar">El bar</a></li>
-<li><a href="#drink">Beber una ginebra</a><br><small>↳ <a href="#dram">4a. Botellas, drams y notas de cata</a></small><br><small>↳ <a href="#addflow">4b. Añadir una botella: escaneo, nivel de llenado, lugar de almacenamiento</a></small></li>
+<li><a href="#cellar">El bar</a><br><small>↳ <a href="#shopcheck">3a. Comprobar en tienda</a></small></li>
+<li><a href="#drink">Beber una ginebra</a><br><small>↳ <a href="#dram">4a. Botellas, drams y notas de cata</a></small><br><small>↳ <a href="#addflow">4b. Añadir una botella: escaneo, nivel de llenado, lugar de almacenamiento</a></small><br><small>↳ <a href="#tasting">4c. Catas de ginebra</a></small></li>
 <li><a href="#racks">Estantes y colocación</a></li>
 <li><a href="#history">Historial</a></li>
 <li><a href="#wish">Lista de deseos</a></li>
@@ -47,7 +47,7 @@
 <p>Abajo (en PC y en iPad horizontal: a la izquierda) encuentras la barra con ocho áreas:</p>
 <table>
 <tbody><tr><th>Área</th><th>Para qué sirve</th></tr>
-<tr><td><strong>Bar</strong></td><td>Todas las ginebras y aguas tónicas, búsqueda, filtros, orden, añadir una ginebra, beber</td></tr>
+<tr><td><strong>Bar</strong></td><td>Todas las ginebras y aguas tónicas, búsqueda, filtros, orden, añadir una ginebra, beber, comprobar en tienda, catas de ginebra</td></tr>
 <tr><td><strong>Datos</strong></td><td>Análisis de existencias, valor, estilos y valoraciones</td></tr>
 <tr><td><strong>Recetas</strong></td><td>Clásicos con ginebra y cócteles, recetas propias, estante de hierbas y guarniciones</td></tr>
 <tr><td><strong>Historial</strong></td><td>Las ginebras que ya has bebido</td></tr>
@@ -77,10 +77,10 @@
 <li><strong>Año de embotellado:</strong> el año en que se embotelló la botella. Los <strong>botánicos</strong> son los ingredientes, como enebro, cilantro, piel de cítricos o pepino; el <strong>ABV (% vol.)</strong> es el contenido de alcohol en porcentaje.</li>
 <li><strong>Existencias, mín. y máx.:</strong> Si indicas un mínimo, la app te avisa cuando las existencias bajan de él y te ofrece añadir la ginebra a la lista de deseos (<a href="#cellar">sección 3</a>).</li>
 <li><strong>Agua tónica adecuada:</strong> la tónica que va bien con esta ginebra (ver más abajo).</li>
-<li><strong>Foto propia:</strong> “Hacer / elegir foto” adjunta una foto a la ginebra. Se queda en este dispositivo y se incluye en la copia JSON, pero no se sincroniza con la nube.</li>
+<li><strong>Foto propia:</strong> Con <em>📷 Hacer / elegir foto</em> adjuntas una foto a la ginebra. La IA localiza en ella la botella y la app recorta la foto a la botella (“Recortando la foto a la botella …”). Para ello se envía una foto reducida al servicio de IA (<a href="#privacy">sección 14</a>); en la app para iPhone es una llamada de IA que se descuenta de tu crédito. Si no se reconoce ninguna botella o la IA no está disponible, la foto se guarda sin recortar. Con la nube activada, eliges en <em>Guardar foto</em> entre <em>☁️ En la nube (en todos los dispositivos)</em> y <em>📱 Solo en este móvil</em>. Con <em>Quitar foto</em> la eliminas.</li>
 </ul>
 <h3>b) Escanear etiqueta (IA)</h3>
-<p>Pulsa <em>Escanear etiqueta (IA)</em> y fotografía la etiqueta de la botella. La IA lee nombre, año de embotellado, estilo, región, país, botánicos y ABV. Revisa los valores y guarda. Antes del primer uso la app pide tu consentimiento (<a href="#privacy">sección 14</a>).</p>
+<p>Pulsa <em>Escanear etiqueta (IA)</em> y fotografía la etiqueta de la botella. La IA lee nombre, año de embotellado, estilo, región, país, botánicos y ABV. Revisa los valores y guarda. Antes del primer uso la app pide tu consentimiento (<a href="#privacy">sección 14</a>). La foto de la etiqueta se guarda además como foto propia de la ginebra, recortada a la botella si esta se ve entera (sin llamada de IA adicional). Si la etiqueta al parecer no es de una ginebra sino, por ejemplo, de un whisky o un vino, la app pregunta: “¿Añadirlo de todos modos?”</p>
 <h3>c) Escanear código de barras</h3>
 <p>Pulsa <em>Escanear código de barras</em> y coloca el código de barras de la botella dentro del marco. La app busca el número en una base de datos de productos gratuita (sin coste, sin crédito de IA) y, si lo encuentra, rellena <strong>nombre, productor y estilo de ginebra</strong>. Completa el año de embotellado a partir del nombre o te lo pregunta.</p>
 <ul>
@@ -114,16 +114,29 @@
 <h3>Existencias, mín./máx. y la lista de la compra</h3>
 <p>Si indicas un mínimo (y opcionalmente un máximo) para una ginebra, la tarjeta muestra “Existencias · Mín. · Máx.” y avisa con ⚠ cuando estás por debajo. El botón <em>Reponer</em> abre la <strong>lista de la compra</strong>: enumera todas las ginebras por debajo de su mínimo (el objetivo es el máximo; si no hay, el mínimo). Puedes compartir o copiar la lista, o añadir las ginebras a la lista de deseos.</p>
 
+<h2 id="shopcheck">3a. Comprobar en tienda</h2>
+
+<p>¿Estás en una tienda y te preguntas si ya tienes esta ginebra? En el bar, pulsa <em>🛒 Comprobar en tienda</em> en la barra de filtros y escanea el código de barras de la botella. No gasta crédito de IA.</p>
+<ul>
+<li>La app muestra si la ginebra está <strong>En tu colección</strong> (con número de botellas y hueco), si la has <strong>Bebido antes</strong> (con valoración y fecha) y si está <strong>En tu lista de deseos</strong>. Un ♥ indica que encaja con tu gusto. Al tocar una ginebra de tu colección se abre en el bar.</li>
+<li>Primero se comprueba lo guardado en este dispositivo. Si allí no se conoce el número, la app busca el nombre en la base de datos de productos gratuita y compara por nombre. Sin conexión solo se comprueba el dispositivo.</li>
+<li>Con <em>A la lista de deseos</em> te apuntas la ginebra; con <em>Comprar y guardar</em> la creas, con los datos conocidos y el código de barras ya rellenados.</li>
+<li><strong>Asignar un código de barras desconocido:</strong> pulsa <em>Asignar a un producto existente</em> y elige la entrada correspondiente de tu colección, lista de deseos o historial (con búsqueda). El código de barras se guarda en ella y en el próximo escaneo la app reconoce la botella al instante. Si la entrada ya tiene otro código de barras, la app pregunta si quieres reemplazarlo.</li>
+</ul>
+
 <!-- ───────────────── 4 ───────────────── -->
 <h2 id="drink">4. Beber una ginebra</h2>
 
 <p>Pulsa <em>Beber</em> en la tarjeta de la ginebra. Se abre el cuadro <em>Beber ginebra</em>:</p>
 <ul>
-<li><strong>¿De qué hueco se sacó?</strong>: elige el hueco del estante de donde salió la botella, o “Botella sin colocar”. El hueco queda libre.</li>
+<li><strong>Cantidad (cl)</strong>: la ración que se sirve: 2, 4, 6, 10 o un valor propio (<a href="#dram">4a</a>).</li>
+<li><strong>¿De qué hueco se sacó?</strong>: solo aparece si con ello la botella queda vacía: elige el hueco del estante de donde salió, o “Botella sin colocar”. El hueco queda libre.</li>
 <li><strong>¿Con quién lo bebiste?</strong>: nombres de tus invitados (opcional).</li>
-<li><strong>Ocasión</strong>: Primavera, Verano, Otoño, Invierno, Cumpleaños, Fiesta o “Porque sí” (se permiten varias).</li>
+<li><strong>Nota de cata (opcional)</strong>: aroma, sabor, impresión; si quieres, con <em>📷 Hacer / elegir foto</em>.</li>
+<li><strong>Valoración (obligatoria)</strong>: de 1 a 5 estrellas. Una valoración anterior de la ginebra aparece preseleccionada; la nueva se aplica también a la ginebra.</li>
+<li><strong>Ocasión</strong>: Primavera, Verano, Otoño, Invierno, Cumpleaños, Fiesta, “Porque sí” o “Cata de ginebra” (se permiten varias).</li>
 </ul>
-<p><em>Beber</em> quita una botella y crea una entrada en el <a href="#history">Historial</a>. Confeti y sonido lo celebran (se puede desactivar en Ajustes). Si es la <strong>última botella</strong>, la app te lo avisa: la ginebra desaparece entonces del bar (pero permanece en el Historial).</p>
+<p>Con <em>🥂 Beber</em> se sirve la ración y se crea una entrada en el <a href="#history">Historial</a>. Una botella solo se descuenta de las existencias cuando está vacía. Confeti y sonido lo celebran (se puede desactivar en Ajustes). Si con ello se vacía la <strong>última botella</strong>, la app te lo avisa: la ginebra desaparece entonces del bar (pero permanece en el Historial).</p>
 <p>Cómo disfrutar mejor la ginebra te lo dice el <a href="#serve">servicio perfecto</a>.</p>
 <div class="tip"><strong>Rápido con el escáner:</strong> El botón redondo 🥂 del bar fotografía una etiqueta, reconoce la ginebra en tu bar y abre enseguida el cuadro Beber.</div>
 
@@ -157,25 +170,43 @@
 <li><strong>Nivel de llenado (obligatorio):</strong> El campo está en 1 (llena). Introduce 0,5 para media botella o 0,25 para un cuarto; también valen porcentajes como 50. Pulsa <em>Intro</em> o <em>OK ›</em> para continuar.</li>
 <li><strong>Lugar de almacenamiento (obligatorio):</strong> Estante, nivel y hueco vienen rellenados con el último lugar que usaste. Puedes cambiarlos. En un hueco caben tantas botellas como quieras. Si aún no hay ningún estante, la app pregunta si quieres crear uno en <em>Ajustes</em> (lo que hayas introducido se pierde).</li>
 <li><strong>De campo en campo:</strong> Tras el nivel de llenado, el cursor salta al estante, luego al nivel, después al hueco y por último al botón <em>Guardar</em>. No se guarda nada hasta que lo toques.</li>
-<li><strong>Fotos propias:</strong> Con <em>Hacer / elegir foto</em> guardas tu propia imagen de la botella. Elige <em>📱 Solo en este móvil</em> o <em>☁️ En la nube (en todos los dispositivos)</em>. Una foto en la nube aparece en todos los dispositivos con el mismo código de sincronización.</li>
+<li><strong>Fotos propias:</strong> Con <em>Hacer / elegir foto</em> guardas tu propia imagen de la botella; la IA la recorta a la botella (<a href="#add">sección 2</a>). Elige <em>📱 Solo en este móvil</em> o <em>☁️ En la nube (en todos los dispositivos)</em>. Una foto en la nube aparece en todos los dispositivos con el mismo código de sincronización.</li>
 </ul>
+
+<h2 id="tasting">4c. Catas de ginebra</h2>
+
+<p>Para una velada en compañía: en el bar, pulsa <em>🍸 Catas de ginebra</em> en la barra de filtros y luego <em>Nueva cata</em>. Las catas quedan guardadas con sus invitados y valoraciones.</p>
+<h3>Planificar</h3>
+<ul>
+<li><strong>Título, Fecha, Lugar, Tema / ocasión, Nota</strong>: todo opcional.</li>
+<li><strong>Invitados:</strong> tú ya estás en la lista. Añade más nombres con <em>Añadir</em>.</li>
+<li><strong>Ginebras en el orden de la cata:</strong> <em>+ Ginebra del bar</em> o <em>+ Ginebra a mano</em>. Con − y + ajustas los <strong>cl por invitado</strong>, con ▲ y ▼ el orden, y con ✕ quitas una ginebra.</li>
+<li><em>Hoja de cata (PDF)</em> genera una hoja para imprimir con campos para la valoración y las notas.</li>
+</ul>
+<h3>Valorar y ver el resultado</h3>
+<ul>
+<li><em>Introducir valoraciones:</em> toca un invitado, da estrellas y, si quieres, escribe una nota. Si vuelves a tocar el mismo número, se borra la valoración.</li>
+<li><em>Ver resultado</em> ordena las ginebras por su media y muestra la <strong>Ginebra favorita de la velada</strong> y las notas. <em>Resultado (PDF)</em> lo guarda o lo comparte.</li>
+</ul>
+<h3>Finalizar la cata</h3>
+<p>Con <em>Finalizar cata</em> eliges qué ginebras quieres registrar y pulsas <em>Finalizar</em>. De cada ginebra se descuentan de tus botellas <strong>cl por invitado × número de invitados</strong> (primero las abiertas; una botella vaciada sale de las existencias) y se anota en el Historial, con la ocasión “Cata de ginebra”, los invitados, la fecha de la cata y la valoración media redondeada. Las ginebras que no están en el bar solo constan en el registro. <em>Eliminar cata</em> conserva las entradas del historial ya creadas.</p>
 
 <!-- ───────────────── 5 ───────────────── -->
 <h2 id="racks">5. Estantes y colocación</h2>
 
 <h3>Definir y editar estantes</h3>
-<p><strong>Ajustes → Estantes</strong>: introduce nombre, niveles, huecos por nivel y botellas por hueco, y pulsa ＋. “Botellas/hueco” es 1 para un botellero y mayor para un suelo o una caja. En la lista, cada estante tiene:</p>
+<p><strong>Ajustes → Estantes</strong>: introduce nombre, niveles, huecos por nivel, y pulsa ＋. En un hueco caben tantas botellas como quieras (también en un suelo o una caja). En la lista, cada estante tiene:</p>
 <ul>
 <li>el <strong>asa ⠿</strong> para cambiar el orden, y el botón <em>Ordenar A–Z</em> debajo de la lista,</li>
 <li>▦ para las <strong>etiquetas QR</strong>, ✏️ para editar, 🧹 para vaciar y 🗑 para eliminar.</li>
 </ul>
-<p>Con <strong>editar</strong> (✏️) puedes renombrar el estante, cambiar los huecos por nivel, añadir niveles arriba o abajo, quitar niveles y dar a cada nivel su propio nombre y número de botellas. Las botellas que pierden así su hueco cuentan después como “sin colocar”; las ginebras en sí permanecen en el bar. La app pregunta antes de estos cambios.</p>
+<p>Con <strong>editar</strong> (✏️) puedes renombrar el estante, cambiar los huecos por nivel, añadir niveles arriba o abajo, quitar niveles y dar a cada nivel su propio nombre. Las botellas que pierden así su hueco cuentan después como “sin colocar”; las ginebras en sí permanecen en el bar. La app pregunta antes de estos cambios.</p>
 <h3>El área Estantes</h3>
 <p>Arriba eliges un estante con los <strong>mosaicos</strong> (nombre y “ocupados / huecos”). El orden también se puede cambiar aquí: en un PC arrastra un mosaico; en pantallas táctiles mantén pulsado un mosaico durante medio segundo y arrastra. Debajo está el <strong>plano del bar</strong>: cada nivel con sus huecos. Los huecos ocupados muestran una botella del color del estilo de ginebra.</p>
 <h3>Colocar</h3>
 <ol>
 <li>Toca una ginebra en “Sin asignar” (la lista se puede filtrar por destilería y país), o toca un aviso “sin colocar” en el bar.</li>
-<li>Toca un <strong>hueco libre</strong>. En suelos y cajas la app coloca tantas botellas como quepan.</li>
+<li>Toca un <strong>hueco</strong>. La app coloca allí todas las botellas de esta ginebra que aún no estén colocadas.</li>
 </ol>
 <p><strong>Escanear y guardar ginebra</strong> fotografía la etiqueta, encuentra la ginebra y te guía en la colocación.</p>
 <h3>Huecos ocupados, mover, quitar</h3>
@@ -186,7 +217,7 @@
 <!-- ───────────────── 6 ───────────────── -->
 <h2 id="history">6. Historial</h2>
 
-<p>El Historial enumera todas las ginebras que has bebido con fecha, ginebra, valor, invitados y ocasión. Puedes filtrar por estilo de ginebra y ocasión y editar una entrada (invitados, ocasión). Arriba aparece el valor total de las ginebras que bebiste.</p>
+<p>El Historial enumera todas las ginebras que has bebido con fecha, cantidad, hueco, invitados, ocasión, <strong>estrellas, nota de cata y foto</strong> (toca la foto para ampliarla). Puedes filtrar por estilo de ginebra y ocasión. Al tocar una entrada se abre <em>Editar entrada</em>: puedes cambiar invitados, nota, foto, valoración y ocasión. Arriba aparece el valor de las ginebras que bebiste.</p>
 
 <!-- ───────────────── 7 ───────────────── -->
 <h2 id="wish">7. Lista de deseos</h2>
@@ -251,6 +282,7 @@
 <li><strong>Cifras clave:</strong> botellas, ginebras, valor total, valoración media.</li>
 <li><strong>Por tipo:</strong> una barra por estilo de ginebra (London Dry, Old Tom / Plymouth, Ginebra rosa / de frutas, Navy Strength, Otros); un toque abre el bar con ese filtro.</li>
 <li><strong>Mejores ginebras</strong> por <em>★ Valoración</em> o <em>🥂 Frecuencia</em>, filtrables por estrellas; sin filtro aparecen las diez mejores. Un toque salta a la ginebra.</li>
+<li><strong>Cantidad y precios:</strong> cantidad en cl, botellas abiertas, cantidad servida y número de copas, valor de mercado comparado con el precio de compra y precio medio por cl.</li>
 <li><!--taste--><strong>Mi gusto:</strong> En cuanto hayas valorado al menos 10 ginebras, la app muestra tus botánicos y regiones favoritos, el estilo preferido, el precio habitual con 4–5 ★ y lo que menos te gusta (en cada caso a partir de 3 valoraciones). Un toque busca en el bar. El perfil se calcula a partir de tus valoraciones; para ello no se guarda nada adicional.</li>
 </ul>
 <p>Las secciones sin datos (p. ej. sin precios) se ocultan.</p>
@@ -264,13 +296,25 @@
 <tr><td>Exportar Excel</td><td>Como archivo .xlsx</td></tr>
 <tr><td>Exportar PDF</td><td>Vista general imprimible</td></tr>
 <tr id="kellerbuch"><td>Libro de bodega (PDF)</td><td>Libro bien diseñado de tu colección: página de resumen, entradas agrupadas por país, totales por página, totales generales y nivel de llenado – también útil como lista de inventario para el seguro (los valores proceden de tus propios precios)</td></tr>
-<tr><td><strong>Copia JSON</strong></td><td><strong>Copia de seguridad completa de los datos</strong> (ginebras, lista de deseos, historial, estantes, nombre visible, fotos propias)</td></tr>
+<tr><td><strong>Copia JSON</strong></td><td><strong>Copia de seguridad completa de los datos</strong> (ginebras, lista de deseos, historial, catas de ginebra, estantes, recetas propias, favoritos, estante de hierbas, nombre visible, fotos propias)</td></tr>
 <tr><td>Al portapapeles</td><td>Copiar una lista de texto</td></tr>
 <tr><td>Importar JSON / CSV / Excel</td><td>Restaurar una copia o leer una tabla</td></tr>
 </tbody></table>
 <p>Las columnas de CSV y Excel son: <strong>Name, Abfüllung, Stil, Region, Land, Botanicals, Regal, Ebene, Platz, Flaschen, Bewertung, Preis, Alkohol %, Notiz</strong> (los encabezados se exportan en alemán).</p>
 <p>Al final del todo del área Export/Import encuentras la sección plegable <strong>Contacto</strong>: nombre del desarrollador, correo electrónico y “<strong>Last Build: fecha</strong>”, la fecha de la versión instalada de la app.</p>
 <div class="tip"><strong>Haz una copia JSON con regularidad.</strong> La importación JSON sustituye el bar por la copia (la app pregunta antes). En un dispositivo nuevo, esto lo restaura todo. Como alternativa, usa la sincronización en la nube (<a href="#sync">sección 13</a>).</div>
+
+<h3>Copia automática</h3>
+<p>En <strong>Ajustes → Copia de seguridad de datos</strong>, la app para iPhone puede crear copias JSON por sí sola:</p>
+<ul>
+<li><strong>Copia automática (JSON):</strong> Desactivada, Diaria, Semanal o Mensual. Se ejecuta al abrir la app o al volver a ella, en cuanto toca hacer una copia.</li>
+<li><strong>Copias a conservar:</strong> 3, 7, 14 o 30; las más antiguas se eliminan. Hay un archivo por día.</li>
+<li><strong>Incluir fotos (archivos más grandes)</strong>.</li>
+<li><em>Hacer copia ahora</em> crea una copia de inmediato; <em>Compartir última copia / guardar en iCloud</em> envía el archivo más reciente.</li>
+<li>Los archivos están en la app Archivos, en “En mi iPhone” › Gin-Factory › Sicherungen.</li>
+<li><strong>Restaurar desde una copia:</strong> toca un archivo de la lista. La app pregunta antes de reemplazar los datos existentes.</li>
+</ul>
+<p>La versión web no tiene copia automática; allí puedes guardar o compartir una copia en cualquier momento con <em>Hacer copia ahora</em>.</p>
 
 <!-- ───────────────── 12 ───────────────── -->
 <h2 id="setup">12. Ajustes (configuración)</h2>
@@ -282,12 +326,15 @@
 <li><strong>Idioma:</strong> 25 variantes de idioma, entre ellas alemán, inglés, inglés (EE. UU.) y muchas más. <strong>La moneda cambia automáticamente</strong> (p. ej. sueco → corona); la app te lo indica brevemente. Los precios ya introducidos no se convierten. Puedes cambiar la moneda a mano en cualquier momento.</li>
 <li><strong>Confeti y sonido al beber:</strong> ambos, solo confeti o desactivado.</li>
 <li><strong>Fuente:</strong> diez fuentes a elegir.</li>
+<li><strong>Escanear directamente al añadir:</strong> <em>Sí – la cámara se abre con el +</em> o <em>No – rellenar el formulario a mano</em>.</li>
+<li><strong>🖼️ Asignar varias fotos:</strong> elige varias imágenes de tu fototeca o de Archivos y asígnalas a tus botellas una tras otra (<em>Asignar</em> u <em>Omitir</em>). Si el nombre del archivo coincide con una ginebra, esta aparece preseleccionada; 📷 marca las ginebras que ya tienen una foto (se sustituye). Estas fotos no se recortan ni se envían a la IA.</li>
 </ul>
 <h3>Almacenamiento</h3>
 <p><em>Solo este dispositivo</em> o <em>Nube</em> (código de sync, <a href="#sync">sección 13</a>).</p>
 <!--cloud--><p>Con <em>Nube</em> seleccionada encontrarás aquí además <em>Versiones en la nube</em>, con las que recuperas versiones anteriores de los últimos 30 días (<a href="#sync">apartado 13</a>).</p>
 <h3>Crédito de IA (solo app para iPhone)</h3>
 <p>Muestra los escaneos de IA restantes, el ID del dispositivo y, cuando hace falta, <em>Recargar crédito</em> o un código de desbloqueo. Ver <a href="#privacy">sección 14</a>.</p>
+<p><em>Recargar crédito</em> ofrece paquetes de 50, 200 o 500 escaneos de IA como compra única en la app para iPhone; el precio aparece en el cuadro de compra de Apple. Si el crédito no se puede abonar de inmediato (p. ej. sin conexión), la app lo recupera en el siguiente inicio o al volver a ella.</p>
 <h3>Base de datos de ginebras</h3>
 <ul>
 <li><strong>Actualizar todas las ginebras (IA):</strong> completa región, país, botánicos y precio que falten de todas las ginebras (en la versión web también imágenes de botellas). Los valores existentes se conservan. <em>Consejo: exporta antes una copia JSON.</em></li>
@@ -297,6 +344,7 @@
 <p>Ver <a href="#racks">sección 5</a>.</p>
 <h3>Privacidad, guía, soporte</h3>
 <p>Los tres botones <em>Política de privacidad</em>, <em>Guía de usuario</em> (abre esta guía en tu idioma) y <em>Soporte y ayuda</em> llevan a las páginas correspondientes.</p>
+<p>La app de la App Store tiene además <em>⭐ Valorar la app</em>. De vez en cuando, tras una buena valoración al beber, la app también lo pide por sí sola con la ventana de valoración de Apple.</p>
 
 <!-- ───────────────── 13 ───────────────── -->
 <h2 id="sync">13. Sincronizar dos dispositivos</h2>
@@ -305,9 +353,9 @@
 <ol>
 <li><strong>Primer dispositivo:</strong> Ajustes → Almacenamiento → <em>Nube</em> → <em>Crear nuevo código de sync</em>. El código aparece en pantalla; con <em>Guardar código por email</em> te lo envías a ti mismo.</li>
 <li><strong>Segundo dispositivo:</strong> Ajustes → Almacenamiento → <em>Nube</em> → introduce el código (en minúsculas, sin espacios) → Conectar. Si el dispositivo ya contiene ginebras, la app pregunta si quieres fusionarlas con los datos de la nube.</li>
-<li>Después ambos dispositivos se sincronizan automáticamente (p. ej. al abrir la app); <em>Sincronizar ahora</em> lo activa a mano. La regla es: <strong>gana el último cambio</strong>.</li>
+<li>Después ambos dispositivos se sincronizan automáticamente (p. ej. al abrir la app); <em>Sincronizar ahora</em> lo activa a mano. La regla es: <strong>gana el último cambio</strong>, y por cada entrada por separado (ginebra, deseo, entrada del historial, cata de ginebra, receta). Lo que has eliminado sigue eliminado.</li>
 </ol>
-<p>Se sincronizan ginebras y tónicas, lista de deseos, historial, estantes, recetas, favoritos, estante de hierbas y guarniciones y ajustes como idioma y moneda. <strong>No se sincronizan</strong> las fotos propias ni los datos específicos del dispositivo. Quien conozca tu código puede ver tus ginebras: compártelo solo con personas de confianza. Guarda además una copia JSON.</p>
+<p>Se sincronizan ginebras y tónicas, lista de deseos, historial, catas de ginebra, estantes, recetas, favoritos, estante de hierbas y guarniciones y ajustes como idioma y moneda. Tus fotos propias de botellas se sincronizan si las guardas <em>En la nube</em>; con la nube activada, las fotos del Historial se sincronizan automáticamente. <strong>No se sincronizan</strong> las fotos guardadas <em>Solo en este móvil</em> ni los datos específicos del dispositivo. Quien conozca tu código puede ver tus ginebras: compártelo solo con personas de confianza. Guarda además una copia JSON.</p>
 <h3>iPhone nuevo: recuperar tu copia</h3>
 <p>En la app para iPhone, el código de sync se guarda además en el Llavero de iCloud. Si inicias sesión en un iPhone nuevo con el mismo ID de Apple y el Llavero de iCloud está activado, la app encuentra el código por sí sola y te ofrece cargar la copia (<em>Cargar copia</em>). La sincronización del Llavero puede tardar unos minutos. Si no funciona, introduce el código a mano. La versión web (Safari, pantalla de inicio) no tiene acceso al Llavero; allí necesitas el código tú mismo.</p>
 <h3>Versiones en la nube</h3>
@@ -319,9 +367,10 @@
 <h2 id="privacy">14. IA, privacidad y costes</h2>
 
 <ul>
-<li><strong>¿Para qué se usa la IA?</strong> Escanear etiqueta, buscar ginebra, buscar precios, “Actualizar todas las ginebras”, asignar tónicas, la recomendación de IA del servicio perfecto y “Crear receta”. La foto o el nombre de la ginebra se envía a través de nuestro servidor a un servicio de IA (Anthropic, EE. UU.) para su evaluación, sin nombres ni cuentas. La app pide tu consentimiento antes del primer uso.</li>
+<li><strong>¿Para qué se usa la IA?</strong> Escanear etiqueta, buscar ginebra, buscar precios, “Actualizar todas las ginebras”, asignar tónicas, la recomendación de IA del servicio perfecto, “Crear receta” y el recorte de tus fotos a la botella. La foto o el nombre de la ginebra se envía a través de nuestro servidor a un servicio de IA (Anthropic, EE. UU.) para su evaluación, sin nombres ni cuentas. La app pide tu consentimiento antes del primer uso.</li>
+<li><strong>Fotos propias:</strong> con <em>Hacer / elegir foto</em> (ginebra o Historial) se envía una foto reducida a la IA, que solo determina dónde está la botella; el recorte se hace en tu dispositivo. Las fotos de <em>Asignar varias fotos</em> no se envían a la IA.</li>
 <li>El <strong>escaneo de códigos de barras</strong> solo envía el número a una base de datos de productos gratuita y no cuesta ningún crédito de IA. El consejo por reglas del servicio perfecto funciona sin conexión y también es gratis.</li>
-<li><strong>Costes (app para iPhone):</strong> 50 llamadas de IA por instalación están incluidas en el precio de compra; se pueden comprar más como compra única opcional (sin suscripción, los créditos no caducan). Todo lo demás de la app no cuesta nada extra. Cuando se agotan los créditos, todo excepto las funciones de IA sigue funcionando.</li>
+<li><strong>Costes (app para iPhone):</strong> 50 llamadas de IA por instalación están incluidas en el precio de compra; se pueden comprar más como compra única opcional en paquetes de 50, 200 o 500 (sin suscripción, los créditos no caducan). Todo lo demás de la app no cuesta nada extra. Cuando se agotan los créditos, todo excepto las funciones de IA sigue funcionando.</li>
 <li><strong>Datos:</strong> Todo permanece en tu dispositivo mientras no actives la nube. Sin anuncios, sin seguimiento, sin cuenta de usuario. Detalles en la <a href="datenschutz.html">política de privacidad</a> (en alemán).</li>
 </ul>
 

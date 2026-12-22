@@ -19,15 +19,15 @@
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('gf_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html" selected>Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
 <h1>Felhasználói útmutató – Gin-Factory</h1>
-<p><small>Frissítve: 2026. november 15. · Az alkalmazás verziója: 2.0</small></p>
+<p><small>Frissítve: 2026. december 22. · Az alkalmazás verziója: 1.0</small></p>
 
 <div class="toc">
 
 <strong>Tartalom</strong><ol>
 <li><a href="#start">Áttekintés és az első lépések</a></li>
 <li><a href="#add">Ginek és tonikok hozzáadása</a></li>
-<li><a href="#cellar">A bár</a></li>
-<li><a href="#drink">Gin elfogyasztása</a><br><small>↳ <a href="#dram">4a. Palackok, dramok és kóstolási jegyzetek</a></small><br><small>↳ <a href="#addflow">4b. Palack hozzáadása: szkennelés, töltöttségi szint, tárolóhely</a></small></li>
+<li><a href="#cellar">A bár</a><br><small>↳ <a href="#shopcheck">3a. Ellenőrzés a boltban</a></small></li>
+<li><a href="#drink">Gin elfogyasztása</a><br><small>↳ <a href="#dram">4a. Palackok, dramok és kóstolási jegyzetek</a></small><br><small>↳ <a href="#addflow">4b. Palack hozzáadása: szkennelés, töltöttségi szint, tárolóhely</a></small><br><small>↳ <a href="#tasting">4c. Ginkóstolók</a></small></li>
 <li><a href="#racks">Polcok és elhelyezés</a></li>
 <li><a href="#history">Napló</a></li>
 <li><a href="#wish">Kívánságlista</a></li>
@@ -48,7 +48,7 @@
 <p>Alul (PC-n és fekvő iPaden: balra) található a sáv nyolc területtel:</p>
 <table>
 <tbody><tr><th>Terület</th><th>Feladat</th></tr>
-<tr><td><strong>Bár</strong></td><td>Az összes gin (és tonik), keresés, szűrők, rendezés, gin hozzáadása, elfogyasztás</td></tr>
+<tr><td><strong>Bár</strong></td><td>Az összes gin (és tonik), keresés, szűrők, rendezés, gin hozzáadása, elfogyasztás, ellenőrzés a boltban, ginkóstolók</td></tr>
 <tr><td><strong>Statisztika</strong></td><td>Kimutatások a készletről, az árakról, a tárolásról és az ivási naplóról</td></tr>
 <tr><td><strong>Receptek</strong></td><td>Gin tonik és koktélok, saját receptek, MI-recept, fűszernövény- és díszítéspolc</td></tr>
 <tr><td><strong>Napló</strong></td><td>A megivott ginek</td></tr>
@@ -78,10 +78,10 @@
 <li><strong>Palackozás éve:</strong> az üveg palackozásának vagy a lepárlásnak az éve. A <strong>Botanikumok</strong> a gin gyógynövényes és gyümölcsös alapanyagai (pl. boróka, koriander, citrushéj), az <strong>ABV (% vol.)</strong> pedig az alkoholtartalom százalékban.</li>
 <li><strong>Készlet, Min és Max:</strong> Ha megadsz egy minimumot, az alkalmazás figyelmeztet, ha a készlet ez alá csökken, és felajánlja, hogy a ginet a kívánságlistára teszi (<a href="#cellar">3. fejezet</a>).</li>
 <li><strong>Illő tonik</strong> és <strong>Perfect serve</strong>: lásd alább és a <a href="#serve">8. fejezetet</a>.</li>
-<li><strong>Saját fotó:</strong> A „Fotó készítése / kiválasztása” egy fotót csatol a ginhez. Ez ezen az eszközön marad, bekerül a JSON biztonsági mentésbe, de a felhővel nem szinkronizálódik.</li>
+<li><strong>Saját fotó:</strong> A <em>📷 Fotó készítése / kiválasztása</em> gombbal fotót csatolhatsz a ginhez. Az MI megkeresi rajta az üveget, az alkalmazás pedig arra vágja a fotót („A fotó az üvegre vágása …”). Ehhez egy kicsinyített fotó kerül az MI-szolgáltatáshoz (<a href="#privacy">14. fejezet</a>); az iPhone-alkalmazásban ez egy MI-hívás, amely a kreditedből vonódik le. Ha nem ismer fel üveget, vagy nincs elérhető MI, a fotó vágás nélkül kerül be. Bekapcsolt felhő mellett a <em>Fotó mentése</em> alatt választhatsz: <em>☁️ A felhőben (minden eszközön)</em> vagy <em>📱 Csak ezen a telefonon</em>. A <em>Fotó törlése</em> gombbal eltávolíthatod.</li>
 </ul>
 <h3>b) Címke beolvasása (MI)</h3>
-<p>Koppints a <em>Címke beolvasása (MI)</em> gombra, és fényképezd le az üveg címkéjét. Az MI kiolvassa a nevet, az évet, a stílust, a régiót, az országot, a szeszfőzdét, a botanikumokat és az ABV-t. Ellenőrizd az értékeket, és mentsd el. Az első használat előtt az alkalmazás hozzájárulásodat kéri (<a href="#privacy">14. fejezet</a>).</p>
+<p>Koppints a <em>Címke beolvasása (MI)</em> gombra, és fényképezd le az üveg címkéjét. Az MI kiolvassa a nevet, az évet, a stílust, a régiót, az országot, a szeszfőzdét, a botanikumokat és az ABV-t. Ellenőrizd az értékeket, és mentsd el. Az első használat előtt az alkalmazás hozzájárulásodat kéri (<a href="#privacy">14. fejezet</a>). A címke fotója egyúttal a gin saját fotójaként is elmentődik, az üvegre vágva, ha az teljesen látszik (további MI-hívás nélkül). Ha a címke láthatóan nem gint mutat, hanem például whiskyt vagy bort, az alkalmazás megkérdezi: „Mégis hozzáadod?”</p>
 <h3>c) Vonalkód beolvasása</h3>
 <p>Koppints a <em>Vonalkód beolvasása</em> gombra, és tartsd az üveg vonalkódját a keretbe. Az alkalmazás egy ingyenes termékadatbázisban megkeresi a számot (költség és MI-kredit nélkül), és ha megtalálja, kitölti a <strong>nevet, a gyártót és a gin stílusát</strong>. Az évet a névből egészíti ki, vagy rákérdez.</p>
 <ul>
@@ -110,16 +110,29 @@
 <h3>Készlet, Min/Max és a bevásárlólista</h3>
 <p>Ha egy ginhez megadsz egy minimumot (és igény szerint egy maximumot), a kártya a „Készlet · Min · Max” értékeket mutatja, és ⚠ jellel figyelmeztet, ha alatta vagy. Az <em>Utánrendelés</em> gomb megnyitja a <strong>bevásárlólistát</strong>: felsorolja az összes minimum alatti ginet (a cél a maximum, ennek hiányában a minimum). A listát megoszthatod vagy átmásolhatod, vagy a ginekat a kívánságlistára teheted.</p>
 
+<h2 id="shopcheck">3a. Ellenőrzés a boltban</h2>
+
+<p>A boltban állsz, és nem tudod, megvan-e már ez a gin? A bárban koppints a szűrősávon az <em>🛒 Ellenőrzés a boltban</em> gombra, és olvasd be az üveg vonalkódját. Ez nem fogyaszt MI-kreditet.</p>
+<ul>
+<li>Az alkalmazás megmutatja, hogy a gin <strong>A gyűjteményedben</strong> van-e (a palackok számával és a tárolóhellyel), hogy <strong>Korábban megittad</strong>-e (értékeléssel és dátummal), és hogy szerepel-e <strong>A kívánságlistádon</strong>. A ♥ azt jelzi, hogy illik az ízlésedhez. A gyűjtemény egy ginjére koppintva az a bárban nyílik meg.</li>
+<li>Először azt ellenőrzi, ami ezen az eszközön van. Ha a szám ott ismeretlen, az alkalmazás egy ingyenes termékadatbázisban megkeresi a nevet, és név szerint hasonlít össze. Kapcsolat nélkül csak az eszközön ellenőriz.</li>
+<li>A <em>Kívánságlistára</em> gombbal megjegyezheted a gint, a <em>Megvétel &amp; betárolás</em> gombbal pedig felveszed; az ismert adatok és a vonalkód ilyenkor már ki vannak töltve.</li>
+<li><strong>Ismeretlen vonalkód hozzárendelése:</strong> koppints a <em>Hozzárendelés meglévő termékhez</em> gombra, és válaszd ki a megfelelő bejegyzést a gyűjteményből, a kívánságlistáról vagy a Naplóból (kereséssel). A vonalkód ott elmentődik, és a következő beolvasásnál az alkalmazás azonnal felismeri az üveget. Ha a bejegyzésnek már van másik vonalkódja, az alkalmazás megkérdezi, lecserélje-e.</li>
+</ul>
+
 <!-- ───────────────── 4 ───────────────── -->
 <h2 id="drink">4. Gin elfogyasztása</h2>
 
 <p>Koppints az <em>Iszom</em> gombra a ginkártyán. Megnyílik a <em>Gin megivása</em> ablak:</p>
 <ul>
-<li><strong>Melyik helyről vették ki?</strong> – válaszd ki a polchelyet, ahonnan az üveg származik, vagy az „Elhelyezetlen üveg” lehetőséget. A hely felszabadul.</li>
+<li><strong>Mennyiség (cl)</strong> – a kitöltött adag: 2, 4, 6, 10 vagy saját érték (<a href="#dram">4a</a>).</li>
+<li><strong>Melyik helyről vették ki?</strong> – csak akkor jelenik meg, ha az üveg ezzel kiürül: válaszd ki a polchelyet, ahonnan származik, vagy az „Elhelyezetlen üveg” lehetőséget. A hely felszabadul.</li>
 <li><strong>Kivel ittad?</strong> – a vendégeid nevei (nem kötelező).</li>
-<li><strong>Alkalom</strong> – Tavasz, Nyár, Ősz, Tél, Születésnap, Buli vagy „Csak úgy” (több is választható).</li>
+<li><strong>Kóstolási jegyzet (nem kötelező)</strong> – illat, íz, benyomás, igény szerint a <em>📷 Fotó készítése / kiválasztása</em> gombbal.</li>
+<li><strong>Értékelés (kötelező)</strong> – 1–5 csillag. A gin eddigi értékelése előre ki van választva; az új ezután a ginre is érvényes.</li>
+<li><strong>Alkalom</strong> – Tavasz, Nyár, Ősz, Tél, Születésnap, Buli, „Csak úgy” vagy „Ginkóstoló” (több is választható).</li>
 </ul>
-<p>Az <em>Iszom</em> eltávolít egy palackot, és bejegyzést hoz létre a <a href="#history">Naplóban</a>. Konfetti és hang ünnepli (a Beállításokban kikapcsolható). Ha ez az <strong>utolsó palack</strong>, az alkalmazás szól: a gin ekkor eltűnik a bárból (de megmarad a Naplóban).</p>
+<p>A <em>🥂 Iszom</em> gombbal az adag kitöltődik, és bejegyzés készül a <a href="#history">Naplóban</a>. Palack csak akkor kerül ki a készletből, ha kiürült. Konfetti és hang ünnepli (a Beállításokban kikapcsolható). Ha ezzel az <strong>utolsó palack</strong> ürül ki, az alkalmazás szól: a gin ekkor eltűnik a bárból (de megmarad a Naplóban).</p>
 <p>Hogy mivel érdemes a ginet felszolgálni, azt a Perfect serve mutatja (<a href="#serve">8. fejezet</a>).</p>
 <div class="tip"><strong>Gyorsan beolvasással:</strong> A bárban a kerek 🥂 gomb lefényképez egy címkét, felismeri a ginet a bárodban, és azonnal megnyitja az Iszom ablakot.</div>
 
@@ -153,25 +166,43 @@
 <li><strong>Töltöttségi szint (kötelező):</strong> A mező értéke 1 (tele). Írj be 0,5-öt félig teli palackhoz vagy 0,25-öt negyedhez; százalék, például 50, szintén megadható. A folytatáshoz nyomd meg a <em>Return</em> gombot vagy az <em>OK ›</em> gombot.</li>
 <li><strong>Tárolóhely (kötelező):</strong> A polc, a szint és a hely előre ki van töltve az utoljára használt hellyel. Megváltoztathatod őket. Egy helyre tetszőleges számú palack elfér. Ha még nincs polc, az alkalmazás megkérdezi, szeretnél-e létrehozni egyet itt: <em>Beállítások</em> (a jelenlegi bevitel ilyenkor elvész).</li>
 <li><strong>Mezőről mezőre:</strong> A töltöttségi szint után a kurzor a polcra ugrik, majd a szintre, a helyre, végül a <em>Mentés</em> gombra. Addig semmi nem mentődik, amíg meg nem érinted.</li>
-<li><strong>Saját fotók:</strong> A <em>Fotó készítése / kiválasztása</em> gombbal elmentheted a palack saját képét. Válaszd a <em>📱 Csak ezen a telefonon</em> vagy a <em>☁️ A felhőben (minden eszközön)</em> lehetőséget. A felhős fotó minden olyan eszközön megjelenik, amelyen ugyanaz a szinkronkód van.</li>
+<li><strong>Saját fotók:</strong> A <em>Fotó készítése / kiválasztása</em> gombbal elmentheted a palack saját képét; az MI az üvegre vágja (<a href="#add">2. fejezet</a>). Válaszd a <em>📱 Csak ezen a telefonon</em> vagy a <em>☁️ A felhőben (minden eszközön)</em> lehetőséget. A felhős fotó minden olyan eszközön megjelenik, amelyen ugyanaz a szinkronkód van.</li>
 </ul>
+
+<h2 id="tasting">4c. Ginkóstolók</h2>
+
+<p>Közös estékre: a bárban koppints a szűrősávon a <em>🍸 Ginkóstolók</em>, majd az <em>Új ginkóstoló</em> gombra. A kóstolók a vendégekkel és az értékelésekkel együtt megmaradnak.</p>
+<h3>Tervezés</h3>
+<ul>
+<li><strong>Cím, Dátum, Hely, Téma / alkalom, Megjegyzés</strong> – egyik sem kötelező.</li>
+<li><strong>Vendégek:</strong> te már szerepelsz a listán. További neveket a <em>Hozzáadás</em> gombbal vehetsz fel.</li>
+<li><strong>Ginek a kóstolás sorrendjében:</strong> <em>+ Gin a bárból</em> vagy <em>+ Gin kézzel</em>. A − és + gombbal állítod be a <strong>cl vendégenként</strong> értéket, a ▲ és ▼ gombbal a sorrendet, a ✕ gombbal eltávolítasz egy gint.</li>
+<li>A <em>Kóstolólap (PDF)</em> nyomtatható lapot készít az értékelések és jegyzetek mezőivel.</li>
+</ul>
+<h3>Értékelés és eredmény</h3>
+<ul>
+<li><em>Értékelések rögzítése:</em> koppints egy vendégre, adj csillagokat, igény szerint írj jegyzetet. Ugyanarra a számra másodszor koppintva az értékelés törlődik.</li>
+<li>Az <em>Eredmény megtekintése</em> átlag szerint rendezi a gineket, megmutatja <strong>Az est kedvenc ginje</strong> címet viselő gint és a jegyzeteket. Az <em>Eredmény (PDF)</em> elmenti vagy megosztja.</li>
+</ul>
+<h3>A kóstoló lezárása</h3>
+<p>A <em>Kóstoló lezárása</em> gombbal kiválasztod, mely gineket szeretnéd elkönyvelni, és a <em>Lezárás</em> gombra koppintasz. Ginenként <strong>cl vendégenként × vendégek száma</strong> vonódik le a palackjaidból (először a bontottakból; a kiürült palack kikerül a készletből), és bekerül a Naplóba – a „Ginkóstoló” alkalommal, a vendégekkel, a kóstoló dátumával és a kerekített átlagértékeléssel. A bárban nem szereplő ginek csak a jegyzőkönyvben maradnak. A <em>Kóstoló törlése</em> megtartja a már létrehozott naplóbejegyzéseket.</p>
 
 <!-- ───────────────── 5 ───────────────── -->
 <h2 id="racks">5. Polcok és elhelyezés</h2>
 
 <h3>Polcok megadása és szerkesztése</h3>
-<p><strong>Beállítások → Polcok</strong> (koppints a címsorra a megnyitáshoz): add meg a nevet, a szinteket, a helyek számát szintenként és a palackok számát helyenként, majd koppints a ＋ gombra. Az „Üveg/hely” értéke palacktartónál 1, padlónál vagy rekesznél nagyobb. A listában minden polchoz tartozik:</p>
+<p><strong>Beállítások → Polcok</strong> (koppints a címsorra a megnyitáshoz): add meg a nevet, a szinteket és a helyek számát szintenként, majd koppints a ＋ gombra. Egy helyre tetszőleges számú palack elfér (padlón vagy rekeszben is). A listában minden polchoz tartozik:</p>
 <ul>
 <li>a <strong>fogantyú ⠿</strong> a sorrend módosításához, valamint a lista alatti <em>Rendezés A–Z</em> gomb,</li>
 <li>▦ a <strong>QR-címkékhez</strong>, ✏️ a szerkesztéshez, 🧹 a kiürítéshez és 🗑 a törléshez.</li>
 </ul>
-<p>A <strong>szerkesztéssel</strong> (✏️) átnevezheted a polcot, módosíthatod a helyek számát szintenként, szinteket adhatsz hozzá felül vagy alul, szinteket távolíthatsz el, és minden szintnek saját nevet és palackszámot adhatsz. Azok a palackok, amelyek így elvesztik a helyüket, utána „elhelyezetlennek” számítanak; maguk a ginek a bárban maradnak. Az alkalmazás ilyen módosítások előtt rákérdez.</p>
+<p>A <strong>szerkesztéssel</strong> (✏️) átnevezheted a polcot, módosíthatod a helyek számát szintenként, szinteket adhatsz hozzá felül vagy alul, szinteket távolíthatsz el, és minden szintnek saját nevet adhatsz. Azok a palackok, amelyek így elvesztik a helyüket, utána „elhelyezetlennek” számítanak; maguk a ginek a bárban maradnak. Az alkalmazás ilyen módosítások előtt rákérdez.</p>
 <h3>A Polcok terület</h3>
 <p>Felül a <strong>csempékkel</strong> választasz polcot (név és „megtelt / helyek”). A sorrend itt is módosítható: PC-n húzd a csempét, érintőképernyőn nyomd meg és tartsd kb. fél másodpercig a csempét, majd húzd. Alatta van a <strong>bártérkép</strong>: minden szint a helyeivel. A foglalt helyeken a gin stílusának színében egy palack látható.</p>
 <h3>Elhelyezés</h3>
 <ol>
 <li>Koppints egy ginre a „Nincs elhelyezve” alatt (a lista szűrhető szeszfőzde és ország szerint) – vagy koppints egy „elhelyezetlen” jelzésre a bárban.</li>
-<li>Koppints egy <strong>szabad helyre</strong>. Padlónál és rekesznél az alkalmazás annyi palackot helyez el, amennyi elfér.</li>
+<li>Koppints egy <strong>helyre</strong>. Az alkalmazás a gin összes még el nem helyezett palackját oda teszi.</li>
 </ol>
 <p>A <strong>Gin beolvasása és elrakása</strong> lefényképezi a címkét, megkeresi a ginet, és végigvezet az elhelyezésen.</p>
 <h3>Foglalt helyek, áthelyezés, eltávolítás</h3>
@@ -182,7 +213,7 @@
 <!-- ───────────────── 6 ───────────────── -->
 <h2 id="history">6. Napló</h2>
 
-<p>A Napló felsorol minden megivott ginet dátummal, ginnel, értékkel, vendégekkel és alkalommal. Szűrhetsz a gin stílusa és az alkalom szerint, és szerkeszthetsz egy bejegyzést (vendégek, alkalom). A Napló táplálja a Statisztika „Megivott havonta/évente” kimutatásait, a költéseket és a gyakoriságot.</p>
+<p>A Napló felsorol minden megivott ginet dátummal, mennyiséggel, tárolóhellyel, vendégekkel, alkalommal, <strong>csillagokkal, kóstolási jegyzettel és fotóval</strong> (a fotóra koppintva felnagyítod). Szűrhetsz a gin stílusa és az alkalom szerint. Egy bejegyzésre koppintva megnyílik a <em>Bejegyzés szerkesztése</em>: a vendégek, a jegyzet, a fotó, az értékelés és az alkalom módosítható. Felül a megivott ginek értéke látható.</p>
 
 <!-- ───────────────── 7 ───────────────── -->
 <h2 id="wish">7. Kívánságlista</h2>
@@ -253,13 +284,9 @@
 <p>Fentről lefelé:</p>
 <ul>
 <li><strong>Főbb számok:</strong> palackok, ginek, összérték, átlagos értékelés.</li>
-<li><strong>Típus szerint</strong> és <strong>Legjobb ginek</strong> (értékelés vagy gyakoriság szerint, csillagok szerint szűrhető).</li>
-<li><strong>Ország, régió, szeszfőzde szerint:</strong> oszlopok (legfeljebb 8, a többi „+n további”); egy koppintás keres a bárban. <strong>Palackozás éve szerint:</strong> oszlopok, oldalirányban görgethető.</li>
-<li><strong>Árak:</strong> átlag palackonként, legolcsóbb, legdrágább, ársávok (a pénznemedhez igazítva) és érték országonként.</li>
-<li><strong>Raktár:</strong> kihasználtság százalékban, szabad helyek, elhelyezetlen palackok és polconként egy oszlop (koppintásra a polchoz ugrik).</li>
-<li><strong>Megivott:</strong> havonta (utolsó 12) és évente, valamint a megivott palackok költsége.</li>
-<li><strong>Legjobb országok és legjobb szeszfőzdék</strong> átlagos értékelés szerint (bár és Napló együtt).</li>
-<li><strong>Utánrendelés:</strong> a minimumkészlet alatti ginek (megnyitja a bevásárlólistát), a nyitott kívánságok és az értékük.</li>
+<li><strong>Típus szerint:</strong> oszlop minden ginstílushoz (London Dry, Old Tom / Plymouth, Rózsaszín / gyümölcsös gin, Navy Strength, Egyéb); egy koppintás a bárt ezzel a szűrővel nyitja meg.</li>
+<li><strong>Legjobb ginek</strong> <em>★ Értékelés</em> vagy <em>🥂 Gyakoriság</em> szerint, csillagok szerint szűrhető; szűrő nélkül a tíz legjobb látszik. Egy koppintás a ginhez ugrik.</li>
+<li><strong>Mennyiség és árak:</strong> mennyiség cl-ben, felbontott üvegek, kitöltött mennyiség és az adagok száma, piaci érték a vételárhoz képest, valamint az átlagos ár cl-enként.</li>
 <li><!--taste--><strong>Az ízlésem:</strong> Amint legalább 10 gint értékeltél, az alkalmazás megmutatja a kedvenc botanikumaidat és régióidat, a kedvelt stílust, a 4–5 ★ értékeléshez tartozó jellemző árat és azt, ami kevésbé tetszik (mindegyikhez legalább 3 értékelés kell). Egy koppintás keres a bárban. A profil az értékeléseidből számolódik; ehhez semmi további nem tárolódik.</li>
 </ul>
 <p>Az adatok nélküli szakaszok (pl. árak nélkül) rejtve maradnak.</p>
@@ -273,11 +300,23 @@
 <tr><td>Excel exportálása</td><td>.xlsx fájlként</td></tr>
 <tr><td>PDF exportálása</td><td>Nyomtatható áttekintés</td></tr>
 <tr id="kellerbuch"><td>Pincekönyv (PDF)</td><td>Szépen megtervezett könyv a gyűjteményedről: összefoglaló oldal, országok szerint csoportosított tételek, oldalankénti és végösszegek, valamint töltöttségi szint – biztosításhoz leltárlistaként is használható (az értékek a saját áraidból származnak)</td></tr>
-<tr><td><strong>JSON biztonsági mentés</strong></td><td><strong>Teljes adatmentés</strong> (ginek, kívánságlista, napló, polcok, megjelenített név, saját fotók)</td></tr>
+<tr><td><strong>JSON biztonsági mentés</strong></td><td><strong>Teljes adatmentés</strong> (ginek, kívánságlista, napló, ginkóstolók, polcok, saját receptek, kedvencek, fűszernövény- és díszítéspolc, megjelenített név, saját fotók)</td></tr>
 <tr><td>Vágólapra</td><td>Szöveges lista másolása</td></tr>
 <tr><td>JSON / CSV / Excel importálása</td><td>Mentés visszaállítása vagy táblázat beolvasása</td></tr>
 </tbody></table>
 <div class="tip"><strong>Rendszeresen készíts JSON biztonsági mentést.</strong> A JSON-import a bárt a mentéssel váltja le (az alkalmazás előbb rákérdez). Új eszközön ezzel minden visszaáll. Használhatod helyette a felhős szinkronizálást is (<a href="#sync">13. fejezet</a>).</div>
+
+<h3>Automatikus biztonsági mentés</h3>
+<p>A <strong>Beállítások → Adatmentés</strong> menüben az iPhone-alkalmazás magától is készíthet JSON-mentéseket:</p>
+<ul>
+<li><strong>Automatikus biztonsági mentés (JSON):</strong> Ki, Naponta, Hetente vagy Havonta. Az alkalmazás megnyitásakor és az alkalmazásba való visszatéréskor fut le, amint esedékes egy mentés.</li>
+<li><strong>Megtartott mentések:</strong> 3, 7, 14 vagy 30; a régebbiek törlődnek. Naponta egy fájl készül.</li>
+<li><strong>Fotók mentése is (nagyobb fájlok)</strong>.</li>
+<li>A <em>Mentés most</em> azonnal mentést készít; az <em>Utolsó mentés megosztása / mentés iCloudba</em> továbbadja a legújabb fájlt.</li>
+<li>A fájlok a Fájlok appban vannak: „Az én iPhone-om” › Gin-Factory › Sicherungen.</li>
+<li><strong>Visszaállítás mentésből:</strong> koppints egy fájlra a listában. Az alkalmazás rákérdez, mielőtt lecserélné a meglévő adatokat.</li>
+</ul>
+<p>A webes verzióban nincs automatikus mentés; ott a <em>Mentés most</em> gombbal bármikor elmenthetsz vagy megoszthatsz egy mentést.</p>
 
 <!-- ───────────────── 12 ───────────────── -->
 <h2 id="setup">12. Beállítások</h2>
@@ -289,12 +328,15 @@
 <li><strong>Nyelv:</strong> 25 nyelvi változat, köztük német, angol, angol (US) és sok más. <strong>A pénznem automatikusan változik</strong> (svéd → korona, angol (US) → US $, angol (UK) → £). Példa: ha svédre váltasz, az alkalmazás SEK-re vált, és megkérdezi, hogy <strong>az összes árat átszámítsa-e a mai Európai Központi Banki árfolyamon</strong> („OK”), vagy csak a jelölést módosítsa („Mégse”). RUB-ra és UAH-ra nincs árfolyam. A pénznemet bármikor kézzel is módosíthatod.</li>
 <li><strong>Konfetti és hang ivásnál:</strong> mindkettő, csak konfetti, vagy kikapcsolva.</li>
 <li><strong>Betűtípus:</strong> tíz betűtípus közül választhatsz.</li>
+<li><strong>Azonnali szkennelés hozzáadáskor:</strong> <em>Be – a kamera a +-ra indul</em> vagy <em>Ki – az űrlap kézi kitöltése</em>.</li>
+<li><strong>🖼️ Több fotó hozzárendelése:</strong> válassz több képet a fotótárból vagy a fájlok közül, és rendeld őket egymás után a palackjaidhoz (<em>Hozzárendel</em> vagy <em>Kihagyás</em>). Ha a fájlnév illik egy ginhez, az előre ki van választva; a 📷 azokat a gineket jelöli, amelyeknek már van fotójuk (ezt lecseréli). Ezek a fotók nincsenek körbevágva, és nem kerülnek az MI-hez.</li>
 </ul>
 <h3>Tárolás helye</h3>
 <p><em>Csak ezen az eszközön</em> vagy <em>Felhő</em> (szinkronkód, <a href="#sync">13. fejezet</a>).</p>
 <!--cloud--><p>Ha a <em>Felhő</em> van kiválasztva, itt találod a <em>Felhőverziók</em> funkciót is, amellyel visszahozhatod a legutóbbi 30 nap korábbi állapotait (<a href="#sync">13. fejezet</a>).</p>
 <h3>MI-kreditek (csak az iPhone-alkalmazásban)</h3>
 <p>Mutatja a hátralévő MI-beolvasásokat, az eszközazonosítót és – szükség esetén – a <em>Kredit feltöltése</em> lehetőséget vagy egy feloldó kódot. Lásd a <a href="#privacy">14. fejezetet</a>.</p>
+<p>A <em>Kredit feltöltése</em> az iPhone-alkalmazásban 50, 200 vagy 500 MI-beolvasásos csomagokat kínál egyszeri vásárlásként; az árat az Apple vásárlási ablaka mutatja. Ha a jóváírás nem történhet meg azonnal (pl. kapcsolat nélkül), az alkalmazás a következő indításkor vagy visszatéréskor pótolja.</p>
 <h3>Gin-adatbázis</h3>
 <ul>
 <li><strong>Összes gin frissítése (MI):</strong> kitölti az összes gin hiányzó régióját, országát, botanikumait és árát (a webes változatban a palackképeket is). A meglévő értékek megmaradnak. <em>Tipp: előbb készíts JSON biztonsági mentést.</em></li>
@@ -304,6 +346,7 @@
 <p>Lásd az <a href="#racks">5. fejezetet</a>. A címsor a polcok számát mutatja.</p>
 <h3>Adatvédelem, támogatás, útmutató, kapcsolat, verzió</h3>
 <p>A hivatkozások az adatvédelmi nyilatkozathoz és a támogatási oldalhoz vezetnek; a <em>Felhasználói útmutató</em> gomb ezt az útmutatót nyitja meg. Legalul találod az alkalmazás <strong>verzióját</strong> – kérjük, add meg, ha kapcsolatba lépsz velünk.</p>
+<p>Az App Store-ból telepített alkalmazásban <em>⭐ Alkalmazás értékelése</em> gomb is van. Időnként egy jó értékeléssel zárt ivás után az alkalmazás magától is kér értékelést az Apple értékelő ablakával.</p>
 <p>A <em>Kapcsolat</em> területen (koppintásra lenyílik) látod a fejlesztő nevét és a „Last Build: dátum” sort, vagyis az alkalmazás utolsó összeállításának dátumát.</p>
 
 <!-- ───────────────── 13 ───────────────── -->
@@ -313,9 +356,9 @@
 <ol>
 <li><strong>Első eszköz:</strong> Beállítások → Tárolás helye → <em>Felhő</em> → <em>Új szinkronkód létrehozása</em>. A kód megjelenik a képernyőn; a <em>Kód mentése e-mailben</em> gombbal elküldheted magadnak.</li>
 <li><strong>Második eszköz:</strong> Beállítások → Tárolás helye → <em>Felhő</em> → add meg a kódot (kisbetűkkel, szóközök nélkül) → Csatlakozás. Ha az eszközön már vannak ginek, az alkalmazás megkérdezi, egyesítse-e őket a felhős adatokkal.</li>
-<li>Ezután mindkét eszköz automatikusan szinkronizál (pl. az alkalmazás megnyitásakor); a <em>Szinkronizálás most</em> kézzel indítja el. A szabály: <strong>a legújabb módosítás nyer</strong>.</li>
+<li>Ezután mindkét eszköz automatikusan szinkronizál (pl. az alkalmazás megnyitásakor); a <em>Szinkronizálás most</em> kézzel indítja el. A szabály: <strong>a legújabb módosítás nyer</strong> – méghozzá bejegyzésenként (gin, kívánság, naplóbejegyzés, ginkóstoló, recept). Amit töröltél, törölve marad.</li>
 </ol>
-<p>A ginek (és tonikok), a kívánságlista, a napló, a polcok, a saját receptek, a kedvenc receptek, a fűszernövény- és díszítéspolc és az olyan beállítások, mint a nyelv és a pénznem, szinkronizálódnak. <strong>Nem szinkronizálódnak</strong> a saját fotók és az eszközspecifikus adatok. Aki ismeri a kódodat, láthatja a gineidet – csak megbízható személyekkel oszd meg. Emellett tarts egy JSON biztonsági mentést is.</p>
+<p>A ginek (és tonikok), a kívánságlista, a napló, a ginkóstolók, a polcok, a saját receptek, a kedvenc receptek, a fűszernövény- és díszítéspolc és az olyan beállítások, mint a nyelv és a pénznem, szinkronizálódnak. A saját palackfotók akkor szinkronizálódnak, ha <em>A felhőben</em> mented őket; a Napló fotói bekapcsolt felhő mellett automatikusan felkerülnek. <strong>Nem szinkronizálódnak</strong> a <em>Csak ezen a telefonon</em> tárolt fotók és az eszközspecifikus adatok. Aki ismeri a kódodat, láthatja a gineidet – csak megbízható személyekkel oszd meg. Emellett tarts egy JSON biztonsági mentést is.</p>
 <h3>Új iPhone: a mentés újbóli megtalálása</h3>
 <p>Az iPhone-alkalmazásban a szinkronkódot az iCloud-kulcskarika is megőrzi. Ha új iPhone-on ugyanazzal az Apple-azonosítóval jelentkezel be, és az iCloud-kulcskarika be van kapcsolva, az alkalmazás magától megtalálja a kódot, és felajánlja a mentés betöltését (<em>Mentés betöltése</em>). A kulcskarika szinkronizálása eltarthat néhány percig. Ha nem működik, add meg a kódot kézzel. A webes verzió (Safari, kezdőképernyő) nem fér hozzá a kulcskarikához; ott magadnak kell tudnod a kódot.</p>
 <h3>Felhőverziók</h3>
@@ -327,9 +370,10 @@
 <h2 id="privacy">14. MI, adatvédelem és költségek</h2>
 
 <ul>
-<li><strong>Mire használják az MI-t?</strong> Címke beolvasása, gin keresése, árak keresése, a Perfect serve (MI-ajánlás), a tonik hozzárendelése, a recept ginhez és az „Összes gin frissítése”. A fotót vagy a gin nevét a szerverünkön keresztül egy MI-szolgáltatásnak (Anthropic, USA) küldjük kiértékelésre – nevek és fiókok nélkül. Az alkalmazás az első használat előtt hozzájárulásodat kéri.</li>
+<li><strong>Mire használják az MI-t?</strong> Címke beolvasása, gin keresése, árak keresése, a Perfect serve (MI-ajánlás), a tonik hozzárendelése, a recept ginhez, az „Összes gin frissítése” és a saját fotók üvegre vágása. A fotót vagy a gin nevét a szerverünkön keresztül egy MI-szolgáltatásnak (Anthropic, USA) küldjük kiértékelésre – nevek és fiókok nélkül. Az alkalmazás az első használat előtt hozzájárulásodat kéri.</li>
+<li><strong>Saját fotók:</strong> a <em>Fotó készítése / kiválasztása</em> esetén (gin vagy Napló) egy kicsinyített fotó kerül az MI-hez, amely csak az üveg helyzetét határozza meg; a vágás a te eszközödön történik. A <em>Több fotó hozzárendelése</em> fotói nem kerülnek az MI-hez.</li>
 <li><strong>Nem fogyaszt MI-kreditet:</strong> a vonalkód-beolvasás (csak a számot küldi egy ingyenes termékadatbázisnak) és a Perfect serve Szabályalapú tippje.</li>
-<li><strong>Költségek (iPhone-alkalmazás):</strong> telepítésenként 50 MI-hívás benne van a vételárban; továbbiak opcionális egyszeri vásárlással szerezhetők (nincs előfizetés, a kreditek nem járnak le). Az alkalmazásban minden más ingyenes. Ha a kreditek elfogytak, az MI-funkciókon kívül minden tovább működik.</li>
+<li><strong>Költségek (iPhone-alkalmazás):</strong> telepítésenként 50 MI-hívás benne van a vételárban; továbbiak opcionális egyszeri vásárlással szerezhetők 50, 200 vagy 500 darabos csomagokban (nincs előfizetés, a kreditek nem járnak le). Az alkalmazásban minden más ingyenes. Ha a kreditek elfogytak, az MI-funkciókon kívül minden tovább működik.</li>
 <li><strong>Adatok:</strong> Minden az eszközödön marad, amíg nem kapcsolod be a felhőt. Nincs reklám, nincs követés, nincs felhasználói fiók. A részletek az <a href="datenschutz.html">adatvédelmi nyilatkozatban</a> (németül).</li>
 </ul>
 

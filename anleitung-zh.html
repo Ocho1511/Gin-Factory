@@ -19,15 +19,15 @@
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('gf_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html" selected>简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
 <h1>用户指南 – Gin-Factory</h1>
-<p><small>更新日期：2026年11月15日 · 应用版本 2.0</small></p>
+<p><small>更新日期：2026年12月22日 · 应用版本 1.0</small></p>
 
 <div class="toc">
 
 <strong>目录</strong><ol>
 <li><a href="#start">概览与入门步骤</a></li>
 <li><a href="#add">添加金酒</a></li>
-<li><a href="#cellar">酒吧</a></li>
-<li><a href="#drink">饮用金酒</a><br><small>↳ <a href="#dram">4a. 酒瓶、dram 与品鉴笔记</a></small><br><small>↳ <a href="#addflow">4b. 添加酒瓶：扫描、剩余量、存放位置</a></small></li>
+<li><a href="#cellar">酒吧</a><br><small>↳ <a href="#shopcheck">3a. 店内查询</a></small></li>
+<li><a href="#drink">饮用金酒</a><br><small>↳ <a href="#dram">4a. 酒瓶、dram 与品鉴笔记</a></small><br><small>↳ <a href="#addflow">4b. 添加酒瓶：扫描、剩余量、存放位置</a></small><br><small>↳ <a href="#tasting">4c. 金酒品鉴会</a></small></li>
 <li><a href="#racks">酒架与存放</a></li>
 <li><a href="#history">历史</a></li>
 <li><a href="#wish">心愿单</a></li>
@@ -48,7 +48,7 @@
 <p>在底部（PC 和横屏 iPad 上：在左侧）有一个包含八个区域的栏：</p>
 <table>
 <tbody><tr><th>区域</th><th>用途</th></tr>
-<tr><td><strong>酒吧</strong></td><td>所有金酒（以及汤力水）、搜索、筛选、排序、添加金酒、饮用</td></tr>
+<tr><td><strong>酒吧</strong></td><td>所有金酒（以及汤力水）、搜索、筛选、排序、添加金酒、饮用、店内查询、金酒品鉴会</td></tr>
 <tr><td><strong>统计</strong></td><td>库存、价格、存放、饮用历史的分析</td></tr>
 <tr><td><strong>配方</strong></td><td>13 款金汤力与鸡尾酒经典、自己的配方、香草与装饰架</td></tr>
 <tr><td><strong>历史</strong></td><td>您已喝过的金酒</td></tr>
@@ -77,11 +77,11 @@
 <li><strong>金酒风格：</strong>London Dry、Old Tom / Plymouth、粉红 / 水果金酒、Navy Strength、汤力水或其他。</li>
 <li><strong>装瓶年份</strong>是该酒瓶的装瓶年份；<strong>植物原料</strong>是酿造所用的植物（例如杜松子、芫荽籽、柑橘皮）；<strong>ABV (% vol.)</strong> 是酒精度。</li>
 <li><strong>库存、最低和最高：</strong>如果您输入了最低值，库存低于该值时应用会发出提醒，并建议将这款金酒加入心愿单（<a href="#cellar">第 3 节</a>）。</li>
-<li><strong>自己的照片：</strong>“拍照 / 选择照片”可为金酒附上一张照片。照片保存在此设备上，包含在 JSON 备份中，但不会同步到云端。</li>
+<li><strong>自己的照片：</strong>通过<em>📷 拍照 / 选择照片</em>可为金酒附上一张照片。AI 会在照片中找到酒瓶，应用按酒瓶裁剪照片（“正在按酒瓶裁剪照片 …”）。为此会向 AI 服务发送一张缩小的照片（<a href="#privacy">第 14 节</a>）；在 iPhone 应用中，这算一次 AI 调用，会消耗您的额度。如果未识别到酒瓶或 AI 不可用，照片将不裁剪直接保存。开启云端后，可在<em>保存照片</em>下选择<em>☁️ 云端（所有设备）</em>或<em>📱 仅此手机</em>。<em>删除照片</em>可将其移除。</li>
 <li><strong>搭配的汤力水与完美饮法：</strong>参见<a href="#serve">第 8 节</a>。</li>
 </ul>
 <h3>b) 扫描酒标（AI）</h3>
-<p>点按<em>扫描酒标（AI）</em>并拍摄酒瓶的酒标。AI 会读取名称、年份、风格、产区、国家、植物原料和 ABV。请检查这些值后再保存。首次使用前，应用会征求您的同意（<a href="#privacy">第 14 节</a>）。</p>
+<p>点按<em>扫描酒标（AI）</em>并拍摄酒瓶的酒标。AI 会读取名称、年份、风格、产区、国家、植物原料和 ABV。请检查这些值后再保存。首次使用前，应用会征求您的同意（<a href="#privacy">第 14 节</a>）。酒标照片也会保存为该金酒的自己的照片，如果整个酒瓶可见，则按酒瓶裁剪（无需额外的 AI 调用）。如果酒标上显然不是金酒，而是威士忌或葡萄酒等，应用会询问是否仍要添加。</p>
 <h3>c) 扫描条形码</h3>
 <p>点按<em>扫描条形码</em>，将酒瓶的条形码对准取景框。应用会在免费的商品数据库中查询该编号（免费，不消耗 AI 额度），如果找到，就会填入<strong>名称、生产商和金酒风格</strong>。装瓶年份是可选的，应用会向您询问。</p>
 <ul>
@@ -110,16 +110,29 @@
 <h3>库存、最低/最高与购物清单</h3>
 <p>如果您为某款金酒输入最低值（也可选择输入最高值），卡片会显示“库存 · 最低 · 最高”，低于该值时以 ⚠ 提醒。<em>补货</em>按钮会打开<strong>购物清单</strong>：列出所有低于最低值的金酒（目标为最高值，否则为最低值）。您可以分享或复制该清单，也可以将这些金酒加入心愿单。</p>
 
+<h2 id="shopcheck">3a. 店内查询</h2>
+
+<p>在店里想知道自己是否已经有这款金酒？在酒吧的筛选栏中点按<em>🛒 店内查询</em>，扫描酒瓶的条形码。此功能不消耗 AI 额度。</p>
+<ul>
+<li>应用会显示这款金酒是否<strong>已在收藏中</strong>（附瓶数和存放位置）、是否<strong>以前喝过</strong>（附评分和日期），以及是否<strong>在您的心愿单中</strong>。♥ 表示符合您的口味。点按收藏中的金酒即可在酒吧中打开。</li>
+<li>首先查询本设备上的内容。如果本机没有该编号，应用会在免费的商品数据库中查找名称并按名称比对。无网络连接时只查询本设备。</li>
+<li>点按<em>加入心愿单</em>记下这款金酒，点按<em>购买并入窖</em>直接创建；已知信息和条形码已填好。</li>
+<li><strong>关联未知条形码：</strong>点按<em>关联到已有产品</em>，从收藏、心愿单或历史中选择对应条目（可搜索）。条形码会保存在该条目中，下次扫描即可立即识别。如果该条目已有其他条形码，应用会询问是否替换。</li>
+</ul>
+
 <!-- ───────────────── 4 ───────────────── -->
 <h2 id="drink">4. 饮用金酒</h2>
 
 <p>在金酒卡片上点按<em>饮用</em>，会打开<em>喝金酒</em>对话框：</p>
 <ul>
-<li><strong>从哪个位置取出？</strong>——选择酒瓶取自的酒架位置，或选择“酒瓶不在任何位置”。该位置随即空出。</li>
+<li><strong>用量 (cl)</strong>——倒出的分量：2、4、6、10 或自定义（<a href="#dram">4a</a>）。</li>
+<li><strong>从哪个位置取出？</strong>——仅当这次会喝空瓶子时出现：选择酒瓶取自的酒架位置，或选择“酒瓶不在任何位置”。该位置随即空出。</li>
 <li><strong>和谁一起喝的？</strong>——您的客人姓名（可选）。</li>
-<li><strong>场合</strong>——春天、夏天、秋天、冬天、生日、派对或“随心小酌”（可多选）。</li>
+<li><strong>品鉴笔记（可选）</strong>——香气、口感、印象，也可用<em>📷 拍照 / 选择照片</em>添加照片。</li>
+<li><strong>评分（必填）</strong>——1 到 5 颗星。金酒已有的评分会预先选中；新评分同时应用到该金酒。</li>
+<li><strong>场合</strong>——春天、夏天、秋天、冬天、生日、派对、“随心小酌”或“金酒品鉴会”（可多选）。</li>
 </ul>
-<p><em>饮用</em>会减少一瓶，并在<a href="#history">历史</a>中创建一条记录。彩带和音效会为此庆祝（可在设置中关闭）。如果这是<strong>最后一瓶</strong>，应用会告知您：这款金酒随后会从酒吧中消失（但仍保留在历史中）。</p>
+<p><em>🥂 饮用</em>会倒出这一份，并在<a href="#history">历史</a>中创建一条记录。只有瓶子喝空后才会从库存中扣除。彩带和音效会为此庆祝（可在设置中关闭）。如果这次喝空了<strong>最后一瓶</strong>，应用会告知您：这款金酒随后会从酒吧中消失（但仍保留在历史中）。</p>
 <div class="tip"><strong>扫描快速饮用：</strong>酒吧中的圆形按钮会拍摄酒标，在您的酒吧中识别出这款金酒，并立即打开“饮用”对话框。</div>
 
 <h2 id="dram">4a. 酒瓶、dram 与品鉴笔记</h2>
@@ -152,25 +165,43 @@
 <li><strong>剩余量（必填）：</strong>该字段默认为 1（满瓶）。半瓶输入 0.5，四分之一输入 0.25；也可以输入百分比，例如 50。按 <em>换行</em> 或 <em>OK ›</em> 继续。</li>
 <li><strong>存放位置（必填）：</strong>酒架、层和格位会预填为你上次使用的位置，你可以更改。一个格位可以放任意数量的酒瓶。如果还没有酒架，应用会询问是否要在 <em>设置</em> 中创建一个（当前输入的内容会丢失）。</li>
 <li><strong>逐个字段填写：</strong>填完剩余量后，光标会依次跳到酒架、层、格位，最后到 <em>保存</em> 按钮。只有点按它才会保存。</li>
-<li><strong>自己的照片：</strong>通过 <em>拍照 / 选择照片</em> 保存你自己的酒瓶照片。选择 <em>📱 仅此手机</em> 或 <em>☁️ 云端（所有设备）</em>。云端照片会出现在使用相同同步码的每台设备上。</li>
+<li><strong>自己的照片：</strong>通过 <em>拍照 / 选择照片</em> 保存你自己的酒瓶照片；AI 会按酒瓶裁剪（<a href="#add">第 2 节</a>）。选择 <em>📱 仅此手机</em> 或 <em>☁️ 云端（所有设备）</em>。云端照片会出现在使用相同同步码的每台设备上。</li>
 </ul>
+
+<h2 id="tasting">4c. 金酒品鉴会</h2>
+
+<p>适合朋友相聚的夜晚：在酒吧的筛选栏中点按<em>🍸 金酒品鉴会</em>，然后点按<em>新建金酒品鉴会</em>。品鉴会连同客人和评分一起保存。</p>
+<h3>计划</h3>
+<ul>
+<li><strong>标题、日期、地点、主题 / 场合、备注</strong>——全部可选。</li>
+<li><strong>客人：</strong>您自己已在列表中。用<em>添加</em>输入更多姓名。</li>
+<li><strong>按品鉴顺序排列的金酒：</strong><em>+ 从酒吧添加金酒</em>或<em>+ 手动添加金酒</em>。用 − 和 + 设置<strong>每位客人 cl</strong>，用 ▲ 和 ▼ 调整顺序，用 ✕ 移除金酒。</li>
+<li><em>品鉴表（PDF）</em>生成可打印的表格，带评分和备注栏。</li>
+</ul>
+<h3>评分与结果</h3>
+<ul>
+<li><em>录入评分：</em>点按一位客人，打星，需要时写备注。再次点按相同的数字会清除评分。</li>
+<li><em>查看结果</em>按平均分排列金酒，并显示<strong>今晚最爱金酒</strong>和备注。<em>结果（PDF）</em>可保存或分享。</li>
+</ul>
+<h3>结束品鉴会</h3>
+<p>点按<em>结束品鉴会</em>，选择要记账的金酒，再点按<em>结束</em>。每款金酒按<strong>每位客人 cl × 客人人数</strong>从您的酒瓶中扣除（先用已开瓶的；喝空的瓶子移出库存），并记入历史——附场合“金酒品鉴会”、客人、品鉴会日期和取整后的平均评分。不在酒吧中的金酒仅记录在品鉴会中。<em>删除品鉴会</em>会保留已创建的历史记录。</p>
 
 <!-- ───────────────── 5 ───────────────── -->
 <h2 id="racks">5. 酒架与存放</h2>
 
 <h3>定义和编辑酒架</h3>
-<p><strong>设置 → 酒架</strong>（点按标题展开）：输入名称、层数、每层位置数和每个位置的瓶数，然后点按 ＋。“瓶/位”对于瓶架为 1，对于地面或木箱则更大。在列表中，每个酒架都有：</p>
+<p><strong>设置 → 酒架</strong>（点按标题展开）：输入名称、层数和每层位置数，然后点按 ＋。一个位置可以放任意数量的酒瓶（地面或木箱也一样）。在列表中，每个酒架都有：</p>
 <ul>
 <li>用于更改顺序的<strong>拖动柄 ⠿</strong>，以及列表下方的<em>按 A–Z 排序</em>按钮，</li>
 <li>▦ 用于<strong>二维码标签</strong>，✏️ 用于编辑，🧹 用于清空，🗑 用于删除。</li>
 </ul>
-<p>通过<strong>编辑</strong>（✏️），您可以重命名酒架、更改每层的位置数、在上方或下方添加层、删除层，并为每一层指定独立的名称和瓶数。因此失去位置的酒瓶之后会被视为“未存放”；金酒本身仍保留在酒吧中。进行此类更改前，应用会先询问。</p>
+<p>通过<strong>编辑</strong>（✏️），您可以重命名酒架、更改每层的位置数、在上方或下方添加层、删除层，并为每一层指定独立的名称。因此失去位置的酒瓶之后会被视为“未存放”；金酒本身仍保留在酒吧中。进行此类更改前，应用会先询问。</p>
 <h3>“酒架”区域</h3>
 <p>在顶部，您通过<strong>磁贴</strong>（名称和“已占用 / 位置数”）选择酒架。顺序也可以在这里更改：在 PC 上拖动磁贴，在触摸屏上长按磁贴约半秒，然后拖动。下方是<strong>存放规划</strong>：每一层及其位置。已占用的位置会显示一个颜色与金酒风格对应的酒瓶。</p>
 <h3>存放</h3>
 <ol>
 <li>在“未分配”下点按一款金酒（该列表可按酒厂和国家筛选）——或在酒吧中点按“未存放”提示。</li>
-<li>点按一个<strong>空位</strong>。对于地面和木箱，应用会存入尽可能多的酒瓶。</li>
+<li>点按一个<strong>位置</strong>。应用会把这款金酒所有尚未存放的酒瓶都放到那里。</li>
 </ol>
 <p><strong>扫描并存放金酒</strong>会拍摄酒标、找到该金酒，并引导您完成存放。</p>
 <h3>已占用的位置、移动、移除</h3>
@@ -181,7 +212,7 @@
 <!-- ───────────────── 6 ───────────────── -->
 <h2 id="history">6. 历史</h2>
 
-<p>历史列出您喝过的所有金酒，包括日期、金酒、价值、客人和场合。您可以按金酒风格和场合筛选，并编辑记录（客人、场合）。历史为统计中的饮用、支出和饮用频率分析提供数据。</p>
+<p>历史列出您喝过的所有金酒，包括日期、用量、存放位置、客人、场合、<strong>星级、品鉴笔记和照片</strong>（点按照片可放大）。您可以按金酒风格和场合筛选。点按一条记录会打开<em>编辑记录</em>：客人、备注、照片、评分和场合都可以修改。顶部显示已喝金酒的价值。</p>
 
 <!-- ───────────────── 7 ───────────────── -->
 <h2 id="wish">7. 心愿单</h2>
@@ -259,12 +290,9 @@
 <p>从上到下：</p>
 <ul>
 <li><strong>关键数据：</strong>瓶数、金酒、总价值、平均评分。</li>
-<li><strong>按类型</strong>（金酒风格）和<strong>热门金酒</strong>（按评分或饮用频率，可按星级筛选）。</li>
-<li><strong>按国家、产区：</strong>条形图；点按会在酒吧中搜索。</li>
-<li><strong>价格：</strong>每瓶平均、最便宜、最贵、价格区间（按您的货币调整）。</li>
-<li><strong>储存：</strong>占用百分比、空位、未存放的酒瓶，以及每个酒架一条的条形图（点按可跳转到该酒架）。</li>
-<li><strong>已喝的金酒</strong>和<strong>已喝金酒的价值</strong>。</li>
-<li><strong>补货：</strong>低于最低库存的金酒（打开购物清单）、未完成的心愿及其价值。</li>
+<li><strong>按类型：</strong>按金酒风格显示条形图（London Dry、Old Tom / Plymouth、粉红 / 水果金酒、Navy Strength、其他）；点按会以该筛选打开酒吧。</li>
+<li><strong>热门金酒：</strong>按<em>★ 评分</em>或<em>🥂 频率</em>排序，可按星级筛选；不筛选时显示前十款。点按可跳转到该金酒。</li>
+<li><strong>容量与价格：</strong>现存容量（cl）、已开瓶数、已倒出的量和杯数、市场价值与购入价的对比，以及每 cl 的平均价格。</li>
 <li><!--taste--><strong>我的口味：</strong>当您评分的金酒达到至少 10 款后，应用会显示您最爱的植物原料和产区、偏好的风格、4–5 ★ 的典型价格，以及您不太喜欢的内容（均需至少 3 条评分）。点按条目会在酒吧中搜索。口味档案根据您的评分计算得出，不会为此额外存储任何数据。</li>
 </ul>
 <p>没有数据的部分（例如没有价格时）会被隐藏。</p>
@@ -278,12 +306,24 @@
 <tr><td>导出 Excel</td><td>保存为 .xlsx 文件</td></tr>
 <tr><td>导出 PDF</td><td>可打印的概览</td></tr>
 <tr id="kellerbuch"><td>酒窖册（PDF）</td><td>精心设计的收藏册：概览页、按国家分组的条目、每页小计和总计以及剩余量——也可作为保险用的库存清单（价值来自您自己填写的价格）</td></tr>
-<tr><td><strong>JSON 备份</strong></td><td><strong>完整数据备份</strong>（金酒、心愿单、历史、酒架、显示名称、自己的照片）</td></tr>
+<tr><td><strong>JSON 备份</strong></td><td><strong>完整数据备份</strong>（金酒、心愿单、历史、金酒品鉴会、酒架、自己的配方、收藏、香草架、显示名称、自己的照片）</td></tr>
 <tr><td>复制到剪贴板</td><td>复制文本清单</td></tr>
 <tr><td>导入 JSON / CSV / Excel</td><td>恢复备份或读入表格</td></tr>
 </tbody></table>
 <p>CSV 和 Excel 中包含名称、装瓶年份、风格、产区、国家、植物原料、ABV、酒架、层、位、瓶数、评分、价格、备注等列。导入时也接受旧的列名。</p>
 <div class="tip"><strong>请定期进行 JSON 备份。</strong>JSON 导入会用备份内容替换酒吧中的金酒（应用会先询问）。在新设备上，这样可以恢复所有内容。您也可以改用云端同步（<a href="#sync">第 13 节</a>）。</div>
+
+<h3>自动备份</h3>
+<p>在<strong>设置 → 数据备份</strong>中，iPhone 应用可以自行创建 JSON 备份：</p>
+<ul>
+<li><strong>自动备份（JSON）：</strong>关闭、每天、每周或每月。打开 App 或返回 App 时，如果到了备份时间，就会自动运行。</li>
+<li><strong>保留的备份数：</strong>3、7、14 或 30；更早的会被删除。每天一个文件。</li>
+<li><strong>同时备份照片（文件较大）</strong>。</li>
+<li><em>立即备份</em>马上创建备份；<em>分享最近的备份 / 存储到 iCloud</em>导出最新文件。</li>
+<li>文件位于“文件”App 的“我的 iPhone” › Gin-Factory › Sicherungen 中。</li>
+<li><strong>从备份恢复：</strong>在列表中点按一个文件。替换现有数据前应用会先询问。</li>
+</ul>
+<p>网页版没有自动备份；您可以随时用<em>立即备份</em>保存或分享备份。</p>
 
 <!-- ───────────────── 12 ───────────────── -->
 <h2 id="setup">12. 设置</h2>
@@ -295,12 +335,15 @@
 <li><strong>语言：</strong>25 种语言变体，包括德语、英语、英语（美国）等。<strong>货币会自动更改</strong>（瑞典语 → 克朗，英语（美国）→ 美元 US $，英语（英国）→ £）。例如：切换到瑞典语时，应用会改为 SEK，并询问是否<strong>按今天的欧洲中央银行汇率换算所有价格</strong>（“确定”），还是只更改标注（“取消”）。RUB 和 UAH 没有汇率。您可以随时手动更改货币。</li>
 <li><strong>饮用时的彩带与音效：</strong>彩带和音效、仅彩带或关闭。</li>
 <li><strong>字体：</strong>可从多种字体中选择。</li>
+<li><strong>添加时直接扫描：</strong><em>开 – 点击 + 即启动相机</em>或<em>关 – 手动填写表单</em>。</li>
+<li><strong>🖼️ 批量关联照片：</strong>从相册或“文件”中选择多张图片，依次关联到您的酒瓶（<em>关联</em>或<em>跳过</em>）。如果文件名与某款金酒匹配，会预先选中它；📷 标记已有照片的金酒（照片将被替换）。这些照片不会裁剪，也不会发送给 AI。</li>
 </ul>
 <h3>存储</h3>
 <p><em>仅限此设备</em>或<em>云端</em>（同步码，<a href="#sync">第 13 节</a>）。</p>
 <!--cloud--><p>选择<em>云端</em>后，这里还会出现<em>云端版本</em>，可以找回最近 30 天内的早期状态（<a href="#sync">第 13 节</a>）。</p>
 <h3>AI 额度（仅限 iPhone 应用）</h3>
 <p>显示剩余的 AI 扫描次数、设备 ID，并在需要时显示<em>充值额度</em>或解锁码。参见<a href="#privacy">第 14 节</a>。</p>
+<p><em>充值额度</em>在 iPhone 应用中提供 50、200 或 500 次 AI 扫描的一次性购买包；价格显示在 Apple 的购买窗口中。如果额度无法立即到账（例如无网络连接），应用会在下次启动或返回应用时补充。</p>
 <h3>金酒数据库</h3>
 <ul>
 <li><strong>更新所有金酒（AI）：</strong>为所有金酒补全缺失的产区、国家、植物原料和价格（网页版还包括酒瓶图片）。已有的值会保留。<em>提示：请先导出一份 JSON 备份。</em></li>
@@ -310,6 +353,7 @@
 <p>参见<a href="#racks">第 5 节</a>。标题中会显示酒架的数量。</p>
 <h3>隐私、支持、用户指南、版本</h3>
 <p>这些链接指向隐私政策以及“支持与帮助”页面。<em>用户指南</em>按钮会打开本指南。在最底部您可以找到应用<strong>版本</strong>——联系我们时请提供该版本号。</p>
+<p>来自 App Store 的应用还有<em>⭐ 评价应用</em>。偶尔在您饮用时给出好评分后，应用也会主动用 Apple 的评分窗口请您评价。</p>
 <h3>联系我们</h3>
 <p>可展开的区域<em>联系我们</em>中显示开发者的姓名和 <strong>Last Build: 日期</strong>（应用的最近构建日期）。</p>
 
@@ -320,9 +364,9 @@
 <ol>
 <li><strong>第一台设备：</strong>设置 → 存储 → <em>云端</em> → <em>创建新的同步码</em>。同步码会显示在屏幕上；使用<em>通过邮件保存同步码</em>可以发送给自己。</li>
 <li><strong>第二台设备：</strong>设置 → 存储 → <em>云端</em> → 输入同步码（小写，无空格）→ 连接。如果该设备上已有金酒，应用会询问是否将其与云端数据合并。</li>
-<li>之后两台设备会自动同步（例如打开应用时）；<em>立即同步</em>可手动触发。规则是：<strong>以最新的更改为准</strong>。</li>
+<li>之后两台设备会自动同步（例如打开应用时）；<em>立即同步</em>可手动触发。规则是：<strong>以最新的更改为准</strong>——按每个条目分别判断（金酒、心愿、历史记录、金酒品鉴会、配方）。您删除的内容保持删除状态。</li>
 </ol>
-<p>金酒、心愿单、历史、酒架、配方、收藏、香草与装饰架，以及语言、货币等设置都会同步。自己的照片和设备专属数据<strong>不会同步</strong>。任何知道您的同步码的人都能看到您的金酒——请只与您信任的人分享。同时也请保留一份 JSON 备份。</p>
+<p>金酒、心愿单、历史、金酒品鉴会、酒架、配方、收藏、香草与装饰架，以及语言、货币等设置都会同步。自己的酒瓶照片在保存到<em>云端</em>时会同步；开启云端后，历史中的照片会自动同步。<em>仅此手机</em>的照片和设备专属数据<strong>不会同步</strong>。任何知道您的同步码的人都能看到您的金酒——请只与您信任的人分享。同时也请保留一份 JSON 备份。</p>
 <h3>新 iPhone：找回备份</h3>
 <p>在 iPhone 应用中，同步码还会保存在 iCloud 钥匙串中。如果您在新 iPhone 上使用同一个 Apple ID 登录，并且已开启 iCloud 钥匙串，应用会自动找到同步码，并提示载入备份（<em>载入备份</em>）。钥匙串的同步可能需要几分钟。如果不成功，请手动输入同步码。网页版（Safari、主屏幕）无法访问钥匙串，在那里您需要自己提供同步码。</p>
 <h3>云端版本</h3>
@@ -334,9 +378,10 @@
 <h2 id="privacy">14. AI、隐私与费用</h2>
 
 <ul>
-<li><strong>AI 用于什么？</strong>扫描酒标、查询金酒、搜索价格、“更新所有金酒”、分配汤力水、AI 推荐（完美饮法）和金酒配方（AI）。照片或金酒名称会通过我们的服务器发送到 AI 服务（Anthropic，美国）进行分析——不含姓名或账户信息。首次使用前，应用会征求您的同意。</li>
+<li><strong>AI 用于什么？</strong>扫描酒标、查询金酒、搜索价格、“更新所有金酒”、分配汤力水、AI 推荐（完美饮法）、金酒配方（AI），以及按酒瓶裁剪您自己的照片。照片或金酒名称会通过我们的服务器发送到 AI 服务（Anthropic，美国）进行分析——不含姓名或账户信息。首次使用前，应用会征求您的同意。</li>
+<li><strong>自己的照片：</strong>使用<em>拍照 / 选择照片</em>（金酒或历史）时，缩小的照片会发送给 AI，AI 只判断酒瓶的位置；裁剪在您的设备上完成。<em>批量关联照片</em>中的照片不会发送给 AI。</li>
 <li><strong>扫描条形码</strong>只会将编号发送到免费的商品数据库，不消耗 AI 额度。<em>🌿 规则提示</em>同样免费。</li>
-<li><strong>费用（iPhone 应用）：</strong>每次安装包含 50 次 AI 调用，已含在购买价格中；更多次数可作为可选的一次性购买获得（不是订阅，额度不会过期）。应用中的其他一切功能均无额外费用。额度用完后，除 AI 功能外的所有功能仍可继续使用。</li>
+<li><strong>费用（iPhone 应用）：</strong>每次安装包含 50 次 AI 调用，已含在购买价格中；更多次数可作为可选的一次性购买获得，分 50、200 或 500 次的套餐（不是订阅，额度不会过期）。应用中的其他一切功能均无额外费用。额度用完后，除 AI 功能外的所有功能仍可继续使用。</li>
 <li><strong>数据：</strong>只要您不启用云端，一切都保留在您的设备上。无广告、无追踪、无用户账户。详情请见<a href="datenschutz.html">隐私政策</a>（德语）。</li>
 </ul>
 

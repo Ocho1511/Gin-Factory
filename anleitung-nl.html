@@ -19,15 +19,15 @@
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('gf_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html" selected>Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
 <h1>Gebruikershandleiding – Gin-Factory</h1>
-<p><small>Bijgewerkt: 15 november 2026 · App-versie 2.0</small></p>
+<p><small>Bijgewerkt: 22 december 2026 · App-versie 1.0</small></p>
 
 <div class="toc">
 
 <strong>Inhoud</strong><ol>
 <li><a href="#start">Overzicht en eerste stappen</a></li>
 <li><a href="#add">Een gin toevoegen</a></li>
-<li><a href="#cellar">De bar</a></li>
-<li><a href="#drink">Een gin drinken</a><br><small>↳ <a href="#dram">4a. Flessen, drams en proefnotities</a></small><br><small>↳ <a href="#addflow">4b. Een fles toevoegen: scan, vulniveau, opslagplek</a></small></li>
+<li><a href="#cellar">De bar</a><br><small>↳ <a href="#shopcheck">3a. Check in de winkel</a></small></li>
+<li><a href="#drink">Een gin drinken</a><br><small>↳ <a href="#dram">4a. Flessen, drams en proefnotities</a></small><br><small>↳ <a href="#addflow">4b. Een fles toevoegen: scan, vulniveau, opslagplek</a></small><br><small>↳ <a href="#tasting">4c. Ginproeverijen</a></small></li>
 <li><a href="#racks">Rekken en opbergen</a></li>
 <li><a href="#history">Historie</a></li>
 <li><a href="#wish">Verlanglijst</a></li>
@@ -48,7 +48,7 @@
 <p>Onderaan (op pc en iPad liggend: links) vind je de balk met acht onderdelen:</p>
 <table>
 <tbody><tr><th>Onderdeel</th><th>Doel</th></tr>
-<tr><td><strong>Bar</strong></td><td>Al je gins en tonics, zoeken, filters, sorteren, een gin toevoegen, drinken</td></tr>
+<tr><td><strong>Bar</strong></td><td>Al je gins en tonics, zoeken, filters, sorteren, een gin toevoegen, drinken, check in winkel, ginproeverijen</td></tr>
 <tr><td><strong>Cijfers</strong></td><td>Analyses van voorraad, prijzen, opslag, drinkgeschiedenis</td></tr>
 <tr><td><strong>Recepten</strong></td><td>13 klassiekers met gin-tonic en cocktails, eigen recepten, plank met kruiden en garnering</td></tr>
 <tr><td><strong>Historie</strong></td><td>De gins die je hebt gedronken</td></tr>
@@ -79,10 +79,10 @@
 <li><strong>Passende tonic:</strong> de tonic die het best bij deze gin past; die kan ook door de AI worden toegewezen met de knop 🤖 (<a href="#serve">paragraaf 8</a>).</li>
 <li><strong>Voorraad, min en max:</strong> Als je een minimum invoert, waarschuwt de app je wanneer de voorraad daaronder zakt en biedt aan de gin op de verlanglijst te zetten (<a href="#cellar">paragraaf 3</a>).</li>
 <li><strong>Perfect serve:</strong> aanbevelingen voor tonic, kruiden, garnering en glas (<a href="#serve">paragraaf 8</a>).</li>
-<li><strong>Eigen foto:</strong> “Foto maken / kiezen” voegt een foto aan de gin toe. Hij blijft op dit apparaat en zit in de JSON-back-up, maar wordt niet met de cloud gesynchroniseerd.</li>
+<li><strong>Eigen foto:</strong> Met <em>📷 Foto maken / kiezen</em> voeg je een foto aan de gin toe. De AI zoekt de fles op de foto en de app snijdt de foto daarop bij (“Foto wordt bijgesneden op de fles …”). Daarvoor gaat een verkleinde foto naar de AI-dienst (<a href="#privacy">paragraaf 14</a>); in de iPhone-app is dat een AI-aanroep die van je tegoed afgaat. Wordt er geen fles herkend of is er geen AI beschikbaar, dan wordt de foto zonder bijsnijden bewaard. Met ingeschakelde cloud kies je bij <em>Foto opslaan</em> tussen <em>☁️ In de cloud (op alle apparaten)</em> en <em>📱 Alleen op deze telefoon</em>. Met <em>Foto verwijderen</em> haal je hem weer weg.</li>
 </ul>
 <h3>b) Etiket scannen (AI)</h3>
-<p>Tik op <em>Etiket scannen (AI)</em> en fotografeer het etiket van de fles. De AI leest naam, jaar, stijl, regio, land, distilleerderij, botanicals en ABV. Controleer de waarden en sla op. Vóór het eerste gebruik vraagt de app om je toestemming (<a href="#privacy">paragraaf 14</a>).</p>
+<p>Tik op <em>Etiket scannen (AI)</em> en fotografeer het etiket van de fles. De AI leest naam, jaar, stijl, regio, land, distilleerderij, botanicals en ABV. Controleer de waarden en sla op. Vóór het eerste gebruik vraagt de app om je toestemming (<a href="#privacy">paragraaf 14</a>). De foto van het etiket wordt ook als eigen foto van de gin overgenomen, bijgesneden op de fles als die helemaal te zien is (zonder extra AI-aanroep). Toont het etiket blijkbaar geen gin, maar bijvoorbeeld whisky of wijn, dan vraagt de app of je hem toch wilt toevoegen.</p>
 <h3>c) Barcode scannen</h3>
 <p>Tik op <em>Barcode scannen</em> en houd de barcode van de fles in het kader. De app zoekt het nummer op in een gratis productdatabase (geen kosten, geen AI-tegoed) en vult, als het gevonden wordt, <strong>naam, producent en ginstijl</strong> in.</p>
 <ul>
@@ -109,16 +109,29 @@
 <h3>Voorraad, min/max en de boodschappenlijst</h3>
 <p>Voer je voor een gin een minimum (en eventueel een maximum) in, dan toont de kaart “Voorraad · Min · Max” en waarschuwt met ⚠ als je eronder zit. De knop <em>Bijbestellen</em> opent de <strong>boodschappenlijst</strong>: die toont alle gins onder hun minimum (het doel is het maximum, anders het minimum). Je kunt de lijst delen of kopiëren, of de gins op de verlanglijst zetten.</p>
 
+<h2 id="shopcheck">3a. Check in de winkel</h2>
+
+<p>Sta je in de winkel en vraag je je af of je deze gin al hebt? Tik in de bar in de filterbalk op <em>🛒 Check in winkel</em> en scan de barcode van de fles. Dit kost geen AI-tegoed.</p>
+<ul>
+<li>De app laat zien of de gin <strong>In je collectie</strong> zit (met aantal flessen en opslagplek), of je hem <strong>Eerder gedronken</strong> hebt (met beoordeling en datum) en of hij <strong>Op je verlanglijst</strong> staat. Een ♥ geeft aan dat hij bij je smaak past. Een tik op een gin uit je collectie opent hem in de bar.</li>
+<li>Eerst wordt gecontroleerd wat op dit apparaat staat. Is het nummer daar onbekend, dan zoekt de app de naam op in de gratis productdatabase en vergelijkt op naam. Zonder verbinding wordt alleen op het apparaat gecontroleerd.</li>
+<li>Met <em>Op de verlanglijst</em> onthoud je de gin, met <em>Kopen &amp; opslaan</em> maak je hem aan; de bekende gegevens en de barcode zijn dan al ingevuld.</li>
+<li><strong>Een onbekende barcode koppelen:</strong> tik op <em>Aan een bestaand product koppelen</em> en kies het juiste item uit je collectie, verlanglijst of historie (met zoekfunctie). De barcode wordt daar opgeslagen en bij de volgende scan herkent de app de fles meteen. Heeft het item al een andere barcode, dan vraagt de app of die vervangen moet worden.</li>
+</ul>
+
 <!-- ───────────────── 4 ───────────────── -->
 <h2 id="drink">4. Een gin drinken</h2>
 
 <p>Tik op <em>Drinken</em> op de ginkaart. Het venster <em>Gin drinken</em> opent:</p>
 <ul>
-<li><strong>Uit welke plek genomen?</strong> – kies de rekplek waar de fles vandaan kwam, of “Fles zonder plek”. De plek komt vrij.</li>
+<li><strong>Hoeveelheid (cl)</strong> – de portie die wordt ingeschonken: 2, 4, 6, 10 of een eigen waarde (<a href="#dram">4a</a>).</li>
+<li><strong>Uit welke plek genomen?</strong> – verschijnt alleen als de fles daarbij leeg raakt: kies de rekplek waar hij vandaan kwam, of “Fles zonder plek”. De plek komt vrij.</li>
 <li><strong>Met wie heb je gedronken?</strong> – namen van je gasten (optioneel).</li>
-<li><strong>Gelegenheid</strong> – Lente, Zomer, Herfst, Winter, Verjaardag, Feest of “Zomaar” (meerdere mogelijk).</li>
+<li><strong>Proefnotitie (optioneel)</strong> – geur, smaak, indruk, desgewenst met <em>📷 Foto maken / kiezen</em>.</li>
+<li><strong>Beoordeling (verplicht)</strong> – 1 tot 5 sterren. Een bestaande beoordeling van de gin is vooraf geselecteerd; de nieuwe geldt dan ook voor de gin.</li>
+<li><strong>Gelegenheid</strong> – Lente, Zomer, Herfst, Winter, Verjaardag, Feest, “Zomaar” of “Ginproeverij” (meerdere mogelijk).</li>
 </ul>
-<p><em>Drinken</em> haalt één fles weg en maakt een vermelding in de <a href="#history">Historie</a>. Confetti en geluid vieren het (uit te zetten bij Opties). Is het de <strong>laatste fles</strong>, dan meldt de app dat: de gin verdwijnt dan uit de bar (maar blijft in de Historie).</p>
+<p><em>🥂 Drinken</em> schenkt de portie in en maakt een vermelding in de <a href="#history">Historie</a>. Een fles wordt pas van de voorraad afgehaald als hij leeg is. Confetti en geluid vieren het (uit te zetten bij Opties). Raakt daarbij de <strong>laatste fles</strong> leeg, dan meldt de app dat: de gin verdwijnt dan uit de bar (maar blijft in de Historie).</p>
 <div class="tip"><strong>Snel met scannen:</strong> De ronde 🥂-knop in de bar fotografeert een etiket, herkent de gin in je bar en opent meteen het Drinken-venster.</div>
 
 <h2 id="dram">4a. Flessen, drams en proefnotities</h2>
@@ -151,25 +164,43 @@
 <li><strong>Vulniveau (verplicht):</strong> Het veld staat op 1 (vol). Voer 0,5 in voor halfvol of 0,25 voor een kwart; ook percentages zoals 50 werken. Druk op <em>Return</em> of <em>OK ›</em> om verder te gaan.</li>
 <li><strong>Opslagplek (verplicht):</strong> Rek, niveau en vak zijn vooraf ingevuld met de laatst gebruikte plek. Je kunt ze wijzigen. In één vak passen onbeperkt veel flessen. Is er nog geen rek, dan vraagt de app of je er een wilt aanmaken onder <em>Opties</em> (je huidige invoer gaat dan verloren).</li>
 <li><strong>Van veld naar veld:</strong> Na het vulniveau springt de cursor naar het rek, dan naar het niveau, dan naar het vak en ten slotte naar de knop <em>Opslaan</em>. Er wordt niets opgeslagen voordat je erop tikt.</li>
-<li><strong>Eigen foto's:</strong> Met <em>Foto maken / kiezen</em> bewaar je een eigen foto van de fles. Kies <em>📱 Alleen op deze telefoon</em> of <em>☁️ In de cloud (op alle apparaten)</em>. Een cloudfoto verschijnt op elk apparaat met dezelfde synccode.</li>
+<li><strong>Eigen foto's:</strong> Met <em>Foto maken / kiezen</em> bewaar je een eigen foto van de fles; de AI snijdt hem bij op de fles (<a href="#add">paragraaf 2</a>). Kies <em>📱 Alleen op deze telefoon</em> of <em>☁️ In de cloud (op alle apparaten)</em>. Een cloudfoto verschijnt op elk apparaat met dezelfde synccode.</li>
 </ul>
+
+<h2 id="tasting">4c. Ginproeverijen</h2>
+
+<p>Voor een gezamenlijke avond: tik in de bar in de filterbalk op <em>🍸 Ginproeverijen</em> en daarna op <em>Nieuwe ginproeverij</em>. De proeverijen blijven met gasten en beoordelingen bewaard.</p>
+<h3>Plannen</h3>
+<ul>
+<li><strong>Titel, Datum, Plaats, Thema / gelegenheid, Notitie</strong> – alles optioneel.</li>
+<li><strong>Gasten:</strong> je staat zelf al in de lijst. Voeg meer namen toe met <em>Toevoegen</em>.</li>
+<li><strong>Gins in volgorde van de proeverij:</strong> <em>+ Gin uit de bar</em> of <em>+ Gin handmatig</em>. Met − en + stel je <strong>cl per gast</strong> in, met ▲ en ▼ de volgorde, met ✕ verwijder je een gin.</li>
+<li><em>Proefformulier (PDF)</em> maakt een blad om af te drukken met velden voor beoordeling en notities.</li>
+</ul>
+<h3>Beoordelen en resultaat</h3>
+<ul>
+<li><em>Beoordelingen invoeren:</em> tik op een gast, geef sterren en schrijf desgewenst een notitie. Een tweede tik op hetzelfde getal wist de beoordeling.</li>
+<li><em>Resultaat bekijken</em> sorteert de gins op gemiddelde en toont de <strong>Favoriete gin van de avond</strong> en de notities. <em>Resultaat (PDF)</em> bewaart of deelt het.</li>
+</ul>
+<h3>De proeverij afronden</h3>
+<p>Met <em>Proeverij afronden</em> kies je welke gins je wilt boeken en tik je op <em>Afronden</em>. Per gin wordt <strong>cl per gast × aantal gasten</strong> van je flessen afgetrokken (geopende eerst; een leeggemaakte fles verlaat de voorraad) en in de Historie genoteerd – met de gelegenheid “Ginproeverij”, de gasten, de datum van de proeverij en de afgeronde gemiddelde beoordeling. Gins die niet in de bar zijn, blijven alleen in het verslag. <em>Proeverij verwijderen</em> behoudt al aangemaakte historie-items.</p>
 
 <!-- ───────────────── 5 ───────────────── -->
 <h2 id="racks">5. Rekken en opbergen</h2>
 
 <h3>Rekken definiëren en bewerken</h3>
-<p><strong>Opties → Rekken</strong> (tik op de kop om te openen): voer naam, niveaus, plaatsen per niveau en flessen per plek in en tik op ＋. “Flessen/plek” is 1 voor een flessenrek en hoger voor een vloer of kist. In de lijst heeft elk rek:</p>
+<p><strong>Opties → Rekken</strong> (tik op de kop om te openen): voer naam, niveaus en plaatsen per niveau in en tik op ＋. In één vak passen onbeperkt veel flessen (ook bij een vloer of kist). In de lijst heeft elk rek:</p>
 <ul>
 <li>de <strong>handgreep ⠿</strong> om de volgorde te wijzigen, en de knop <em>Sorteer A–Z</em> onder de lijst,</li>
 <li>▦ voor <strong>QR-labels</strong>, ✏️ om te bewerken, 🧹 om te legen en 🗑 om te verwijderen.</li>
 </ul>
-<p>Met <strong>bewerken</strong> (✏️) kun je het rek hernoemen, de plaatsen per niveau wijzigen, niveaus bovenaan of onderaan toevoegen, niveaus verwijderen en elk niveau een eigen naam en aantal flessen geven. Flessen die zo hun plek verliezen, tellen daarna als “niet opgeslagen”; de gins zelf blijven in de bar. De app vraagt vóór zulke wijzigingen om bevestiging.</p>
+<p>Met <strong>bewerken</strong> (✏️) kun je het rek hernoemen, de plaatsen per niveau wijzigen, niveaus bovenaan of onderaan toevoegen, niveaus verwijderen en elk niveau een eigen naam geven. Flessen die zo hun plek verliezen, tellen daarna als “niet opgeslagen”; de gins zelf blijven in de bar. De app vraagt vóór zulke wijzigingen om bevestiging.</p>
 <h3>Het onderdeel Rekken</h3>
 <p>Bovenaan kies je een rek met de <strong>tegels</strong> (naam en “bezet / plaatsen”). De volgorde kun je ook hier wijzigen: sleep op een pc een tegel; houd op aanraakschermen een tegel ongeveer een halve seconde ingedrukt en sleep daarna. Daaronder staat het <strong>opslagplan</strong>: elk niveau met zijn plaatsen. Bezette plaatsen tonen een fles in de kleur van het ginstijl.</p>
 <h3>Opbergen</h3>
 <ol>
 <li>Tik op een gin onder “Niet toegewezen” (de lijst kan worden gefilterd op distilleerderij en land) – of tik op een hint “niet opgeslagen” in de bar.</li>
-<li>Tik op een <strong>vrije plek</strong>. Bij vloeren en kisten bergt de app zoveel flessen op als er passen.</li>
+<li>Tik op een <strong>vak</strong>. De app zet alle nog niet opgeborgen flessen van deze gin daar neer.</li>
 </ol>
 <p><strong>Gin scannen en opslaan</strong> fotografeert het etiket, vindt de gin en leidt je door het opbergen.</p>
 <h3>Bezette plekken, verplaatsen, verwijderen</h3>
@@ -180,7 +211,7 @@
 <!-- ───────────────── 6 ───────────────── -->
 <h2 id="history">6. Historie</h2>
 
-<p>De Historie toont alle gins die je hebt gedronken met datum, gin, waarde, gasten en gelegenheid. Je kunt filteren op ginstijl en gelegenheid en een vermelding bewerken (gasten, gelegenheid). De Historie voedt de analyses “Gedronken per maand/jaar”, de uitgaven en de frequentie in de Cijfers.</p>
+<p>De Historie toont alle gins die je hebt gedronken met datum, hoeveelheid, opslagplek, gasten, gelegenheid, <strong>sterren, proefnotitie en foto</strong> (een tik op de foto vergroot hem). Je kunt filteren op ginstijl en gelegenheid. Een tik op een vermelding opent <em>Vermelding bewerken</em>: gasten, notitie, foto, beoordeling en gelegenheid zijn te wijzigen. Bovenaan staat de waarde van de gedronken gins.</p>
 
 <!-- ───────────────── 7 ───────────────── -->
 <h2 id="wish">7. Verlanglijst</h2>
@@ -248,12 +279,9 @@
 <p>Van boven naar beneden:</p>
 <ul>
 <li><strong>Kerncijfers:</strong> flessen, gins, totale waarde, gemiddelde beoordeling.</li>
-<li><strong>Per stijl</strong> en <strong>Topgins</strong> (op beoordeling of frequentie, te filteren op sterren).</li>
-<li><strong>Per land, regio, distilleerderij:</strong> balken (tot 8, de rest als “+n meer”); een tik doorzoekt de bar. <strong>Per jaar:</strong> kolommen, zijwaarts scrollbaar.</li>
-<li><strong>Prijzen:</strong> gemiddelde per fles, goedkoopste, duurste, prijsklassen (afgestemd op je valuta) en waarde per land.</li>
-<li><strong>Opslag:</strong> bezetting in procenten, vrije plekken, niet opgeslagen flessen en een balk per rek (een tik springt naar het rek).</li>
-<li><strong>Gedronken:</strong> per maand (laatste 12) en per jaar, plus de uitgaven aan gedronken flessen.</li>
-<li><strong>Bijkopen:</strong> gins onder de minimumvoorraad (opent de boodschappenlijst), openstaande wensen en hun waarde.</li>
+<li><strong>Per type:</strong> balken per ginstijl (London Dry, Old Tom / Plymouth, Roze / fruitgin, Navy Strength, Overig); een tik opent de bar met dit filter.</li>
+<li><strong>Topgins</strong> op <em>★ beoordeling</em> of <em>🥂 frequentie</em>, te filteren op sterren; zonder filter verschijnen de tien beste. Een tik springt naar de gin.</li>
+<li><strong>Hoeveelheid en prijzen:</strong> hoeveelheid in cl, geopende flessen, ingeschonken hoeveelheid en aantal porties, marktwaarde vergeleken met de aankoopprijs en gemiddelde prijs per cl.</li>
 <li><!--taste--><strong>Mijn smaak:</strong> Zodra je minstens 10 gins hebt beoordeeld, toont de app je favoriete botanicals en regio's, je voorkeursstijl, de typische prijs bij 4–5 ★ en wat je minder bevalt (telkens vanaf 3 beoordelingen). Een tik doorzoekt de bar. Het profiel wordt berekend uit je beoordelingen; daarvoor wordt niets extra opgeslagen.</li>
 </ul>
 <p>Onderdelen zonder gegevens (bijv. zonder prijzen) worden verborgen.</p>
@@ -267,13 +295,25 @@
 <tr><td>Excel exporteren</td><td>Als .xlsx-bestand</td></tr>
 <tr><td>PDF exporteren</td><td>Afdrukbaar overzicht</td></tr>
 <tr id="kellerbuch"><td>Kelderboek (PDF)</td><td>Mooi vormgegeven boek van je collectie: overzichtspagina, items gegroepeerd per land, pagina- en eindtotalen en vulniveau – ook bruikbaar als inventarislijst voor de verzekering (de waarden komen uit je eigen prijzen)</td></tr>
-<tr><td><strong>JSON-back-up</strong></td><td><strong>Volledige gegevensback-up</strong> (gins, verlanglijst, historie, rekken, weergavenaam, eigen foto's)</td></tr>
+<tr><td><strong>JSON-back-up</strong></td><td><strong>Volledige gegevensback-up</strong> (gins, verlanglijst, historie, ginproeverijen, rekken, eigen recepten, favorieten, ingrediëntenplank, weergavenaam, eigen foto's)</td></tr>
 <tr><td>Naar klembord</td><td>Een tekstlijst kopiëren</td></tr>
 <tr><td>JSON / CSV / Excel importeren</td><td>Een back-up terugzetten of een tabel inlezen</td></tr>
 </tbody></table>
 <p>De import accepteert ook de oude kolomnamen en leest tabellen met de kolommen naam, jaar, stijl, regio, land, botanicals, ABV, rek, niveau, plek, flessen, beoordeling, prijs en notitie.</p>
 <div class="note"><strong>Contact:</strong> Onderaan dit onderdeel klap je met een tik op <em>Contact</em> een sectie open met de naam van de ontwikkelaar en <em>Last Build: datum</em> – de datum van de laatste update van de app.</div>
 <div class="tip"><strong>Maak regelmatig een JSON-back-up.</strong> De JSON-import vervangt de bar door de back-up (de app vraagt eerst). Op een nieuw apparaat zet dit alles terug. Gebruik anders de cloudsynchronisatie (<a href="#sync">paragraaf 13</a>).</div>
+
+<h3>Automatische back-up</h3>
+<p>Onder <strong>Opties → Gegevensback-up</strong> kan de iPhone-app zelf JSON-back-ups maken:</p>
+<ul>
+<li><strong>Automatische back-up (JSON):</strong> Uit, Dagelijks, Wekelijks of Maandelijks. Hij wordt uitgevoerd wanneer je de app opent of ernaar terugkeert, zodra een back-up aan de beurt is.</li>
+<li><strong>Back-ups bewaren:</strong> 3, 7, 14 of 30; oudere worden verwijderd. Per dag is er één bestand.</li>
+<li><strong>Foto’s meenemen (grotere bestanden)</strong>.</li>
+<li><em>Nu back-uppen</em> maakt meteen een back-up; <em>Laatste back-up delen / in iCloud bewaren</em> geeft het nieuwste bestand door.</li>
+<li>De bestanden staan in de app Bestanden onder “Op mijn iPhone” › Gin-Factory › Sicherungen.</li>
+<li><strong>Herstellen vanuit back-up:</strong> tik op een bestand in de lijst. De app vraagt voordat bestaande gegevens worden vervangen.</li>
+</ul>
+<p>De webversie heeft geen automatische back-up; daar kun je met <em>Nu back-uppen</em> op elk moment een back-up opslaan of delen.</p>
 
 <!-- ───────────────── 12 ───────────────── -->
 <h2 id="setup">12. Opties (instellingen)</h2>
@@ -285,12 +325,15 @@
 <li><strong>Taal:</strong> 25 taalvarianten, waaronder Duits, Engels, Engels (VS) en nog veel meer. <strong>De valuta verandert automatisch</strong> (Zweeds → kroon, Engels (VS) → US $, Engels (VK) → £). Als je van taal wisselt, vraagt de app of ze <strong>alle prijzen moet omrekenen tegen de koers van vandaag van de Europese Centrale Bank</strong> (“OK”) of alleen het label moet wijzigen (“Annuleren”). Voor RUB en UAH zijn er geen koersen. Je kunt de valuta altijd met de hand wijzigen.</li>
 <li><strong>Confetti &amp; geluid bij het drinken:</strong> beide, alleen confetti of uit.</li>
 <li><strong>Lettertype:</strong> tien lettertypen om uit te kiezen.</li>
+<li><strong>Direct scannen bij toevoegen:</strong> <em>Aan – camera start met de +</em> of <em>Uit – formulier met de hand invullen</em>.</li>
+<li><strong>🖼️ Meerdere foto's toewijzen:</strong> kies meerdere afbeeldingen uit je fotobibliotheek of Bestanden en wijs ze één voor één aan je flessen toe (<em>Toewijzen</em> of <em>Overslaan</em>). Past de bestandsnaam bij een gin, dan is die vooraf geselecteerd; 📷 markeert gins die al een foto hebben (die wordt vervangen). Deze foto's worden niet bijgesneden en niet naar de AI gestuurd.</li>
 </ul>
 <h3>Opslaglocatie</h3>
 <p><em>Alleen dit apparaat</em> of <em>Cloud</em> (synccode, <a href="#sync">paragraaf 13</a>).</p>
 <!--cloud--><p>Met <em>Cloud</em> geselecteerd vind je hier ook <em>Cloudversies</em>, waarmee je eerdere versies van de afgelopen 30 dagen terughaalt (<a href="#sync">hoofdstuk 13</a>).</p>
 <h3>AI-tegoed (alleen iPhone-app)</h3>
 <p>Toont de resterende AI-scans, het apparaat-ID en – indien nodig – <em>Tegoed opwaarderen</em> of een ontgrendelcode. Zie <a href="#privacy">paragraaf 14</a>.</p>
+<p><em>Tegoed opwaarderen</em> biedt in de iPhone-app pakketten van 50, 200 of 500 AI-scans aan als eenmalige aankoop; de prijs staat in het aankoopvenster van Apple. Kan het tegoed niet meteen worden bijgeschreven (bijv. zonder verbinding), dan haalt de app dat in bij de volgende start of wanneer je ernaar terugkeert.</p>
 <h3>Gindatabase</h3>
 <ul>
 <li><strong>Alle gins bijwerken (AI):</strong> vult ontbrekende regio, land, botanicals en prijs aan voor alle gins (in de webversie ook flesafbeeldingen). Bestaande waarden blijven. <em>Tip: exporteer eerst een JSON-back-up.</em></li>
@@ -300,6 +343,7 @@
 <p>Zie <a href="#racks">paragraaf 5</a>. De kop toont het aantal rekken.</p>
 <h3>Privacy, support, handleiding, versie</h3>
 <p>De links leiden naar het privacybeleid, naar de supportpagina en – met de knop <em>Gebruikershandleiding</em> – naar deze handleiding. Helemaal onderaan vind je de <strong>versie</strong> van de app – vermeld die als je contact met ons opneemt.</p>
+<p>De app uit de App Store heeft ook <em>⭐ App beoordelen</em>. Af en toe, na een goede beoordeling bij het drinken, vraagt de app er ook zelf om met het beoordelingsvenster van Apple.</p>
 
 <!-- ───────────────── 13 ───────────────── -->
 <h2 id="sync">13. Twee apparaten synchroniseren</h2>
@@ -308,9 +352,9 @@
 <ol>
 <li><strong>Eerste apparaat:</strong> Opties → Opslaglocatie → <em>Cloud</em> → <em>Nieuwe synccode aanmaken</em>. De code verschijnt op het scherm; met <em>Code opslaan via e-mail</em> stuur je hem naar jezelf.</li>
 <li><strong>Tweede apparaat:</strong> Opties → Opslaglocatie → <em>Cloud</em> → voer de code in (kleine letters, geen spaties) → Verbinden. Bevat het apparaat al gins, dan vraagt de app of ze met de cloudgegevens samengevoegd moeten worden.</li>
-<li>Daarna synchroniseren beide apparaten automatisch (bijv. wanneer de app wordt geopend); <em>Nu synchroniseren</em> start het handmatig. De regel is: <strong>de nieuwste wijziging wint</strong>.</li>
+<li>Daarna synchroniseren beide apparaten automatisch (bijv. wanneer de app wordt geopend); <em>Nu synchroniseren</em> start het handmatig. De regel is: <strong>de nieuwste wijziging wint</strong> – voor elk item afzonderlijk (gin, wens, historie-item, ginproeverij, recept). Wat je hebt verwijderd, blijft verwijderd.</li>
 </ol>
-<p>Gins, verlanglijst, historie, rekken en instellingen zoals taal en valuta worden gesynchroniseerd. Ook je eigen recepten, favorieten en de ingrediëntenplank worden gesynchroniseerd. <strong>Niet gesynchroniseerd</strong> worden eigen foto's en apparaatspecifieke gegevens. Iedereen die je code kent, kan je gins zien – deel hem alleen met mensen die je vertrouwt. Bewaar ook een JSON-back-up.</p>
+<p>Gins, verlanglijst, historie, ginproeverijen, rekken en instellingen zoals taal en valuta worden gesynchroniseerd. Ook je eigen recepten, favorieten en de ingrediëntenplank worden gesynchroniseerd. Eigen flesfoto's worden gesynchroniseerd als je ze <em>In de cloud</em> opslaat; met ingeschakelde cloud gaan foto's in de Historie automatisch mee. <strong>Niet gesynchroniseerd</strong> worden foto's <em>Alleen op deze telefoon</em> en apparaatspecifieke gegevens. Iedereen die je code kent, kan je gins zien – deel hem alleen met mensen die je vertrouwt. Bewaar ook een JSON-back-up.</p>
 <h3>Nieuwe iPhone: je back-up terugvinden</h3>
 <p>In de iPhone-app wordt de synccode ook bewaard in iCloud-sleutelhanger. Als je op een nieuwe iPhone inlogt met dezelfde Apple ID en iCloud-sleutelhanger is ingeschakeld, vindt de app de code zelf en biedt hij aan de back-up te laden (<em>Back-up laden</em>). Het kan een paar minuten duren voordat de sleutelhanger is gesynchroniseerd. Lukt het niet, voer de code dan handmatig in. De webversie (Safari, beginscherm) heeft geen toegang tot de sleutelhanger; daar heb je de code zelf nodig.</p>
 <h3>Cloudversies</h3>
@@ -322,9 +366,10 @@
 <h2 id="privacy">14. AI, privacy en kosten</h2>
 
 <ul>
-<li><strong>Waarvoor wordt AI gebruikt?</strong> Etiket scannen, gin opzoeken, prijzen zoeken, “Alle gins bijwerken”, tonics toewijzen, de <em>AI-aanbeveling</em> voor perfect serve en <em>Recept maken</em>. De foto of de naam van de gin wordt via onze server naar een AI-dienst (Anthropic, VS) gestuurd voor beoordeling – zonder namen of accounts. De app vraagt om je toestemming vóór het eerste gebruik.</li>
+<li><strong>Waarvoor wordt AI gebruikt?</strong> Etiket scannen, gin opzoeken, prijzen zoeken, “Alle gins bijwerken”, tonics toewijzen, de <em>AI-aanbeveling</em> voor perfect serve, <em>Recept maken</em> en het bijsnijden van eigen foto's op de fles. De foto of de naam van de gin wordt via onze server naar een AI-dienst (Anthropic, VS) gestuurd voor beoordeling – zonder namen of accounts. De app vraagt om je toestemming vóór het eerste gebruik.</li>
+<li><strong>Eigen foto's:</strong> bij <em>Foto maken / kiezen</em> (gin of Historie) gaat een verkleinde foto naar de AI, die alleen bepaalt waar de fles is; het bijsnijden gebeurt op je apparaat. Foto's uit <em>Meerdere foto's toewijzen</em> worden niet naar de AI gestuurd.</li>
 <li>Het <strong>scannen van barcodes</strong> stuurt alleen het nummer naar een gratis productdatabase en kost geen AI-tegoed. De <em>Tip op basis van regels</em> is ook gratis.</li>
-<li><strong>Kosten (iPhone-app):</strong> 50 AI-aanroepen per installatie zijn bij de aankoopprijs inbegrepen; meer kun je kopen als optionele eenmalige aankoop (geen abonnement, tegoed verloopt niet). Al het andere in de app kost niets extra. Is het tegoed op, dan werkt alles behalve de AI-functies gewoon door.</li>
+<li><strong>Kosten (iPhone-app):</strong> 50 AI-aanroepen per installatie zijn bij de aankoopprijs inbegrepen; meer kun je kopen als optionele eenmalige aankoop in pakketten van 50, 200 of 500 (geen abonnement, tegoed verloopt niet). Al het andere in de app kost niets extra. Is het tegoed op, dan werkt alles behalve de AI-functies gewoon door.</li>
 <li><strong>Gegevens:</strong> Alles blijft op je apparaat zolang je de cloud niet inschakelt. Geen advertenties, geen tracking, geen gebruikersaccount. Details in het <a href="datenschutz.html">privacybeleid</a> (in het Duits).</li>
 </ul>
 

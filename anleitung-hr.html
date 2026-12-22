@@ -19,15 +19,15 @@
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('gin_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html" selected>Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
 <h1>Korisnički priručnik – Gin-Factory</h1>
-<p><small>Ažurirano: 15. studenoga 2026. · Verzija aplikacije 2.0</small></p>
+<p><small>Ažurirano: 22. prosinca 2026. · Verzija aplikacije 1.0</small></p>
 
 <div class="toc">
 
 <strong>Sadržaj</strong><ol>
 <li><a href="#start">Pregled i prvi koraci</a></li>
 <li><a href="#add">Dodavanje gina i tonika</a></li>
-<li><a href="#cellar">Bar (vaša kolekcija)</a></li>
-<li><a href="#drink">Pijenje gina</a><br><small>↳ <a href="#dram">4a. Boce, dramovi i bilješke kušanja</a></small><br><small>↳ <a href="#addflow">4b. Dodavanje boce: skeniranje, razina punjenja, mjesto pohrane</a></small></li>
+<li><a href="#cellar">Bar (vaša kolekcija)</a><br><small>↳ <a href="#shopcheck">3a. Provjera u trgovini</a></small></li>
+<li><a href="#drink">Pijenje gina</a><br><small>↳ <a href="#dram">4a. Boce, dramovi i bilješke kušanja</a></small><br><small>↳ <a href="#addflow">4b. Dodavanje boce: skeniranje, razina punjenja, mjesto pohrane</a></small><br><small>↳ <a href="#tasting">4c. Gin degustacije</a></small></li>
 <li><a href="#racks">Police i pohrana</a></li>
 <li><a href="#history">Povijest</a></li>
 <li><a href="#wish">Lista želja</a></li>
@@ -48,7 +48,7 @@
 <p>Na dnu (na računalu i iPadu u položenom prikazu: lijevo) nalazi se traka s osam područja:</p>
 <table>
 <tbody><tr><th>Područje</th><th>Namjena</th></tr>
-<tr><td><strong>Bar</strong></td><td>Svi vaši ginovi i toniki, pretraživanje, filtri, razvrstavanje, dodavanje gina, pijenje</td></tr>
+<tr><td><strong>Bar</strong></td><td>Svi vaši ginovi i toniki, pretraživanje, filtri, razvrstavanje, dodavanje gina, pijenje, provjera u trgovini, gin degustacije</td></tr>
 <tr><td><strong>Statistika</strong></td><td>Analize zaliha, cijena, pohrane i povijesti pijenja</td></tr>
 <tr><td><strong>Recepti</strong></td><td>Gin i tonik te koktel, polica s travama i dekoracijom, recept od UI-ja</td></tr>
 <tr><td><strong>Povijest</strong></td><td>Ginovi koje ste popili</td></tr>
@@ -78,10 +78,10 @@
 <li><strong>Godina punjenja</strong> je godina u kojoj je boca napunjena. <strong>Botanike</strong> su biljke, začini i voće u ginu (npr. kleka, korijander, korica citrusa), a <strong>ABV (% vol.)</strong> je udio alkohola u postocima.</li>
 <li><strong>Zalihe, Min i Maks:</strong> Ako unesete minimum, aplikacija vas upozorava kad zalihe padnu ispod njega i nudi da gin stavi na listu želja (<a href="#cellar">poglavlje 3</a>).</li>
 <li><strong>Odgovarajući tonik:</strong> vidi dolje, „Tonik kao zasebna kategorija”.</li>
-<li><strong>Slika boce (URL s interneta):</strong> slika boce s interneta. <strong>Vlastita fotografija:</strong> „Snimi / odaberi fotografiju” prilaže fotografiju ginu. Ostaje na ovom uređaju i uključena je u JSON sigurnosnu kopiju, ali se ne sinkronizira s oblakom.</li>
+<li><strong>Slika boce (URL s interneta):</strong> slika boce s interneta. <strong>Vlastita fotografija:</strong> Gumbom <em>📷 Snimi / odaberi fotografiju</em> prilažete fotografiju ginu. UI na njoj pronalazi bocu, a aplikacija fotografiju obrezuje na nju („Fotografija se obrezuje na bocu …”). Za to se smanjena fotografija šalje UI usluzi (<a href="#privacy">poglavlje 14</a>); u aplikaciji za iPhone to je jedan UI poziv koji se oduzima od vaših kredita. Ako se boca ne prepozna ili UI nije dostupan, fotografija se preuzima bez obrezivanja. Kad je oblak uključen, pod <em>Spremi fotografiju</em> birate između <em>☁️ U oblaku (na svim uređajima)</em> i <em>📱 Samo na ovom telefonu</em>. Gumbom <em>Ukloni fotografiju</em> je uklanjate.</li>
 </ul>
 <h3>b) Skeniraj etiketu (UI)</h3>
-<p>Dodirnite <em>Skeniraj etiketu (UI)</em> i fotografirajte etiketu boce. UI očitava naziv, godinu, stil, regiju, zemlju, destileriju, botanike i ABV. Provjerite vrijednosti i spremite. Prije prve upotrebe aplikacija traži vaš pristanak (<a href="#privacy">poglavlje 14</a>).</p>
+<p>Dodirnite <em>Skeniraj etiketu (UI)</em> i fotografirajte etiketu boce. UI očitava naziv, godinu, stil, regiju, zemlju, destileriju, botanike i ABV. Provjerite vrijednosti i spremite. Prije prve upotrebe aplikacija traži vaš pristanak (<a href="#privacy">poglavlje 14</a>). Fotografija etikete pritom se preuzima i kao vlastita fotografija gina, obrezana na bocu ako se vidi cijela (bez dodatnog UI poziva). Ako etiketa očito ne prikazuje gin, nego primjerice viski ili vino, aplikacija pita: „Ipak dodati?”</p>
 <h3>c) Skeniraj barkod</h3>
 <p>Dodirnite <em>Skeniraj barkod</em> i držite barkod boce unutar okvira. Aplikacija traži broj u besplatnoj bazi proizvoda (bez troška, bez UI kredita) i, ako ga pronađe, popunjava <strong>naziv, proizvođača i stil gina</strong>. Godinu punjenja nadopunjuje iz naziva ili je traži.</p>
 <ul>
@@ -115,16 +115,29 @@
 <h3>Zalihe, Min/Maks i popis za kupnju</h3>
 <p>Ako za gin unesete minimum (a po želji i maksimum), kartica prikazuje „Zalihe · Min · Maks” i upozorava znakom ⚠ kad ste ispod njega. Gumb <em>Dokupi</em> otvara <strong>popis za kupnju</strong>: navodi sve ginove ispod minimuma (cilj je maksimum, inače minimum). Popis možete podijeliti ili kopirati, ili ginove staviti na listu želja.</p>
 
+<h2 id="shopcheck">3a. Provjera u trgovini</h2>
+
+<p>Stojite u trgovini i pitate se imate li već ovaj gin? U Baru na traci filtara dodirnite <em>🛒 Provjera u trgovini</em> i skenirajte barkod boce. To ne troši UI kredit.</p>
+<ul>
+<li>Aplikacija pokazuje je li gin <strong>U tvojoj zbirci</strong> (s brojem boca i mjestom pohrane), je li <strong>Već popijeno</strong> (s ocjenom i datumom) i je li <strong>Na tvojoj listi želja</strong>. Znak ♥ pokazuje da odgovara vašem ukusu. Dodir na gin iz zbirke otvara ga u Baru.</li>
+<li>Najprije se provjerava ono što je na ovom uređaju. Ako broj ondje nije poznat, aplikacija traži naziv u besplatnoj bazi proizvoda i uspoređuje po nazivu. Bez veze provjerava se samo uređaj.</li>
+<li>Gumbom <em>Na listu želja</em> bilježite gin, a gumbom <em>Kupi &amp; pohrani</em> ga dodajete; poznati podaci i barkod tada su već upisani.</li>
+<li><strong>Dodjela nepoznatog barkoda:</strong> dodirnite <em>Dodijeli postojećem proizvodu</em> i odaberite odgovarajući unos iz zbirke, liste želja ili Povijesti (s pretraživanjem). Barkod se ondje sprema i pri sljedećem skeniranju aplikacija odmah prepoznaje bocu. Ako unos već ima drugi barkod, aplikacija pita treba li ga zamijeniti.</li>
+</ul>
+
 <!-- ───────────────── 4 ───────────────── -->
 <h2 id="drink">4. Pijenje gina</h2>
 
 <p>Dodirnite <em>Popij</em> na kartici gina. Otvara se dijalog <em>Popij gin</em>:</p>
 <ul>
-<li><strong>Iz kojeg je mjesta uzeta?</strong> – odaberite mjesto na polici iz kojeg je boca uzeta ili „Boca bez mjesta”. Mjesto postaje slobodno.</li>
+<li><strong>Količina (cl)</strong> – porcija koja se toči: 2, 4, 6, 10 ili vlastita vrijednost (<a href="#dram">4a</a>).</li>
+<li><strong>Iz kojeg je mjesta uzeta?</strong> – pojavljuje se samo ako se boca pritom isprazni: odaberite mjesto na polici iz kojeg je uzeta ili „Boca bez mjesta”. Mjesto postaje slobodno.</li>
 <li><strong>S kim ste pili?</strong> – imena vaših gostiju (neobavezno).</li>
-<li><strong>Prigoda</strong> – Proljeće, Ljeto, Jesen, Zima, Rođendan, Zabava ili „Bez razloga” (dopušteno je više njih).</li>
+<li><strong>Bilješka s kušanja (neobavezno)</strong> – miris, okus, dojam, po želji uz <em>📷 Snimi / odaberi fotografiju</em>.</li>
+<li><strong>Ocjena (obavezna)</strong> – 1 do 5 zvjezdica. Dosadašnja ocjena gina unaprijed je odabrana; nova tada vrijedi i za gin.</li>
+<li><strong>Prigoda</strong> – Proljeće, Ljeto, Jesen, Zima, Rođendan, Zabava, „Bez razloga” ili „Gin degustacija” (dopušteno je više njih).</li>
 </ul>
-<p><em>Popij</em> uklanja jednu bocu i stvara unos u <a href="#history">Povijesti</a>. Konfeti i zvuk slave taj trenutak (može se isključiti u Postavkama). Ako je to <strong>posljednja boca</strong>, aplikacija vas obavještava: gin se tada uklanja iz bara (ali ostaje u Povijesti).</p>
+<p>Gumbom <em>🥂 Popij</em> porcija se toči i stvara se unos u <a href="#history">Povijesti</a>. Boca se uklanja iz zalihe tek kad je prazna. Konfeti i zvuk slave taj trenutak (može se isključiti u Postavkama). Ako se pritom isprazni <strong>posljednja boca</strong>, aplikacija vas obavještava: gin se tada uklanja iz bara (ali ostaje u Povijesti).</p>
 <div class="tip"><strong>Brzo skeniranjem:</strong> Okrugli gumb 🥂 u Baru fotografira etiketu, prepoznaje gin u vašem baru i odmah otvara dijalog Popij.</div>
 
 <h2 id="dram">4a. Boce, dramovi i bilješke kušanja</h2>
@@ -157,25 +170,43 @@
 <li><strong>Razina punjenja (obavezno):</strong> Polje je postavljeno na 1 (puna). Upiši 0,5 za pola ili 0,25 za četvrtinu; rade i postoci poput 50. Pritisni <em>Enter</em> ili <em>OK ›</em> za nastavak.</li>
 <li><strong>Mjesto pohrane (obavezno):</strong> Polica, razina i mjesto unaprijed su ispunjeni zadnjim korištenim mjestom. Možeš ih promijeniti. Na jedno mjesto stane bilo koji broj boca. Ako još nema police, aplikacija pita želiš li je stvoriti u <em>Postavke</em> (trenutni unos se pritom gubi).</li>
 <li><strong>Od polja do polja:</strong> Nakon razine punjenja kursor skače na policu, zatim na razinu, zatim na mjesto i na kraju na gumb <em>Spremi</em>. Ništa se ne sprema dok ga ne dodirneš.</li>
-<li><strong>Vlastite fotografije:</strong> Preko <em>Snimi / odaberi fotografiju</em> spremaš vlastitu sliku boce. Odaberi <em>📱 Samo na ovom telefonu</em> ili <em>☁️ U oblaku (na svim uređajima)</em>. Fotografija u oblaku pojavljuje se na svakom uređaju s istim kodom za sinkronizaciju.</li>
+<li><strong>Vlastite fotografije:</strong> Preko <em>Snimi / odaberi fotografiju</em> spremaš vlastitu sliku boce; UI je obrezuje na bocu (<a href="#add">poglavlje 2</a>). Odaberi <em>📱 Samo na ovom telefonu</em> ili <em>☁️ U oblaku (na svim uređajima)</em>. Fotografija u oblaku pojavljuje se na svakom uređaju s istim kodom za sinkronizaciju.</li>
 </ul>
+
+<h2 id="tasting">4c. Gin degustacije</h2>
+
+<p>Za zajedničku večer: u Baru na traci filtara dodirnite <em>🍸 Gin degustacije</em>, a zatim <em>Nova gin degustacija</em>. Degustacije ostaju spremljene zajedno s gostima i ocjenama.</p>
+<h3>Planiranje</h3>
+<ul>
+<li><strong>Naslov, Datum, Mjesto, Tema / prigoda, Bilješka</strong> – sve neobavezno.</li>
+<li><strong>Gosti:</strong> vi ste već na popisu. Ostala imena dodajete gumbom <em>Dodaj</em>.</li>
+<li><strong>Ginovi redoslijedom degustacije:</strong> <em>+ Gin iz bara</em> ili <em>+ Gin ručno</em>. Gumbima − i + postavljate <strong>cl po gostu</strong>, gumbima ▲ i ▼ redoslijed, a s ✕ uklanjate gin.</li>
+<li><em>Listić za degustaciju (PDF)</em> stvara list za ispis s poljima za ocjenu i bilješke.</li>
+</ul>
+<h3>Ocjenjivanje i rezultat</h3>
+<ul>
+<li><em>Unesi ocjene:</em> dodirnite gosta, dodijelite zvjezdice, po želji napišite bilješku. Drugi dodir na isti broj briše ocjenu.</li>
+<li><em>Prikaži rezultat</em> razvrstava ginove po prosjeku, prikazuje <strong>Omiljeni gin večeri</strong> i bilješke. <em>Rezultat (PDF)</em> ga sprema ili dijeli.</li>
+</ul>
+<h3>Završetak degustacije</h3>
+<p>Gumbom <em>Završi degustaciju</em> birate koje ginove želite proknjižiti i dodirnete <em>Završi</em>. Za svaki gin iz vaših se boca oduzima <strong>cl po gostu × broj gostiju</strong> (najprije iz otvorenih; ispražnjena boca napušta zalihu) i stvara se unos u Povijesti – s prigodom „Gin degustacija”, gostima, datumom degustacije i zaokruženom prosječnom ocjenom. Ginovi kojih nema u Baru ostaju samo u zapisniku. <em>Izbriši degustaciju</em> zadržava već stvorene unose u Povijesti.</p>
 
 <!-- ───────────────── 5 ───────────────── -->
 <h2 id="racks">5. Police i pohrana</h2>
 
 <h3>Definiranje i uređivanje polica</h3>
-<p><strong>Postavke → Police</strong> (dodirnite naslov za otvaranje): unesite naziv, razine, mjesta po razini i boce po mjestu, zatim dodirnite ＋. „Boca/mjesto” je 1 za stalak za boce, a veće za pod ili sanduk. U popisu svaka polica ima:</p>
+<p><strong>Postavke → Police</strong> (dodirnite naslov za otvaranje): unesite naziv, razine i mjesta po razini, zatim dodirnite ＋. Na jedno mjesto stane bilo koji broj boca (i na podu ili u sanduku). U popisu svaka polica ima:</p>
 <ul>
 <li><strong>ručku ⠿</strong> za promjenu redoslijeda i gumb <em>Sortiraj A–Ž</em> ispod popisa,</li>
 <li>▦ za <strong>QR naljepnice</strong>, ✏️ za uređivanje, 🧹 za pražnjenje i 🗑 za brisanje.</li>
 </ul>
-<p>Pomoću <strong>uređivanja</strong> (✏️) možete preimenovati policu, promijeniti mjesta po razini, dodati razine gore ili dolje, ukloniti razine i svakoj razini dati vlastiti naziv i broj boca. Boce koje na taj način izgube mjesto poslije se računaju kao „nepohranjene”; sami ginovi ostaju u Baru. Aplikacija pita prije takvih promjena.</p>
+<p>Pomoću <strong>uređivanja</strong> (✏️) možete preimenovati policu, promijeniti mjesta po razini, dodati razine gore ili dolje, ukloniti razine i svakoj razini dati vlastiti naziv. Boce koje na taj način izgube mjesto poslije se računaju kao „nepohranjene”; sami ginovi ostaju u Baru. Aplikacija pita prije takvih promjena.</p>
 <h3>Područje Police</h3>
 <p>Na vrhu birate policu pomoću <strong>pločica</strong> (naziv i „zauzeto / mjesta”). Redoslijed se može mijenjati i ovdje: na računalu povucite pločicu, na zaslonima osjetljivima na dodir držite pločicu otprilike pola sekunde, a zatim povucite. Ispod je <strong>plan bara</strong>: svaka razina sa svojim mjestima. Zauzeta mjesta prikazuju bocu u boji stila gina.</p>
 <h3>Pohrana</h3>
 <ol>
 <li>Dodirnite gin pod „Nerazvrstano” (popis se može filtrirati po destileriji i zemlji) – ili dodirnite oznaku „nepohranjeno” u Baru.</li>
-<li>Dodirnite <strong>slobodno mjesto</strong>. Za podove i sanduke aplikacija pohranjuje onoliko boca koliko stane.</li>
+<li>Dodirnite <strong>mjesto</strong>. Aplikacija ondje odlaže sve još nepohranjene boce tog gina.</li>
 </ol>
 <p><strong>Skeniraj gin i pohrani</strong> fotografira etiketu, pronalazi gin i vodi vas kroz pohranu.</p>
 <h3>Zauzeta mjesta, premještanje, uklanjanje</h3>
@@ -186,7 +217,7 @@
 <!-- ───────────────── 6 ───────────────── -->
 <h2 id="history">6. Povijest</h2>
 
-<p>Povijest navodi sve ginove koje ste popili s datumom, ginom, vrijednošću, gostima i prigodom. Možete filtrirati po stilu gina i prigodi te urediti unos (gosti, prigoda). Povijest hrani analize „Popijeno po mjesecu/godini”, potrošnju i učestalost u Statistici.</p>
+<p>Povijest navodi sve ginove koje ste popili s datumom, količinom, mjestom pohrane, gostima, prigodom, <strong>zvjezdicama, bilješkom s kušanja i fotografijom</strong> (dodir na fotografiju je povećava). Možete filtrirati po stilu gina i prigodi. Dodir na unos otvara <em>Uredi unos</em>: možete promijeniti goste, bilješku, fotografiju, ocjenu i prigodu. Na vrhu je vrijednost popijenih ginova.</p>
 
 <!-- ───────────────── 7 ───────────────── -->
 <h2 id="wish">7. Lista želja</h2>
@@ -238,13 +269,9 @@
 <p>Od vrha prema dnu:</p>
 <ul>
 <li><strong>Ključni brojevi:</strong> boce, ginovi, ukupna vrijednost, prosječna ocjena.</li>
-<li><strong>Po vrsti</strong> i <strong>Najbolji ginovi</strong> (po ocjeni ili učestalosti, s filtriranjem po zvjezdicama).</li>
-<li><strong>Po zemlji, regiji, destileriji:</strong> trake (do 8, ostalo kao „+n još”); dodir pretražuje Bar. <strong>Po godini:</strong> stupci, pomični u stranu.</li>
-<li><strong>Cijene:</strong> prosjek po boci, najjeftinije, najskuplje, cjenovni razredi (prilagođeni vašoj valuti) i vrijednost po zemlji.</li>
-<li><strong>Skladište:</strong> popunjenost u postocima, slobodna mjesta, nepohranjene boce i traka za svaku policu (dodir vodi do police).</li>
-<li><strong>Popijeno:</strong> po mjesecu (zadnjih 12) i po godini, plus troškovi popijenih boca.</li>
-<li><strong>Najbolje zemlje i najbolje destilerije</strong> po prosječnoj ocjeni (Bar i Povijest zajedno).</li>
-<li><strong>Za dokupiti:</strong> ginovi ispod minimalnih zaliha (otvara popis za kupnju), otvorene želje i njihova vrijednost.</li>
+<li><strong>Po vrsti:</strong> traka za svaki stil gina (London Dry, Old Tom / Plymouth, Ružičasti / voćni gin, Navy Strength, Ostalo); dodir otvara Bar s tim filtrom.</li>
+<li><strong>Najbolji ginovi</strong> po <em>★ Ocjena</em> ili <em>🥂 Učestalost</em>, s filtriranjem po zvjezdicama; bez filtra prikazuje se deset najboljih. Dodir vodi do gina.</li>
+<li><strong>Količina i cijene:</strong> količina u cl, otvorene boce, natočena količina i broj porcija, tržišna vrijednost u usporedbi s kupovnom cijenom i prosječna cijena po cl.</li>
 <li><!--taste--><strong>Moj ukus:</strong> Čim ocijeniš najmanje 10 ginova, aplikacija prikazuje tvoje omiljene botanike i regije, preferiranu vrstu, tipičnu cijenu za 4–5 ★ i ono što ti se manje sviđa (svako od toga od 3 ocjene). Dodir pretražuje Bar. Profil se računa iz tvojih ocjena; za to se ništa dodatno ne sprema.</li>
 </ul>
 <p>Odjeljci bez podataka (npr. bez cijena) skriveni su.</p>
@@ -258,12 +285,24 @@
 <tr><td>Izvezi Excel</td><td>Kao .xlsx datoteka</td></tr>
 <tr><td>Izvezi PDF</td><td>Pregled za ispis</td></tr>
 <tr id="kellerbuch"><td>Knjiga podruma (PDF)</td><td>Lijepo oblikovana knjiga tvoje zbirke: stranica sa sažetkom, unosi grupirani po zemlji, zbrojevi po stranici, ukupni zbroj i razina napunjenosti – može poslužiti i kao popis inventara za osiguranje (vrijednosti potječu iz tvojih vlastitih cijena)</td></tr>
-<tr><td><strong>JSON sigurnosna kopija</strong></td><td><strong>Potpuna sigurnosna kopija podataka</strong> (ginovi, toniki, lista želja, povijest, police, recepti, prikazano ime, vlastite fotografije)</td></tr>
+<tr><td><strong>JSON sigurnosna kopija</strong></td><td><strong>Potpuna sigurnosna kopija podataka</strong> (ginovi, toniki, lista želja, povijest, gin degustacije, police, vlastiti recepti, favoriti, polica s travama i dekoracijom, prikazano ime, vlastite fotografije)</td></tr>
 <tr><td>U međuspremnik</td><td>Kopiraj tekstualni popis</td></tr>
 <tr><td>Uvezi JSON / CSV / Excel</td><td>Vrati sigurnosnu kopiju ili učitaj tablicu</td></tr>
 </tbody></table>
 <p>Stupci u CSV-u i Excelu su: <strong>Naziv, Godina punjenja, Stil, Regija, Zemlja, Botanike, ABV, Odgovarajući tonik, Polica, Razina, Mjesto, Boce, Ocjena, Cijena, Bilješka</strong>. Uvoz prihvaća i stara imena stupaca.</p>
 <div class="tip"><strong>Redovito pravite JSON sigurnosnu kopiju.</strong> JSON uvoz zamjenjuje Bar sigurnosnom kopijom (aplikacija prvo pita). Na novom uređaju time se sve vraća. Alternativno koristite sinkronizaciju u oblaku (<a href="#sync">poglavlje 13</a>).</div>
+
+<h3>Automatska sigurnosna kopija</h3>
+<p>Pod <strong>Postavke → Sigurnosna kopija podataka</strong> aplikacija za iPhone može sama stvarati JSON kopije:</p>
+<ul>
+<li><strong>Automatska sigurnosna kopija (JSON):</strong> Isklj., Dnevno, Tjedno ili Mjesečno. Pokreće se pri otvaranju aplikacije i pri povratku u nju čim kopija dođe na red.</li>
+<li><strong>Zadrži kopija:</strong> 3, 7, 14 ili 30; starije se brišu. Po danu postoji jedna datoteka.</li>
+<li><strong>Uključi fotografije (veće datoteke)</strong>.</li>
+<li><em>Sigurnosno kopiraj sada</em> odmah stvara kopiju; <em>Podijeli zadnju kopiju / spremi u iCloud</em> prosljeđuje najnoviju datoteku.</li>
+<li>Datoteke su u aplikaciji Datoteke pod „Na mom iPhoneu” › Gin-Factory › Sicherungen.</li>
+<li><strong>Vrati iz sigurnosne kopije:</strong> dodirnite datoteku na popisu. Aplikacija pita prije nego što zamijeni postojeće podatke.</li>
+</ul>
+<p>U web verziji nema automatske kopije; gumbom <em>Sigurnosno kopiraj sada</em> ondje u svakom trenutku možete spremiti ili podijeliti kopiju.</p>
 
 <!-- ───────────────── 12 ───────────────── -->
 <h2 id="setup">12. Postavke</h2>
@@ -275,12 +314,15 @@
 <li><strong>Jezik:</strong> 25 jezičnih varijanti, uključujući njemački, engleski, engleski (US) i mnoge druge. <strong>Valuta se mijenja automatski</strong> (švedski → kruna, engleski (US) → US $, engleski (UK) → £). Primjer: kad prijeđete na švedski, aplikacija prelazi na SEK i pita hoće li <strong>sve cijene preračunati po današnjem tečaju Europske središnje banke</strong> („U redu”) ili samo promijeniti oznaku („Odustani”). Za RUB i UAH nema tečajeva. Valutu možete u svakom trenutku promijeniti ručno.</li>
 <li><strong>Konfeti i zvuk pri pijenju:</strong> oboje, samo konfeti ili isključeno.</li>
 <li><strong>Font:</strong> na izbor je deset fontova.</li>
+<li><strong>Skeniraj odmah pri dodavanju:</strong> <em>Uklj. – kamera se pokreće s +</em> ili <em>Isklj. – obrazac ispunjavam ručno</em>.</li>
+<li><strong>🖼️ Dodijeli više fotografija:</strong> odaberite više slika iz biblioteke fotografija ili iz datoteka i redom ih dodijelite svojim bocama (<em>Dodijeli</em> ili <em>Preskoči</em>). Ako naziv datoteke odgovara nekom ginu, on je unaprijed odabran; 📷 označava ginove koji već imaju fotografiju (zamijenit će se). Te se fotografije ne obrezuju i ne šalju UI-ju.</li>
 </ul>
 <h3>Pohrana</h3>
 <p><em>Samo ovaj uređaj</em> ili <em>Oblak</em> (kôd za sinkronizaciju, <a href="#sync">poglavlje 13</a>).</p>
 <!--cloud--><p>Kad je odabran <em>Oblak</em>, ovdje ćeš pronaći i <em>Verzije u oblaku</em> kojima vraćaš ranija stanja iz posljednjih 30 dana (<a href="#sync">odjeljak 13</a>).</p>
 <h3>UI krediti (samo aplikacija za iPhone)</h3>
 <p>Prikazuje preostala UI skeniranja, ID uređaja i – po potrebi – <em>Nadopuni kredite</em> ili kôd za otključavanje. Vidi <a href="#privacy">poglavlje 14</a>.</p>
+<p><em>Nadopuni kredite</em> u aplikaciji za iPhone nudi pakete od 50, 200 ili 500 UI skeniranja kao jednokratnu kupnju; cijenu prikazuje Appleov dijalog za kupnju. Ako se krediti ne mogu odmah pripisati (npr. bez veze), aplikacija to nadoknađuje pri sljedećem pokretanju ili povratku u nju.</p>
 <h3>Baza ginova</h3>
 <ul>
 <li><strong>Ažuriraj sve ginove (AI):</strong> popunjava regiju, zemlju, botanike i cijenu koje nedostaju za sve ginove (u web verziji i slike boca). Postojeće vrijednosti ostaju. <em>Savjet: prvo izvezite JSON sigurnosnu kopiju.</em></li>
@@ -290,6 +332,7 @@
 <p>Vidi <a href="#racks">poglavlje 5</a>. Naslov prikazuje broj polica.</p>
 <h3>Privatnost, podrška, priručnik, kontakt</h3>
 <p>Poveznice <em>Pravila privatnosti</em> i <em>Podrška i pomoć</em> vode na pravila privatnosti i na stranicu podrške. Gumb <em>Korisnički priručnik</em> otvara ovaj priručnik. Posve na dnu nalazi se <strong>verzija</strong> aplikacije – navedite je kad nas kontaktirate. U sklopivom dijelu <em>Kontakt</em> nalaze se ime razvijatelja i redak „Last Build: datum”.</p>
+<p>U aplikaciji iz App Storea postoji i <em>⭐ Ocijeni aplikaciju</em>. Povremeno, nakon pića s dobrom ocjenom, aplikacija sama zamoli za ocjenu pomoću Appleova prozora.</p>
 
 <!-- ───────────────── 13 ───────────────── -->
 <h2 id="sync">13. Sinkronizacija dvaju uređaja</h2>
@@ -298,9 +341,9 @@
 <ol>
 <li><strong>Prvi uređaj:</strong> Postavke → Pohrana → <em>Oblak</em> → <em>Stvori novi kôd za sinkronizaciju</em>. Kôd se pojavljuje na zaslonu; s <em>Spremi kôd e-poštom</em> šaljete ga sebi.</li>
 <li><strong>Drugi uređaj:</strong> Postavke → Pohrana → <em>Oblak</em> → unesite kôd (malim slovima, bez razmaka) → Poveži. Ako uređaj već sadrži ginove, aplikacija pita hoće li ih spojiti s podacima u oblaku.</li>
-<li>Nakon toga se oba uređaja sinkroniziraju automatski (npr. pri otvaranju aplikacije); <em>Sinkroniziraj sada</em> to pokreće ručno. Pravilo glasi: <strong>pobjeđuje najnovija promjena</strong>.</li>
+<li>Nakon toga se oba uređaja sinkroniziraju automatski (npr. pri otvaranju aplikacije); <em>Sinkroniziraj sada</em> to pokreće ručno. Pravilo glasi: <strong>pobjeđuje najnovija promjena</strong> – i to za svaki unos zasebno (gin, želja, unos u Povijesti, gin degustacija, recept). Ono što ste izbrisali ostaje izbrisano.</li>
 </ol>
-<p>Sinkroniziraju se ginovi, toniki, lista želja, povijest, police, recepti i postavke poput jezika i valute. <strong>Ne sinkroniziraju se</strong> vlastite fotografije i podaci specifični za uređaj. Svatko tko zna vaš kôd može vidjeti vaš bar – dijelite ga samo s osobama kojima vjerujete. Čuvajte i JSON sigurnosnu kopiju.</p>
+<p>Sinkroniziraju se ginovi, toniki, lista želja, povijest, gin degustacije, police, recepti, favoriti, polica s travama i dekoracijom i postavke poput jezika i valute. Vlastite fotografije boca sinkroniziraju se ako ih spremite <em>U oblaku</em>; fotografije u Povijesti uz uključen oblak prenose se automatski. <strong>Ne sinkroniziraju se</strong> fotografije spremljene <em>Samo na ovom telefonu</em> i podaci specifični za uređaj. Svatko tko zna vaš kôd može vidjeti vaš bar – dijelite ga samo s osobama kojima vjerujete. Čuvajte i JSON sigurnosnu kopiju.</p>
 <h3>Novi iPhone: ponovno pronalaženje sigurnosne kopije</h3>
 <p>U aplikaciji za iPhone kôd za sinkronizaciju dodatno se sprema u iCloud privjesak ključeva. Ako se na novom iPhoneu prijaviš istim Apple ID-jem, a iCloud privjesak ključeva je uključen, aplikacija sama pronalazi kôd i nudi učitavanje sigurnosne kopije (<em>Učitaj kopiju</em>). Usklađivanje privjeska ključeva može potrajati nekoliko minuta. Ako ne uspije, upiši kôd ručno. Web-verzija (Safari, početni zaslon) nema pristup privjesku ključeva; ondje ti je kôd potreban sam.</p>
 <h3>Verzije u oblaku</h3>
@@ -312,9 +355,10 @@
 <h2 id="privacy">14. UI, privatnost i troškovi</h2>
 
 <ul>
-<li><strong>Za što se koristi UI?</strong> Skeniranje etikete, traženje gina, traženje cijena, dodjela tonika, Savršeno posluživanje (AI preporuka), recept za gin i „Ažuriraj sve ginove”. Fotografija ili naziv gina šalje se preko našeg poslužitelja UI usluzi (Anthropic, SAD) na obradu – bez imena i računa. Aplikacija traži vaš pristanak prije prve upotrebe. <em>Savjet po pravilima</em> i gotovi recepti iz biblioteke ne koriste UI.</li>
+<li><strong>Za što se koristi UI?</strong> Skeniranje etikete, traženje gina, traženje cijena, dodjela tonika, Savršeno posluživanje (AI preporuka), recept za gin, „Ažuriraj sve ginove” i obrezivanje vlastitih fotografija na bocu. Fotografija ili naziv gina šalje se preko našeg poslužitelja UI usluzi (Anthropic, SAD) na obradu – bez imena i računa. Aplikacija traži vaš pristanak prije prve upotrebe. <em>Savjet po pravilima</em> i gotovi recepti iz biblioteke ne koriste UI.</li>
+<li><strong>Vlastite fotografije:</strong> kod <em>Snimi / odaberi fotografiju</em> (gin ili Povijest) UI-ju se šalje smanjena fotografija, a UI određuje samo položaj boce; obrezivanje se obavlja na vašem uređaju. Fotografije iz funkcije <em>Dodijeli više fotografija</em> ne šalju se UI-ju.</li>
 <li><strong>Skeniranje barkoda</strong> šalje samo broj besplatnoj bazi proizvoda i ne troši UI kredit.</li>
-<li><strong>Troškovi (aplikacija za iPhone):</strong> 50 UI poziva po instalaciji uključeno je u kupovnu cijenu; više se može kupiti kao neobavezna jednokratna kupnja (bez pretplate, krediti ne istječu). Sve ostalo u aplikaciji ne košta dodatno. Kad se krediti potroše, sve osim UI funkcija i dalje radi.</li>
+<li><strong>Troškovi (aplikacija za iPhone):</strong> 50 UI poziva po instalaciji uključeno je u kupovnu cijenu; više se može kupiti kao neobavezna jednokratna kupnja u paketima od 50, 200 ili 500 (bez pretplate, krediti ne istječu). Sve ostalo u aplikaciji ne košta dodatno. Kad se krediti potroše, sve osim UI funkcija i dalje radi.</li>
 <li><strong>Podaci:</strong> Sve ostaje na vašem uređaju dok ne uključite oblak. Bez oglasa, bez praćenja, bez korisničkog računa. Pojedinosti u <a href="datenschutz.html">pravilima privatnosti</a> (na njemačkom).</li>
 </ul>
 

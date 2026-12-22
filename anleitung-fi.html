@@ -19,15 +19,15 @@
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('gf_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html">Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html" selected>Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
 <h1>Käyttöohje – Gin-Factory</h1>
-<p><small>Päivitetty: 15. marraskuuta 2026 · Sovelluksen versio 2.0</small></p>
+<p><small>Päivitetty: 22. joulukuuta 2026 · Sovelluksen versio 1.0</small></p>
 
 <div class="toc">
 
 <strong>Sisältö</strong><ol>
 <li><a href="#start">Yleiskatsaus ja ensimmäiset askeleet</a></li>
 <li><a href="#add">Ginin lisääminen</a></li>
-<li><a href="#bar">Baari</a></li>
-<li><a href="#drink">Ginin juominen</a><br><small>↳ <a href="#dram">4a. Pullot, drammit ja maistelumuistiinpanot</a></small><br><small>↳ <a href="#addflow">4b. Pullon lisääminen: skannaus, täyttötaso, säilytyspaikka</a></small></li>
+<li><a href="#bar">Baari</a><br><small>↳ <a href="#shopcheck">3a. Tarkista kaupassa</a></small></li>
+<li><a href="#drink">Ginin juominen</a><br><small>↳ <a href="#dram">4a. Pullot, drammit ja maistelumuistiinpanot</a></small><br><small>↳ <a href="#addflow">4b. Pullon lisääminen: skannaus, täyttötaso, säilytyspaikka</a></small><br><small>↳ <a href="#tasting">4c. Ginitastingit</a></small></li>
 <li><a href="#racks">Hyllyt ja varastointi</a></li>
 <li><a href="#history">Historia</a></li>
 <li><a href="#wish">Toivelista</a></li>
@@ -48,7 +48,7 @@
 <p>Alareunasta (tietokoneella ja iPadilla vaakatilassa: vasemmalta) löydät palkin, jossa on kahdeksan aluetta:</p>
 <table>
 <tbody><tr><th>Alue</th><th>Käyttötarkoitus</th></tr>
-<tr><td><strong>Baari</strong></td><td>Kaikki ginit (ja tonicit), haku, suodattimet, lajittelu, ginin lisääminen, juominen</td></tr>
+<tr><td><strong>Baari</strong></td><td>Kaikki ginit (ja tonicit), haku, suodattimet, lajittelu, ginin lisääminen, juominen, tarkistus kaupassa, ginitastingit</td></tr>
 <tr><td><strong>Tilastot</strong></td><td>Tunnusluvut, jakauma tyylin mukaan ja parhaat ginisi</td></tr>
 <tr><td><strong>Reseptit</strong></td><td>13 klassikkoa, omat reseptit, tekoälyreseptit ja yrttien ja koristeiden hylly</td></tr>
 <tr><td><strong>Historia</strong></td><td>Juomasi ginit</td></tr>
@@ -78,10 +78,10 @@
 <li><strong>Pullotusvuosi</strong> on vuosi, jolloin pullo pullotettiin. <strong>Botanicalit</strong> ovat ginin yrtit ja mausteet (esim. katajanmarja, korianteri, sitrusten kuori). <strong>ABV (% vol.)</strong> on alkoholipitoisuus tilavuusprosentteina.</li>
 <li><strong>Sopiva tonic:</strong> tonic, joka sopii ginille parhaiten. Kirjoita se itse tai napauta 🤖, niin tekoäly ehdottaa sellaisen (ks. <a href="#perfect">luku 8</a>).</li>
 <li><strong>Varasto, Min ja Maks:</strong> Jos annat vähimmäismäärän, sovellus varoittaa, kun varasto putoaa sen alle, ja tarjoaa ginin lisäämistä toivelistalle (<a href="#bar">luku 3</a>).</li>
-<li><strong>Pullokuva:</strong> kuvan osoite internetistä. <strong>Oma kuva:</strong> ”Ota / valitse kuva” liittää giniin valokuvan. Se pysyy tällä laitteella ja sisältyy JSON-varmuuskopioon, mutta sitä ei synkronoida pilveen.</li>
+<li><strong>Pullokuva:</strong> kuvan osoite internetistä. <strong>Oma kuva:</strong> Painikkeella <em>📷 Ota / valitse kuva</em> liität giniin valokuvan. Tekoäly etsii kuvasta pullon, ja sovellus rajaa kuvan sen ympärille (”Rajataan kuva pullon ympärille …”). Tätä varten tekoälypalveluun lähetetään pienennetty kuva (<a href="#privacy">luku 14</a>); iPhone-sovelluksessa se on tekoälykutsu, joka vähennetään krediiteistäsi. Jos pulloa ei tunnisteta tai tekoäly ei ole käytettävissä, kuva tallennetaan rajaamatta. Kun pilvi on käytössä, valitset kohdassa <em>Tallenna kuva</em> joko <em>☁️ Pilveen (kaikille laitteille)</em> tai <em>📱 Vain tälle puhelimelle</em>. <em>Poista kuva</em> poistaa sen.</li>
 </ul>
 <h3>b) Skannaa etiketti (tekoäly)</h3>
-<p>Napauta <em>Skannaa etiketti (tekoäly)</em> ja ota kuva pullon etiketistä. Tekoäly lukee nimen, pullotusvuoden, tyylin, alueen, maan, tislaamon, botanicalit ja alkoholipitoisuuden. Tarkista arvot ja tallenna. Ennen ensimmäistä käyttökertaa sovellus pyytää suostumuksesi (<a href="#privacy">luku 14</a>).</p>
+<p>Napauta <em>Skannaa etiketti (tekoäly)</em> ja ota kuva pullon etiketistä. Tekoäly lukee nimen, pullotusvuoden, tyylin, alueen, maan, tislaamon, botanicalit ja alkoholipitoisuuden. Tarkista arvot ja tallenna. Ennen ensimmäistä käyttökertaa sovellus pyytää suostumuksesi (<a href="#privacy">luku 14</a>). Etikettikuva tallennetaan samalla ginin omaksi kuvaksi, pullon ympärille rajattuna, jos koko pullo näkyy (ilman ylimääräistä tekoälykutsua). Jos etiketti ei ilmeisesti ole ginin vaan esimerkiksi viskin tai viinin, sovellus kysyy: ”Lisätäänkö silti?”</p>
 <h3>c) Skannaa viivakoodi</h3>
 <p>Napauta <em>Skannaa viivakoodi</em> ja pidä pullon viivakoodi kehyksen sisällä. Sovellus hakee numeron ilmaisesta tuotetietokannasta (ei kustannuksia, ei tekoälykrediittiä) ja täyttää, jos tieto löytyy, nimen ja valmistajan.</p>
 <ul>
@@ -109,16 +109,29 @@
 <h3>Varasto, Min/Maks ja ostoslista</h3>
 <p>Jos annat ginille vähimmäismäärän (ja halutessasi enimmäismäärän), kortti näyttää ”Varasto · Min · Maks” ja varoittaa merkillä ⚠, kun jäät sen alle. <em>Täydennä</em> avaa <strong>ostoslistan</strong>: se listaa kaikki ginit, jotka ovat alle vähimmäismäärän (tavoite on enimmäismäärä, muuten vähimmäismäärä). Voit jakaa tai kopioida listan tai lisätä ginit toivelistalle.</p>
 
+<h2 id="shopcheck">3a. Tarkista kaupassa</h2>
+
+<p>Oletko kaupassa ja mietit, onko sinulla jo tämä gin? Napauta baarissa suodatinrivillä <em>🛒 Tarkista kaupassa</em> ja skannaa pullon viivakoodi. Se ei kuluta tekoälykrediittiä.</p>
+<ul>
+<li>Sovellus näyttää, onko gin <strong>Kokoelmassasi</strong> (pullojen määrä ja säilytyspaikka), onko se <strong>Juotu aiemmin</strong> (arvio ja päivämäärä) ja onko se <strong>Toivelistallasi</strong>. ♥ kertoo, että se sopii makuusi. Kokoelmasi ginin napauttaminen avaa sen baarissa.</li>
+<li>Ensin tarkistetaan tälle laitteelle tallennetut tiedot. Jos numeroa ei siellä tunneta, sovellus hakee nimen ilmaisesta tuotetietokannasta ja vertaa nimen perusteella. Ilman yhteyttä tarkistetaan vain laite.</li>
+<li><em>Toivelistalle</em> laittaa ginin muistiin, <em>Osta &amp; varastoi</em> luo sen; tunnetut tiedot ja viivakoodi on silloin jo täytetty.</li>
+<li><strong>Tuntemattoman viivakoodin liittäminen:</strong> napauta <em>Liitä olemassa olevaan tuotteeseen</em> ja valitse sopiva merkintä kokoelmasta, toivelistalta tai historiasta (haun avulla). Viivakoodi tallennetaan siihen, ja seuraavalla skannauksella sovellus tunnistaa pullon heti. Jos merkinnällä on jo toinen viivakoodi, sovellus kysyy, korvataanko se.</li>
+</ul>
+
 <!-- ───────────────── 4 ───────────────── -->
 <h2 id="drink">4. Ginin juominen</h2>
 
 <p>Napauta ginikortilla <em>Juo</em>. <em>Juo gin</em> -ikkuna avautuu:</p>
 <ul>
-<li><strong>Miltä paikalta otettu?</strong> – valitse hyllypaikka, jolta pullo otettiin, tai ”Pullo ilman paikkaa”. Paikka vapautuu.</li>
+<li><strong>Määrä (cl)</strong> – kaadettava annos: 2, 4, 6, 10 tai oma arvo (<a href="#dram">4a</a>).</li>
+<li><strong>Miltä paikalta otettu?</strong> – näkyy vain, jos pullo tyhjenee: valitse hyllypaikka, jolta se otettiin, tai ”Pullo ilman paikkaa”. Paikka vapautuu.</li>
 <li><strong>Kenen kanssa joit?</strong> – vieraidesi nimet (valinnainen).</li>
-<li><strong>Tilaisuus</strong> – Kevät, Kesä, Syksy, Talvi, Syntymäpäivä, Juhlat tai ”Ihan vain” (useita voi valita).</li>
+<li><strong>Maistelumuistiinpano (valinnainen)</strong> – tuoksu, maku, vaikutelma, halutessasi myös <em>📷 Ota / valitse kuva</em>.</li>
+<li><strong>Arvio (pakollinen)</strong> – 1–5 tähteä. Ginin aiempi arvio on valittuna valmiiksi; uusi arvio tulee voimaan myös ginille.</li>
+<li><strong>Tilaisuus</strong> – Kevät, Kesä, Syksy, Talvi, Syntymäpäivä, Juhlat, ”Ihan vain” tai ”Ginitasting” (useita voi valita).</li>
 </ul>
-<p><em>Juo</em> poistaa yhden pullon ja luo merkinnän <a href="#history">Historiaan</a>. Konfetti ja ääni juhlistavat sitä (voi kytkeä pois Asetuksissa). Jos kyseessä on <strong>viimeinen pullo</strong>, sovellus kertoo siitä: gin poistuu tällöin baarista (mutta säilyy Historiassa).</p>
+<p><em>🥂 Juo</em> kaataa annoksen ja luo merkinnän <a href="#history">Historiaan</a>. Pullo poistetaan varastosta vasta, kun se on tyhjä. Konfetti ja ääni juhlistavat sitä (voi kytkeä pois Asetuksissa). Jos <strong>viimeinen pullo</strong> tyhjenee, sovellus kertoo siitä: gin poistuu tällöin baarista (mutta säilyy Historiassa).</p>
 
 <h2 id="dram">4a. Pullot, drammit ja maistelumuistiinpanot</h2>
 
@@ -150,25 +163,43 @@
 <li><strong>Täyttötaso (pakollinen):</strong> Kentän arvo on 1 (täysi). Kirjoita 0,5 puolillaan olevalle tai 0,25 neljännekselle; myös prosentit, kuten 50, käyvät. Jatka painamalla <em>Enter</em> tai <em>OK ›</em>.</li>
 <li><strong>Säilytyspaikka (pakollinen):</strong> Hylly, taso ja paikka on esitäytetty viimeksi käyttämälläsi paikalla. Voit muuttaa niitä. Yhteen paikkaan mahtuu mikä tahansa määrä pulloja. Jos hyllyä ei vielä ole, sovellus kysyy, haluatko luoda sellaisen kohdassa <em>Asetukset</em> (nykyinen syöte menetetään).</li>
 <li><strong>Kentästä toiseen:</strong> Täyttötason jälkeen kohdistin siirtyy hyllyyn, sitten tasoon, sitten paikkaan ja lopuksi <em>Tallenna</em>-painikkeeseen. Mitään ei tallenneta, ennen kuin napautat sitä.</li>
-<li><strong>Omat kuvat:</strong> Kohdasta <em>Ota / valitse kuva</em> tallennat oman kuvasi pullosta. Valitse <em>📱 Vain tälle puhelimelle</em> tai <em>☁️ Pilveen (kaikille laitteille)</em>. Pilveen tallennettu kuva näkyy jokaisella laitteella, jolla on sama synkronointikoodi.</li>
+<li><strong>Omat kuvat:</strong> Kohdasta <em>Ota / valitse kuva</em> tallennat oman kuvasi pullosta; tekoäly rajaa sen pullon ympärille (<a href="#add">luku 2</a>). Valitse <em>📱 Vain tälle puhelimelle</em> tai <em>☁️ Pilveen (kaikille laitteille)</em>. Pilveen tallennettu kuva näkyy jokaisella laitteella, jolla on sama synkronointikoodi.</li>
 </ul>
+
+<h2 id="tasting">4c. Ginitastingit</h2>
+
+<p>Yhteistä iltaa varten: napauta baarissa suodatinrivillä <em>🍸 Ginitastingit</em> ja sitten <em>Uusi ginitasting</em>. Tastingit tallentuvat vieraineen ja arvioineen.</p>
+<h3>Suunnittelu</h3>
+<ul>
+<li><strong>Otsikko, Päivämäärä, Paikka, Teema / tilaisuus, Muistiinpano</strong> – kaikki valinnaisia.</li>
+<li><strong>Vieraat:</strong> sinä olet jo luettelossa. Lisää muita nimiä painikkeella <em>Lisää</em>.</li>
+<li><strong>Ginit maistelujärjestyksessä:</strong> <em>+ Gini baarista</em> tai <em>+ Gini käsin</em>. Säädä <strong>cl per vieras</strong> painikkeilla − ja +, järjestys painikkeilla ▲ ja ▼, ja poista gin painikkeella ✕.</li>
+<li><em>Maistelulomake (PDF)</em> luo tulostettavan lomakkeen, jossa on kentät arvioille ja muistiinpanoille.</li>
+</ul>
+<h3>Arviointi ja tulos</h3>
+<ul>
+<li><em>Syötä arviot:</em> napauta vierasta, anna tähdet ja kirjoita halutessasi muistiinpano. Saman luvun napauttaminen uudelleen poistaa arvion.</li>
+<li><em>Näytä tulos</em> lajittelee ginit keskiarvon mukaan ja näyttää <strong>Illan suosikkiginin</strong> sekä muistiinpanot. <em>Tulos (PDF)</em> tallentaa tai jakaa sen.</li>
+</ul>
+<h3>Tastingin päättäminen</h3>
+<p>Painikkeella <em>Päätä tasting</em> valitset, mitkä ginit kirjataan, ja napautat <em>Päätä</em>. Jokaisesta ginistä vähennetään pulloistasi <strong>cl per vieras × vieraiden määrä</strong> (avatut ensin; tyhjentynyt pullo poistuu varastosta), ja määrä kirjataan Historiaan – tilaisuutena ”Ginitasting”, vieraiden, tastingin päivämäärän ja pyöristetyn keskiarvon kanssa. Ginit, jotka eivät ole baarissa, jäävät vain pöytäkirjaan. <em>Poista tasting</em> säilyttää jo luodut historiamerkinnät.</p>
 
 <!-- ───────────────── 5 ───────────────── -->
 <h2 id="racks">5. Hyllyt ja varastointi</h2>
 
 <h3>Hyllyjen määrittely ja muokkaus</h3>
-<p><strong>Asetukset → Hyllyt</strong> (avaa napauttamalla otsikkoa): anna nimi, tasot, paikat tasoa kohden ja pullot paikkaa kohden ja napauta sitten ＋. ”Pulloa/paikka” on 1 pullohyllylle ja suurempi lattialle tai laatikolle. Listassa jokaisella hyllyllä on:</p>
+<p><strong>Asetukset → Hyllyt</strong> (avaa napauttamalla otsikkoa): anna nimi, tasot, paikat tasoa kohden ja napauta sitten ＋. Yhteen paikkaan mahtuu mikä tahansa määrä pulloja (myös lattialla tai laatikossa). Listassa jokaisella hyllyllä on:</p>
 <ul>
 <li><strong>kahva ⠿</strong> järjestyksen vaihtamiseen ja listan alla <em>Lajittele A–Ö</em> -painike,</li>
 <li>▦ <strong>QR-tarroille</strong>, ✏️ muokkaamiseen, 🧹 tyhjentämiseen ja 🗑 poistamiseen.</li>
 </ul>
-<p><strong>Muokkaamalla</strong> (✏️) voit nimetä hyllyn uudelleen, muuttaa paikkoja tasoa kohden, lisätä tasoja ylös tai alas, poistaa tasoja ja antaa jokaiselle tasolle oman nimen ja pullomäärän. Pullot, jotka menettävät paikkansa tällä tavoin, lasketaan jälkeenpäin ”ei sijoitetuiksi”; itse ginit pysyvät baarissa. Sovellus kysyy ennen tällaisia muutoksia.</p>
+<p><strong>Muokkaamalla</strong> (✏️) voit nimetä hyllyn uudelleen, muuttaa paikkoja tasoa kohden, lisätä tasoja ylös tai alas, poistaa tasoja ja antaa jokaiselle tasolle oman nimen. Pullot, jotka menettävät paikkansa tällä tavoin, lasketaan jälkeenpäin ”ei sijoitetuiksi”; itse ginit pysyvät baarissa. Sovellus kysyy ennen tällaisia muutoksia.</p>
 <h3>Hyllyt-alue</h3>
 <p>Ylhäällä valitset hyllyn <strong>laatoilla</strong> (nimi ja ”varattu / paikat”). Järjestystä voi muuttaa myös täällä: tietokoneella vedä laattaa, kosketusnäytöillä pidä laattaa painettuna noin puoli sekuntia ja vedä sitten. Alla on <strong>varastointisuunnitelma</strong>: jokainen taso paikkoineen. Varatut paikat näyttävät pullon ginin tyylin värillä.</p>
 <h3>Varastointi</h3>
 <ol>
 <li>Napauta ginia kohdassa ”Ei sijoitettu” – tai napauta baarissa ”ei sijoitettu” -vihjettä.</li>
-<li>Napauta <strong>vapaata paikkaa</strong>. Lattioille ja laatikoille sovellus sijoittaa niin monta pulloa kuin mahtuu.</li>
+<li>Napauta <strong>paikkaa</strong>. Sovellus sijoittaa sinne kaikki tämän ginin vielä sijoittamattomat pullot.</li>
 </ol>
 <p><strong>Skannaa ja varastoi gin</strong> ottaa kuvan etiketistä, löytää ginin ja opastaa sinut varastointiin.</p>
 <h3>Varatut paikat, siirtäminen, poistaminen</h3>
@@ -179,7 +210,7 @@
 <!-- ───────────────── 6 ───────────────── -->
 <h2 id="history">6. Historia</h2>
 
-<p>Historia listaa kaikki juomasi ginit päivämäärän, ginin, arvon, vieraiden ja tilaisuuden kanssa. Voit suodattaa ginityylin ja tilaisuuden mukaan ja muokata merkintää (vieraat, tilaisuus). Historia on myös pohjana Tilastojen parhaiden ginien listan juomakerroille (🥂).</p>
+<p>Historia listaa kaikki juomasi ginit päivämäärän, määrän, säilytyspaikan, vieraiden, tilaisuuden, <strong>tähtien, maistelumuistiinpanon ja kuvan</strong> kanssa (napauta kuvaa suurentaaksesi sen). Voit suodattaa ginityylin ja tilaisuuden mukaan. Merkinnän napauttaminen avaa <em>Muokkaa merkintää</em> -näkymän: vieraita, muistiinpanoa, kuvaa, arviota ja tilaisuutta voi muuttaa. Ylhäällä näkyy juomiesi ginien arvo. Historia on myös pohjana Tilastojen parhaiden ginien listan juomakerroille (🥂).</p>
 
 <!-- ───────────────── 7 ───────────────── -->
 <h2 id="wish">7. Toivelista</h2>
@@ -249,6 +280,7 @@
 <li><strong>Tunnusluvut:</strong> pulloa, ginejä, kokonaisarvo, keskiarvosana.</li>
 <li><strong>Tyypeittäin:</strong> palkit ginityylin mukaan; palkin napautus suodattaa baarin.</li>
 <li><strong>Parhaat ginit</strong> (arvosanan tai juomakertojen mukaan, ★ Arvosana / 🥂 Määrä) – kymmenen parasta tai kaikki valitsemillasi tähdillä. Napautus avaa ginin.</li>
+<li><strong>Määrä ja hinnat:</strong> määrä senttilitroina, avatut pullot, kaadettu määrä ja annosten lukumäärä, markkina-arvo ostohintaan verrattuna sekä keskihinta senttilitraa kohti.</li>
 <li><!--taste--><strong>Makuni:</strong> Kun olet arvostellut vähintään 10 ginia, sovellus näyttää lempibotanicalit ja lempialueet, suosikkityylin, tyypillisen hinnan 4–5 ★ arvosanoilla ja sen, mistä pidät vähemmän (kukin vaatii vähintään 3 arvosanaa). Napautus hakee baarista. Profiili lasketaan arvosanoistasi; sitä varten ei tallenneta mitään ylimääräistä.</li>
 </ul>
 <p>Osiot ilman tietoja piilotetaan.</p>
@@ -262,13 +294,25 @@
 <tr><td>Vie Excel</td><td>.xlsx-tiedostona</td></tr>
 <tr><td>Vie PDF</td><td>Tulostettava yleiskatsaus</td></tr>
 <tr id="kellerbuch"><td>Kellarikirja (PDF)</td><td>Kauniisti taitettu kirja kokoelmastasi: yhteenvetosivu, merkinnät maittain ryhmiteltyinä, sivu- ja loppusummat sekä täyttöaste – käytettävissä myös vakuutuksen irtaimistoluettelona (arvot perustuvat omiin hintoihisi)</td></tr>
-<tr><td><strong>JSON-varmuuskopio</strong></td><td><strong>Täydellinen tietojen varmuuskopio</strong> (ginit, tonicit, toivelista, historia, hyllyt, näyttönimi, reseptit, omat kuvat)</td></tr>
+<tr><td><strong>JSON-varmuuskopio</strong></td><td><strong>Täydellinen tietojen varmuuskopio</strong> (ginit, tonicit, toivelista, historia, ginitastingit, hyllyt, omat reseptit, suosikit, yrttihylly, näyttönimi, omat kuvat)</td></tr>
 <tr><td>Leikepöydälle</td><td>Kopioi tekstilista</td></tr>
 <tr><td>Tuo JSON / CSV / Excel</td><td>Palauta varmuuskopio tai tuo taulukko</td></tr>
 </tbody></table>
 <p>CSV:n ja Excelin sarakkeet ovat: <strong>Nimi, Pullotus, Tyyli, Alue, Maa, Botanicalit, Hylly, Taso, Paikka, Pulloja, Arvosana, Hinta, Alkoholi %, Muistiinpano</strong>.</p>
 <div class="tip"><strong>Tee JSON-varmuuskopio säännöllisesti.</strong> JSON-tuonti korvaa baarin varmuuskopiolla (sovellus kysyy ensin). Uudella laitteella se palauttaa kaiken. Vaihtoehtoisesti käytä pilvisynkronointia (<a href="#sync">luku 13</a>).</div>
 <p>Sivun alareunassa on avattava <strong>Yhteystiedot</strong>-alue: siinä näkyvät kehittäjän nimi ja ”Last Build: päivämäärä” (milloin sovellus on viimeksi koottu).</p>
+
+<h3>Automaattinen varmuuskopio</h3>
+<p>Kohdassa <strong>Asetukset → Tietojen varmuuskopiointi</strong> iPhone-sovellus voi luoda JSON-varmuuskopioita itsestään:</p>
+<ul>
+<li><strong>Automaattinen varmuuskopio (JSON):</strong> Pois, Päivittäin, Viikoittain tai Kuukausittain. Se suoritetaan, kun avaat sovelluksen tai palaat siihen, heti kun varmuuskopio on määrä ottaa.</li>
+<li><strong>Säilytettävät varmuuskopiot:</strong> 3, 7, 14 tai 30; vanhemmat poistetaan. Päivää kohden on yksi tiedosto.</li>
+<li><strong>Sisällytä kuvat (isommat tiedostot)</strong>.</li>
+<li><em>Varmuuskopioi nyt</em> luo varmuuskopion heti; <em>Jaa viimeisin varmuuskopio / tallenna iCloudiin</em> välittää uusimman tiedoston eteenpäin.</li>
+<li>Tiedostot ovat Tiedostot-sovelluksessa kohdassa ”iPhonellani” › Gin-Factory › Sicherungen.</li>
+<li><strong>Palauta varmuuskopiosta:</strong> napauta tiedostoa luettelossa. Sovellus kysyy ennen kuin olemassa olevat tiedot korvataan.</li>
+</ul>
+<p>Verkkoversiossa ei ole automaattista varmuuskopiointia; siellä voit tallentaa tai jakaa varmuuskopion milloin tahansa painikkeella <em>Varmuuskopioi nyt</em>.</p>
 
 <!-- ───────────────── 12 ───────────────── -->
 <h2 id="setup">12. Asetukset</h2>
@@ -280,12 +324,15 @@
 <li><strong>Kieli:</strong> sovellus on saatavilla 24 kielellä.</li>
 <li><strong>Konfetti &amp; ääni juodessa:</strong> molemmat, vain konfetti tai pois.</li>
 <li><strong>Fontti:</strong> kymmenen fonttia valittavana.</li>
+<li><strong>Skannaa heti lisättäessä:</strong> <em>Päällä – kamera käynnistyy +-painikkeesta</em> tai <em>Pois – täytä lomake käsin</em>.</li>
+<li><strong>🖼️ Liitä useita kuvia:</strong> valitse useita kuvia kirjastostasi tai Tiedostot-apista ja liitä ne pulloihisi yksi kerrallaan (<em>Liitä</em> tai <em>Ohita</em>). Jos tiedoston nimi vastaa ginia, se on valittuna valmiiksi; 📷 merkitsee ginit, joilla on jo kuva (se korvataan). Näitä kuvia ei rajata eikä lähetetä tekoälylle.</li>
 </ul>
 <h3>Tallennuspaikka</h3>
 <p><em>Vain tämä laite</em> tai <em>Pilvi</em> (synkronointikoodi, <a href="#sync">luku 13</a>).</p>
 <!--cloud--><p>Kun <em>Pilvi</em> on valittuna, löydät täältä myös <em>Pilviversiot</em>, joilla palautat aiempia versioita viimeisen 30 päivän ajalta (<a href="#sync">luku 13</a>).</p>
 <h3>Tekoälykrediitit (vain iPhone-sovellus)</h3>
 <p>Näyttää jäljellä olevat tekoälyskannaukset, laitetunnuksen ja – tarvittaessa – <em>Lisää krediittejä</em> tai avauskoodin. Katso <a href="#privacy">luku 14</a>.</p>
+<p><em>Lisää krediittejä</em> tarjoaa 50, 200 tai 500 tekoälyskannauksen paketteja kertaostona iPhone-sovelluksessa; hinta näkyy Applen ostoikkunassa. Jos krediittejä ei voida lisätä heti (esim. ilman yhteyttä), sovellus hakee ne seuraavalla käynnistyksellä tai kun palaat siihen.</p>
 <h3>Gintietokanta</h3>
 <ul>
 <li><strong>Päivitä kaikki ginit (tekoäly):</strong> täyttää puuttuvan alueen, maan, botanicalit, alkoholipitoisuuden ja hinnan kaikille gineille (verkkoversiossa myös pullokuvat). Olemassa olevat arvot säilyvät. <em>Vinkki: vie ensin JSON-varmuuskopio.</em></li>
@@ -295,6 +342,7 @@
 <p>Katso <a href="#racks">luku 5</a>. Otsikko näyttää hyllyjen määrän.</p>
 <h3>Tietosuoja, tuki, ohje, versio</h3>
 <p>Linkit johtavat tietosuojaselosteeseen ja tukisivuun. <strong>Käyttöohje</strong>-painike avaa tämän ohjeen. Aivan alareunasta löydät sovelluksen <strong>version</strong> – ilmoita se, kun otat meihin yhteyttä.</p>
+<p>App Storen sovelluksessa on lisäksi <em>⭐ Arvioi sovellus</em>. Silloin tällöin, kun annat juodessa hyvän arvion, sovellus kysyy myös itse Applen arviointi-ikkunalla.</p>
 
 <!-- ───────────────── 13 ───────────────── -->
 <h2 id="sync">13. Kahden laitteen synkronointi</h2>
@@ -303,9 +351,9 @@
 <ol>
 <li><strong>Ensimmäinen laite:</strong> Asetukset → Tallennuspaikka → <em>Pilvi</em> → <em>Luo uusi synkronointikoodi</em>. Koodi näkyy näytöllä; <em>Tallenna koodi sähköpostiin</em> -toiminnolla lähetät sen itsellesi.</li>
 <li><strong>Toinen laite:</strong> Asetukset → Tallennuspaikka → <em>Pilvi</em> → syötä koodi (pienet kirjaimet, ei välilyöntejä) → Yhdistä. Jos laitteella on jo ginejä, sovellus kysyy, yhdistetäänkö ne pilvitietoihin.</li>
-<li>Sen jälkeen molemmat laitteet synkronoituvat automaattisesti (esim. kun sovellus avataan); <em>Synkronoi nyt</em> käynnistää sen käsin. Sääntö on: <strong>viimeisin muutos voittaa</strong>.</li>
+<li>Sen jälkeen molemmat laitteet synkronoituvat automaattisesti (esim. kun sovellus avataan); <em>Synkronoi nyt</em> käynnistää sen käsin. Sääntö on: <strong>viimeisin muutos voittaa</strong> – jokaisen merkinnän kohdalla erikseen (gin, toive, historiamerkintä, ginitasting, resepti). Poistamasi pysyy poistettuna.</li>
 </ol>
-<p>Ginit, tonicit, toivelista, historia, hyllyt, omat reseptit, suosikit, yrttien ja koristeiden hylly sekä asetukset kuten kieli ja valuutta synkronoidaan. <strong>Ei synkronoida</strong> omia kuvia eikä laitekohtaisia tietoja. Jokainen, joka tietää koodisi, voi nähdä baarisi – jaa se vain luotettavien ihmisten kanssa. Pidä myös JSON-varmuuskopio.</p>
+<p>Ginit, tonicit, toivelista, historia, ginitastingit, hyllyt, omat reseptit, suosikit, yrttien ja koristeiden hylly sekä asetukset kuten kieli ja valuutta synkronoidaan. Omat pullokuvat synkronoidaan, jos tallennat ne <em>Pilveen</em>; kun pilvi on käytössä, Historian kuvat seuraavat mukana automaattisesti. <strong>Ei synkronoida</strong> kuvia, jotka on tallennettu <em>Vain tälle puhelimelle</em>, eikä laitekohtaisia tietoja. Jokainen, joka tietää koodisi, voi nähdä baarisi – jaa se vain luotettavien ihmisten kanssa. Pidä myös JSON-varmuuskopio.</p>
 <h3>Uusi iPhone: varmuuskopion löytäminen uudelleen</h3>
 <p>iPhone-sovelluksessa synkronointikoodi tallennetaan lisäksi iCloud-avainnippuun. Jos kirjaudut uudella iPhonella samalla Apple ID:llä ja iCloud-avainnippu on käytössä, sovellus löytää koodin itse ja tarjoutuu lataamaan varmuuskopion (<em>Lataa varmuuskopio</em>). Avainnipun synkronointi voi kestää muutaman minuutin. Jos se ei onnistu, syötä koodi käsin. Verkkoversiolla (Safari, Koti-valikko) ei ole pääsyä avainnippuun; siellä tarvitset koodin itse.</p>
 <h3>Pilviversiot</h3>
@@ -317,9 +365,10 @@
 <h2 id="privacy">14. Tekoäly, tietosuoja ja kustannukset</h2>
 
 <ul>
-<li><strong>Mihin tekoälyä käytetään?</strong> Etiketin skannaus, ginin tietojen haku, hintojen haku, ”Päivitä kaikki ginit”, sopivan tonicin etsintä (🤖 ja ”Määritä tonicit (tekoäly)”), Perfect serven tekoälysuositus ja tekoälyreseptit. Kuva tai ginin nimi lähetetään palvelimemme kautta tekoälypalveluun (Anthropic, USA) arvioitavaksi – ilman nimiä tai tilejä. Sovellus pyytää suostumuksesi ennen ensimmäistä käyttökertaa.</li>
+<li><strong>Mihin tekoälyä käytetään?</strong> Etiketin skannaus, ginin tietojen haku, hintojen haku, ”Päivitä kaikki ginit”, sopivan tonicin etsintä (🤖 ja ”Määritä tonicit (tekoäly)”), Perfect serven tekoälysuositus, tekoälyreseptit ja omien kuvien rajaaminen pullon ympärille. Kuva tai ginin nimi lähetetään palvelimemme kautta tekoälypalveluun (Anthropic, USA) arvioitavaksi – ilman nimiä tai tilejä. Sovellus pyytää suostumuksesi ennen ensimmäistä käyttökertaa.</li>
+<li><strong>Omat kuvat:</strong> <em>Ota / valitse kuva</em> -toiminnossa (gin tai Historia) tekoälylle lähetetään pienennetty kuva, ja se määrittää vain pullon sijainnin; rajaus tehdään laitteellasi. <em>Liitä useita kuvia</em> -toiminnon kuvia ei lähetetä tekoälylle.</li>
 <li><strong>Viivakoodin skannaus</strong> lähettää vain numeron ilmaiseen tuotetietokantaan eikä kuluta tekoälykrediittiä. Myös Perfect serven <strong>sääntöpohjainen vinkki</strong> on ilmainen ja toimii laitteellasi.</li>
-<li><strong>Kustannukset (iPhone-sovellus):</strong> 50 tekoälykutsua asennusta kohden sisältyy ostohintaan; lisää voi ostaa valinnaisena kertaostona (ei tilausta, krediitit eivät vanhene). Kaikki muu sovelluksessa on ilman lisämaksua. Kun krediitit on käytetty, kaikki muu paitsi tekoälytoiminnot toimii edelleen.</li>
+<li><strong>Kustannukset (iPhone-sovellus):</strong> 50 tekoälykutsua asennusta kohden sisältyy ostohintaan; lisää voi ostaa valinnaisena kertaostona 50, 200 tai 500 kutsun paketteina (ei tilausta, krediitit eivät vanhene). Kaikki muu sovelluksessa on ilman lisämaksua. Kun krediitit on käytetty, kaikki muu paitsi tekoälytoiminnot toimii edelleen.</li>
 <li><strong>Tiedot:</strong> Kaikki pysyy laitteellasi, kunhan et ota pilveä käyttöön. Ei mainoksia, ei seurantaa, ei käyttäjätiliä. Lisätietoja <a href="datenschutz.html">tietosuojaselosteessa</a> (saksaksi).</li>
 </ul>
 

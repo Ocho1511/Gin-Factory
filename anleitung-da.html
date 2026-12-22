@@ -19,15 +19,15 @@
 <div class="lang"><select aria-label="Language / Sprache" onchange="try{localStorage.setItem('gf_guide_lang',this.value.slice(9,-5))}catch(e){}location.href=this.value"><option value="anleitung-cs.html">Čeština</option><option value="anleitung-da.html" selected>Dansk</option><option value="anleitung-de.html">Deutsch</option><option value="anleitung-en.html">English</option><option value="anleitung-el.html">Ελληνικά</option><option value="anleitung-es.html">Español</option><option value="anleitung-fr.html">Français</option><option value="anleitung-hr.html">Hrvatski</option><option value="anleitung-it.html">Italiano</option><option value="anleitung-hu.html">Magyar</option><option value="anleitung-nl.html">Nederlands</option><option value="anleitung-no.html">Norsk</option><option value="anleitung-pl.html">Polski</option><option value="anleitung-pt.html">Português</option><option value="anleitung-ro.html">Română</option><option value="anleitung-ru.html">Русский</option><option value="anleitung-sk.html">Slovenčina</option><option value="anleitung-fi.html">Suomi</option><option value="anleitung-sv.html">Svenska</option><option value="anleitung-uk.html">Українська</option><option value="anleitung-ja.html">日本語</option><option value="anleitung-ko.html">한국어</option><option value="anleitung-zh.html">简体中文</option><option value="anleitung-hi.html">हिन्दी</option></select></div>
 
 <h1>Brugervejledning – Gin-Factory</h1>
-<p><small>Opdateret: 15. november 2026 · Appversion 2.0</small></p>
+<p><small>Opdateret: 22. december 2026 · Appversion 1.0</small></p>
 
 <div class="toc">
 
 <strong>Indhold</strong><ol>
 <li><a href="#start">Overblik og de første skridt</a></li>
 <li><a href="#add">Tilføje en gin</a></li>
-<li><a href="#bar">Baren</a></li>
-<li><a href="#drink">Drikke en gin</a><br><small>↳ <a href="#dram">4a. Flasker, drams og smagsnoter</a></small><br><small>↳ <a href="#addflow">4b. Tilføj en flaske: scan, fyldningsgrad, opbevaringsplads</a></small></li>
+<li><a href="#bar">Baren</a><br><small>↳ <a href="#shopcheck">3a. Tjek i butikken</a></small></li>
+<li><a href="#drink">Drikke en gin</a><br><small>↳ <a href="#dram">4a. Flasker, drams og smagsnoter</a></small><br><small>↳ <a href="#addflow">4b. Tilføj en flaske: scan, fyldningsgrad, opbevaringsplads</a></small><br><small>↳ <a href="#tasting">4c. Ginsmagninger</a></small></li>
 <li><a href="#racks">Reoler og opbevaring</a></li>
 <li><a href="#history">Historik</a></li>
 <li><a href="#wish">Ønskeliste</a></li>
@@ -48,7 +48,7 @@
 <p>Nederst (på pc og iPad i liggende format: til venstre) finder du linjen med otte områder:</p>
 <table>
 <tbody><tr><th>Område</th><th>Formål</th></tr>
-<tr><td><strong>Bar</strong></td><td>Alle gin (og tonics), søgning, filtre, sortering, tilføje en gin, drikke</td></tr>
+<tr><td><strong>Bar</strong></td><td>Alle gin (og tonics), søgning, filtre, sortering, tilføje en gin, drikke, tjek i butikken, ginsmagninger</td></tr>
 <tr><td><strong>Statistik</strong></td><td>Nøgletal, fordeling efter stil og dine topgin</td></tr>
 <tr><td><strong>Opskrifter</strong></td><td>13 klassikere, egne opskrifter, AI-opskrifter og din hylde med urter og pynt</td></tr>
 <tr><td><strong>Historik</strong></td><td>De gin, du har drukket</td></tr>
@@ -78,10 +78,10 @@
 <li><strong>Aftapningsår</strong> er det år, flasken blev aftappet. <strong>Botanicals</strong> er urterne og krydderierne i ginnen (f.eks. enebær, koriander, citrusskal). <strong>ABV (% vol.)</strong> er alkoholprocenten i volumenprocent.</li>
 <li><strong>Passende tonic:</strong> den tonic, der passer bedst til ginnen. Skriv den selv, eller tryk på 🤖, så foreslår AI'en en (se <a href="#perfect">afsnit 8</a>).</li>
 <li><strong>Beholdning, Min og Maks:</strong> Hvis du angiver et minimum, advarer appen, når beholdningen kommer under det, og tilbyder at sætte ginnen på ønskelisten (<a href="#bar">afsnit 3</a>).</li>
-<li><strong>Flaskebillede:</strong> en billedadresse fra internettet. <strong>Eget foto:</strong> ”Tag / vælg foto” knytter et foto til ginnen. Det bliver på denne enhed og indgår i JSON-backuppen, men synkroniseres ikke til skyen.</li>
+<li><strong>Flaskebillede:</strong> en billedadresse fra internettet. <strong>Eget foto:</strong> Med <em>📷 Tag / vælg foto</em> knytter du et foto til ginnen. AI'en finder flasken på billedet, og appen beskærer fotoet til den (”Beskærer fotoet til flasken …”). Til det sendes et formindsket foto til AI-tjenesten (<a href="#privacy">afsnit 14</a>); i iPhone-appen er det et AI-kald, der trækkes fra din kredit. Findes der ingen flaske, eller er AI ikke tilgængelig, gemmes fotoet uden beskæring. Når skyen er slået til, vælger du under <em>Gem foto</em> mellem <em>☁️ I skyen (på alle enheder)</em> og <em>📱 Kun på denne telefon</em>. Med <em>Fjern foto</em> fjerner du det igen.</li>
 </ul>
 <h3>b) Scan etiket (AI)</h3>
-<p>Tryk på <em>Scan etiket (AI)</em> og fotografér flaskens etiket. AI'en læser navn, aftapningsår, stil, region, land, destilleri, botanicals og alkoholprocent. Kontrollér værdierne og gem. Før første brug beder appen om dit samtykke (<a href="#privacy">afsnit 14</a>).</p>
+<p>Tryk på <em>Scan etiket (AI)</em> og fotografér flaskens etiket. AI'en læser navn, aftapningsår, stil, region, land, destilleri, botanicals og alkoholprocent. Kontrollér værdierne og gem. Før første brug beder appen om dit samtykke (<a href="#privacy">afsnit 14</a>). Etiketfotoet gemmes også som ginens eget foto, beskåret til flasken, hvis hele flasken kan ses (uden ekstra AI-kald). Viser etiketten tydeligvis ikke en gin, men for eksempel en whisky eller en vin, spørger appen: ”Tilføj alligevel?”</p>
 <h3>c) Scan stregkode</h3>
 <p>Tryk på <em>Scan stregkode</em> og hold flaskens stregkode inde i rammen. Appen slår nummeret op i en gratis produktdatabase (koster ikke noget, ingen AI-kredit) og udfylder, hvis den finder det, navn og producent.</p>
 <ul>
@@ -109,16 +109,29 @@
 <h3>Beholdning, Min/Maks og indkøbslisten</h3>
 <p>Hvis du angiver et minimum (og eventuelt et maksimum) for en gin, viser kortet ”Beholdning · Min · Maks” og advarer med ⚠, når du er under. Knappen <em>Genbestil</em> åbner <strong>indkøbslisten</strong>: den viser alle gin under deres minimum (målet er maksimum, ellers minimum). Du kan dele eller kopiere listen eller sætte gin på ønskelisten.</p>
 
+<h2 id="shopcheck">3a. Tjek i butikken</h2>
+
+<p>Står du i en butik og er i tvivl, om du allerede har denne gin? Tryk på <em>🛒 Tjek i butikken</em> i filterlinjen i baren, og scan flaskens stregkode. Det koster ingen AI-kredit.</p>
+<ul>
+<li>Appen viser, om ginnen er <strong>I din samling</strong> (med antal flasker og plads), om den er <strong>Drukket før</strong> (med bedømmelse og dato), og om den står <strong>På din ønskeliste</strong>. Et ♥ viser, at den passer til din smag. Et tryk på en gin fra samlingen åbner den i baren.</li>
+<li>Først tjekkes det, der er gemt på denne enhed. Er nummeret ukendt der, slår appen navnet op i den gratis produktdatabase og sammenligner efter navn. Uden forbindelse tjekkes kun enheden.</li>
+<li>Med <em>Til ønskelisten</em> noterer du ginnen, med <em>Køb &amp; læg ind</em> opretter du den; de kendte oplysninger og stregkoden er så allerede udfyldt.</li>
+<li><strong>Knytte en ukendt stregkode:</strong> tryk på <em>Knyt til et eksisterende produkt</em>, og vælg den rigtige post fra samlingen, ønskelisten eller historikken (med søgning). Stregkoden gemmes dér, og ved næste scanning genkender appen flasken med det samme. Har posten allerede en anden stregkode, spørger appen, om den skal erstattes.</li>
+</ul>
+
 <!-- ───────────────── 4 ───────────────── -->
 <h2 id="drink">4. Drikke en gin</h2>
 
 <p>Tryk på <em>Drik</em> på ginkortet. Dialogen <em>Drik gin</em> åbnes:</p>
 <ul>
-<li><strong>Fra hvilken plads blev den taget?</strong> – vælg den reolplads, flasken kom fra, eller ”Flaske uden plads”. Pladsen bliver ledig.</li>
+<li><strong>Mængde (cl)</strong> – portionen, der skænkes: 2, 4, 6, 10 eller din egen værdi (<a href="#dram">4a</a>).</li>
+<li><strong>Fra hvilken plads blev den taget?</strong> – vises kun, hvis flasken bliver tom: vælg den reolplads, den kom fra, eller ”Flaske uden plads”. Pladsen bliver ledig.</li>
 <li><strong>Med hvem drak du?</strong> – navne på dine gæster (valgfrit).</li>
-<li><strong>Anledning</strong> – Forår, Sommer, Efterår, Vinter, Fødselsdag, Fest eller ”Bare fordi” (flere kan vælges).</li>
+<li><strong>Smagsnote (valgfrit)</strong> – duft, smag, indtryk, hvis du vil med <em>📷 Tag / vælg foto</em>.</li>
+<li><strong>Bedømmelse (påkrævet)</strong> – 1 til 5 stjerner. En tidligere bedømmelse af ginnen er forvalgt; den nye gælder derefter også for ginnen.</li>
+<li><strong>Anledning</strong> – Forår, Sommer, Efterår, Vinter, Fødselsdag, Fest, ”Bare fordi” eller ”Ginsmagning” (flere kan vælges).</li>
 </ul>
-<p><em>Drik</em> fjerner én flaske og opretter en post i <a href="#history">Historik</a>. Konfetti og lyd fejrer det (kan slås fra i Opsætning). Hvis det er den <strong>sidste flaske</strong>, fortæller appen det: ginnen forsvinder så fra baren (men bliver i Historik).</p>
+<p>Med <em>🥂 Drik</em> skænkes portionen, og der oprettes en post i <a href="#history">Historik</a>. En flaske tages først ud af beholdningen, når den er tom. Konfetti og lyd fejrer det (kan slås fra i Opsætning). Hvis den <strong>sidste flaske</strong> dermed bliver tom, fortæller appen det: ginnen forsvinder så fra baren (men bliver i Historik).</p>
 
 <h2 id="dram">4a. Flasker, drams og smagsnoter</h2>
 
@@ -150,25 +163,43 @@
 <li><strong>Fyldningsgrad (påkrævet):</strong> Feltet står på 1 (fuld). Skriv 0,5 for halvfuld eller 0,25 for en fjerdedel; procenter som 50 virker også. Tryk på <em>Enter</em> eller <em>OK ›</em> for at fortsætte.</li>
 <li><strong>Opbevaringsplads (påkrævet):</strong> Reol, niveau og plads er forudfyldt med den plads, du brugte sidst. Du kan ændre dem. Der kan være et vilkårligt antal flasker på én plads. Findes der endnu ingen reol, spørger appen, om du vil oprette en under <em>Opsætning</em> (din nuværende indtastning går tabt).</li>
 <li><strong>Fra felt til felt:</strong> Efter fyldningsgraden hopper markøren til reolen, derefter til niveauet, så til pladsen og til sidst til knappen <em>Gem</em>. Der gemmes først, når du trykker på den.</li>
-<li><strong>Egne fotos:</strong> Med <em>Tag / vælg foto</em> gemmer du dit eget billede af flasken. Vælg <em>📱 Kun på denne telefon</em> eller <em>☁️ I skyen (på alle enheder)</em>. Et sky-foto vises på alle enheder med samme synkroniseringskode.</li>
+<li><strong>Egne fotos:</strong> Med <em>Tag / vælg foto</em> gemmer du dit eget billede af flasken; AI'en beskærer det til flasken (<a href="#add">afsnit 2</a>). Vælg <em>📱 Kun på denne telefon</em> eller <em>☁️ I skyen (på alle enheder)</em>. Et sky-foto vises på alle enheder med samme synkroniseringskode.</li>
 </ul>
+
+<h2 id="tasting">4c. Ginsmagninger</h2>
+
+<p>Til en aften sammen: tryk på <em>🍸 Ginsmagninger</em> i filterlinjen i baren og derefter på <em>Ny ginsmagning</em>. Smagningerne gemmes med gæster og bedømmelser.</p>
+<h3>Planlægning</h3>
+<ul>
+<li><strong>Titel, Dato, Sted, Tema / anledning, Note</strong> – alt er valgfrit.</li>
+<li><strong>Gæster:</strong> du selv står allerede på listen. Tilføj flere navne med <em>Tilføj</em>.</li>
+<li><strong>Gin i smagningsrækkefølge:</strong> <em>+ Gin fra baren</em> eller <em>+ Gin manuelt</em>. Med − og + indstiller du <strong>cl pr. gæst</strong>, med ▲ og ▼ rækkefølgen, og med ✕ fjerner du en gin.</li>
+<li><em>Smageark (PDF)</em> laver et ark til udskrift med felter til bedømmelse og noter.</li>
+</ul>
+<h3>Bedømmelse og resultat</h3>
+<ul>
+<li><em>Indtast bedømmelser:</em> tryk på en gæst, giv stjerner, og skriv eventuelt en note. Et nyt tryk på det samme tal fjerner bedømmelsen.</li>
+<li><em>Se resultat</em> sorterer ginsorterne efter gennemsnit og viser <strong>Aftenens yndlingsgin</strong> og noterne. <em>Resultat (PDF)</em> gemmer eller deler det.</li>
+</ul>
+<h3>Afslutte smagningen</h3>
+<p>Med <em>Afslut smagning</em> vælger du, hvilke gin der skal bogføres, og trykker på <em>Afslut</em>. For hver gin trækkes <strong>cl pr. gæst × antal gæster</strong> fra dine flasker (åbnede først; en tømt flaske forlader beholdningen) og føres ind i Historik – med anledningen ”Ginsmagning”, gæsterne, smagningens dato og den afrundede gennemsnitsbedømmelse. Gin, der ikke er i baren, føres kun i protokollen. <em>Slet smagning</em> bevarer allerede oprettede historikposter.</p>
 
 <!-- ───────────────── 5 ───────────────── -->
 <h2 id="racks">5. Reoler og opbevaring</h2>
 
 <h3>Definere og redigere reoler</h3>
-<p><strong>Opsætning → Reoler</strong> (tryk på overskriften for at åbne): angiv navn, niveauer, pladser pr. niveau og flasker pr. plads, og tryk derefter på ＋. ”Flasker/plads” er 1 for en flaskereol og større for gulv eller kasse. I listen har hver reol:</p>
+<p><strong>Opsætning → Reoler</strong> (tryk på overskriften for at åbne): angiv navn, niveauer, pladser pr. niveau, og tryk derefter på ＋. Der kan være et vilkårligt antal flasker på én plads (også på gulv eller i kasse). I listen har hver reol:</p>
 <ul>
 <li><strong>håndtaget ⠿</strong> til at ændre rækkefølgen og knappen <em>Sortér A–Å</em> under listen,</li>
 <li>▦ til <strong>QR-etiketter</strong>, ✏️ til at redigere, 🧹 til at tømme og 🗑 til at slette.</li>
 </ul>
-<p>Med <strong>rediger</strong> (✏️) kan du omdøbe reolen, ændre pladserne pr. niveau, tilføje niveauer øverst eller nederst, fjerne niveauer og give hvert niveau sit eget navn og antal flasker. Flasker, der på den måde mister deres plads, tæller bagefter som ”ikke placeret”; selve ginnen bliver i baren. Appen spørger, før sådanne ændringer udføres.</p>
+<p>Med <strong>rediger</strong> (✏️) kan du omdøbe reolen, ændre pladserne pr. niveau, tilføje niveauer øverst eller nederst, fjerne niveauer og give hvert niveau sit eget navn. Flasker, der på den måde mister deres plads, tæller bagefter som ”ikke placeret”; selve ginnen bliver i baren. Appen spørger, før sådanne ændringer udføres.</p>
 <h3>Området Reoler</h3>
 <p>Øverst vælger du en reol med <strong>felterne</strong> (navn og ”optaget / pladser”). Rækkefølgen kan også ændres her: på pc trækker du et felt, på touchskærme holder du et felt nede i ca. et halvt sekund og trækker derefter. Nedenunder er <strong>opbevaringsplanen</strong> (”Barplan”): hvert niveau med sine pladser. Optagne pladser viser en flaske i farven for ginens stil.</p>
 <h3>Opbevare</h3>
 <ol>
 <li>Tryk på en gin under ”Ikke placeret” – eller tryk på et ”ikke placeret”-tip i baren.</li>
-<li>Tryk på en <strong>ledig plads</strong>. For gulve og kasser placerer appen så mange flasker, som der er plads til.</li>
+<li>Tryk på en <strong>plads</strong>. Appen lægger alle flasker af denne gin, der endnu ikke er placeret, dér.</li>
 </ol>
 <p><strong>Scan og læg gin på plads</strong> fotograferer etiketten, finder ginnen og fører dig gennem placeringen.</p>
 <h3>Optagne pladser, flytte, fjerne</h3>
@@ -179,7 +210,7 @@
 <!-- ───────────────── 6 ───────────────── -->
 <h2 id="history">6. Historik</h2>
 
-<p>Historikken viser alle gin, du har drukket, med dato, gin, værdi, gæster og anledning. Du kan filtrere efter ginstil og anledning og redigere en post (gæster, anledning). Historikken ligger også til grund for antallet af drinks (🥂) i listen over topgin i Statistik.</p>
+<p>Historikken viser alle gin, du har drukket, med dato, mængde, plads, gæster, anledning, <strong>stjerner, smagsnote og foto</strong> (tryk på fotoet for at forstørre det). Du kan filtrere efter ginstil og anledning. Et tryk på en post åbner <em>Rediger post</em>: gæster, note, foto, bedømmelse og anledning kan ændres. Øverst vises værdien af de gin, du har drukket. Historikken ligger også til grund for antallet af drinks (🥂) i listen over topgin i Statistik.</p>
 
 <!-- ───────────────── 7 ───────────────── -->
 <h2 id="wish">7. Ønskeliste</h2>
@@ -249,6 +280,7 @@
 <li><strong>Nøgletal:</strong> flasker, gin, samlet værdi, gns. bedømmelse.</li>
 <li><strong>Efter type:</strong> søjler pr. ginstil; et tryk på en søjle filtrerer baren.</li>
 <li><strong>Top gin</strong> (efter bedømmelse eller antal drinks, ★ Bedømmelse / 🥂 Antal) – de ti bedste eller alle med de stjerner, du vælger. Et tryk åbner ginnen.</li>
+<li><strong>Mængde og priser:</strong> mængde i cl, åbnede flasker, skænket mængde og antal serveringer, markedsværdi sammenlignet med købsprisen og gennemsnitspris pr. cl.</li>
 <li><!--taste--><strong>Min smag:</strong> Så snart du har bedømt mindst 10 gin, viser appen dine yndlingsbotanicals og yndlingsregioner, den foretrukne stil, den typiske pris ved 4–5 ★ og det, du kan lide mindre (kræver mindst 3 bedømmelser hver). Et tryk søger i baren. Profilen beregnes ud fra dine bedømmelser; der gemmes ikke noget ekstra til den.</li>
 </ul>
 <p>Afsnit uden data skjules.</p>
@@ -262,13 +294,25 @@
 <tr><td>Eksportér Excel</td><td>Som .xlsx-fil</td></tr>
 <tr><td>Eksportér PDF</td><td>Printbart overblik</td></tr>
 <tr id="kellerbuch"><td>Kælderbog (PDF)</td><td>Flot opsat bog over din samling: oversigtsside, poster grupperet efter land, side- og totalsummer samt fyldningsgrad – kan også bruges som inventarliste til forsikringen (værdierne stammer fra dine egne priser)</td></tr>
-<tr><td><strong>JSON-backup</strong></td><td><strong>Komplet databackup</strong> (gin, tonics, ønskeliste, historik, reoler, visningsnavn, opskrifter, egne fotos)</td></tr>
+<tr><td><strong>JSON-backup</strong></td><td><strong>Komplet databackup</strong> (gin, tonics, ønskeliste, historik, ginsmagninger, reoler, egne opskrifter, favoritter, urtehylden, visningsnavn, egne fotos)</td></tr>
 <tr><td>Til udklipsholder</td><td>Kopiér en tekstliste</td></tr>
 <tr><td>Importér JSON / CSV / Excel</td><td>Gendan en backup eller indlæs en tabel</td></tr>
 </tbody></table>
 <p>Kolonnerne i CSV og Excel er: <strong>Navn, Aftapning, Stil, Region, Land, Botanicals, Reol, Niveau, Plads, Flasker, Bedømmelse, Pris, Alkohol %, Note</strong>.</p>
 <div class="tip"><strong>Tag jævnligt en JSON-backup.</strong> JSON-importen erstatter baren med backuppen (appen spørger først). På en ny enhed gendanner det alt. Alternativt kan du bruge skysynkronisering (<a href="#sync">afsnit 13</a>).</div>
 <p>Nederst på siden finder du det sammenfoldelige område <strong>Kontakt</strong>: Her står udviklerens navn og ”Last Build: dato” (hvornår appen sidst blev bygget).</p>
+
+<h3>Automatisk backup</h3>
+<p>Under <strong>Opsætning → Databackup</strong> kan iPhone-appen selv tage JSON-backups:</p>
+<ul>
+<li><strong>Automatisk backup (JSON):</strong> Fra, Dagligt, Ugentligt eller Månedligt. Den kører, når du åbner appen eller vender tilbage til den, så snart en backup skal tages.</li>
+<li><strong>Backups der gemmes:</strong> 3, 7, 14 eller 30; ældre slettes. Der er én fil pr. dag.</li>
+<li><strong>Medtag fotos (større filer)</strong>.</li>
+<li><em>Tag backup nu</em> tager en backup med det samme; <em>Del seneste backup / gem i iCloud</em> sender den nyeste fil videre.</li>
+<li>Filerne ligger i appen Filer under ”På min iPhone” › Gin-Factory › Sicherungen.</li>
+<li><strong>Gendan fra backup:</strong> tryk på en fil på listen. Appen spørger, før eksisterende data erstattes.</li>
+</ul>
+<p>Webversionen har ingen automatisk backup; der kan du når som helst gemme eller dele en backup med <em>Tag backup nu</em>.</p>
 
 <!-- ───────────────── 12 ───────────────── -->
 <h2 id="setup">12. Opsætning (indstillinger)</h2>
@@ -280,12 +324,15 @@
 <li><strong>Sprog:</strong> appen findes på 24 sprog.</li>
 <li><strong>Konfetti &amp; lyd, når du drikker:</strong> begge dele, kun konfetti eller fra.</li>
 <li><strong>Skrifttype:</strong> ti skrifttyper at vælge imellem.</li>
+<li><strong>Scan med det samme ved tilføjelse:</strong> <em>Til – kameraet starter med +</em> eller <em>Fra – udfyld formularen i hånden</em>.</li>
+<li><strong>🖼️ Tildel flere fotos:</strong> vælg flere billeder fra dit bibliotek eller Filer, og tildel dem til dine flasker et ad gangen (<em>Tildel</em> eller <em>Spring over</em>). Passer filnavnet til en gin, er den forvalgt; 📷 markerer gin, der allerede har et foto (det erstattes). Disse fotos beskæres ikke og sendes ikke til AI'en.</li>
 </ul>
 <h3>Lagringssted</h3>
 <p><em>Kun denne enhed</em> eller <em>Sky</em> (synk-kode, <a href="#sync">afsnit 13</a>).</p>
 <!--cloud--><p>Når <em>Sky</em> er valgt, finder du her også <em>Skyversioner</em>, som henter tidligere versioner fra de seneste 30 dage tilbage (<a href="#sync">afsnit 13</a>).</p>
 <h3>AI-kreditter (kun iPhone-appen)</h3>
 <p>Viser de resterende AI-scanninger, enheds-ID'et og – når det er nødvendigt – <em>Tilføj kreditter</em> eller en oplåsningskode. Se <a href="#privacy">afsnit 14</a>.</p>
+<p><em>Tilføj kreditter</em> tilbyder pakker med 50, 200 eller 500 AI-scanninger som engangskøb i iPhone-appen; prisen vises i Apples købsdialog. Kan kreditterne ikke lægges til med det samme (f.eks. uden forbindelse), henter appen det ind ved næste start, eller når du vender tilbage til den.</p>
 <h3>Gindatabase</h3>
 <ul>
 <li><strong>Opdater al gin (AI):</strong> udfylder manglende region, land, botanicals, alkoholprocent og pris for alle gin (i webversionen også flaskebilleder). Eksisterende værdier bliver. <em>Tip: eksportér først en JSON-backup.</em></li>
@@ -295,6 +342,7 @@
 <p>Se <a href="#racks">afsnit 5</a>. Overskriften viser antallet af reoler.</p>
 <h3>Privatliv, support, vejledning, version</h3>
 <p>Linkene fører til privatlivspolitikken og til supportsiden. Knappen <strong>Brugervejledning</strong> åbner denne vejledning. Nederst finder du appens <strong>version</strong> – oplys den, når du kontakter os.</p>
+<p>I appen fra App Store findes desuden <em>⭐ Bedøm appen</em>. Af og til, efter en god bedømmelse når du drikker, spørger appen også selv med Apples bedømmelsesvindue.</p>
 
 <!-- ───────────────── 13 ───────────────── -->
 <h2 id="sync">13. Synkronisere to enheder</h2>
@@ -303,9 +351,9 @@
 <ol>
 <li><strong>Første enhed:</strong> Opsætning → Lagringssted → <em>Sky</em> → <em>Opret ny synk-kode</em>. Koden vises på skærmen; med <em>Gem koden via e-mail</em> sender du den til dig selv.</li>
 <li><strong>Anden enhed:</strong> Opsætning → Lagringssted → <em>Sky</em> → indtast koden (små bogstaver, ingen mellemrum) → Forbind. Hvis enheden allerede indeholder gin, spørger appen, om de skal flettes med skydataene.</li>
-<li>Derefter synkroniserer begge enheder automatisk (f.eks. når appen åbnes); <em>Synkronisér nu</em> udløser det i hånden. Reglen er: <strong>den seneste ændring vinder</strong>.</li>
+<li>Derefter synkroniserer begge enheder automatisk (f.eks. når appen åbnes); <em>Synkronisér nu</em> udløser det i hånden. Reglen er: <strong>den seneste ændring vinder</strong> – for hver post for sig (gin, ønske, historikpost, ginsmagning, opskrift). Det, du har slettet, forbliver slettet.</li>
 </ol>
-<p>Gin, tonics, ønskeliste, historik, reoler, egne opskrifter, favoritter, hylden med urter og pynt og indstillinger som sprog og valuta synkroniseres. <strong>Synkroniseres ikke</strong> gør egne fotos og enhedsspecifikke data. Enhver, der kender din kode, kan se din bar – del den kun med personer, du stoler på. Gem også en JSON-backup.</p>
+<p>Gin, tonics, ønskeliste, historik, ginsmagninger, reoler, egne opskrifter, favoritter, hylden med urter og pynt og indstillinger som sprog og valuta synkroniseres. Egne flaskefotos synkroniseres, hvis du gemmer dem <em>I skyen</em>; når skyen er slået til, følger fotos i Historik automatisk med. <strong>Synkroniseres ikke</strong> gør fotos gemt <em>Kun på denne telefon</em> og enhedsspecifikke data. Enhver, der kender din kode, kan se din bar – del den kun med personer, du stoler på. Gem også en JSON-backup.</p>
 <h3>Ny iPhone: find din backup igen</h3>
 <p>I iPhone-appen gemmes synk-koden desuden i iCloud-nøglering. Hvis du logger ind på en ny iPhone med samme Apple-id, og iCloud-nøglering er slået til, finder appen selv koden og tilbyder at hente backuppen (<em>Hent backup</em>). Det kan tage et par minutter, før nøgleringen er synkroniseret. Virker det ikke, indtaster du koden manuelt. Webversionen (Safari, hjemmeskærm) har ingen adgang til nøgleringen; dér skal du selv have koden.</p>
 <h3>Skyversioner</h3>
@@ -317,9 +365,10 @@
 <h2 id="privacy">14. AI, privatliv og omkostninger</h2>
 
 <ul>
-<li><strong>Hvad bruges AI til?</strong> Scan etiket, slå gin op, søg priser, ”Opdater al gin”, passende tonic (🤖 og ”Tildel tonic (AI)”), AI-anbefalingen i Perfect serve og AI-opskrifter. Fotoet eller ginnens navn sendes via vores server til en AI-tjeneste (Anthropic, USA) til vurdering – uden navne eller konti. Appen beder om dit samtykke før første brug.</li>
+<li><strong>Hvad bruges AI til?</strong> Scan etiket, slå gin op, søg priser, ”Opdater al gin”, passende tonic (🤖 og ”Tildel tonic (AI)”), AI-anbefalingen i Perfect serve, AI-opskrifter og beskæring af egne fotos til flasken. Fotoet eller ginnens navn sendes via vores server til en AI-tjeneste (Anthropic, USA) til vurdering – uden navne eller konti. Appen beder om dit samtykke før første brug.</li>
+<li><strong>Egne fotos:</strong> med <em>Tag / vælg foto</em> (gin eller Historik) sendes et formindsket foto til AI'en, som kun finder ud af, hvor flasken er; beskæringen sker på din enhed. Fotos fra <em>Tildel flere fotos</em> sendes ikke til AI'en.</li>
 <li><strong>Stregkodescanning</strong> sender kun nummeret til en gratis produktdatabase og koster ingen AI-kredit. Det <strong>regelbaserede tip</strong> i Perfect serve er også gratis og kører på din enhed.</li>
-<li><strong>Omkostninger (iPhone-appen):</strong> 50 AI-kald pr. installation er inkluderet i købsprisen; flere kan købes som et valgfrit engangskøb (intet abonnement, kreditterne udløber ikke). Alt andet i appen koster ikke ekstra. Når kreditterne er brugt op, virker alt undtagen AI-funktionerne stadig.</li>
+<li><strong>Omkostninger (iPhone-appen):</strong> 50 AI-kald pr. installation er inkluderet i købsprisen; flere kan købes som et valgfrit engangskøb i pakker på 50, 200 eller 500 (intet abonnement, kreditterne udløber ikke). Alt andet i appen koster ikke ekstra. Når kreditterne er brugt op, virker alt undtagen AI-funktionerne stadig.</li>
 <li><strong>Data:</strong> Alt bliver på din enhed, så længe du ikke aktiverer skyen. Ingen reklamer, ingen sporing, ingen brugerkonto. Detaljer i <a href="datenschutz.html">privatlivspolitikken</a> (på tysk).</li>
 </ul>
 
