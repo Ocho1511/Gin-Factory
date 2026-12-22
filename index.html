@@ -647,6 +647,7 @@ a.wine-type-grape { cursor: pointer; padding: 4px; margin: -4px; }
 .rack-tile-sel.drop-target { border-color: var(--gold); box-shadow: inset 0 0 0 2px var(--gold); }
 .rack-scanbar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
 .rack-scanbar .rack-tile { margin-bottom: 0; width: auto; min-height: 68px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 600; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+:lang(ja) .rack-scanbar .rack-tile { font-size: 10px; word-break: keep-all; padding-left: 2px; padding-right: 2px; }
 .rack-tile .rtile-ico { font-size: 20px; line-height: 1; }
 #photo-overlay { display: none; position: fixed; inset: 0; z-index: 420; background: rgba(0,0,0,.92); align-items: center; justify-content: center; }
 #photo-overlay.show { display: flex; }
@@ -716,7 +717,8 @@ a.wine-type-grape { cursor: pointer; padding: 4px; margin: -4px; }
 .rack-photo { max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 12px; display: block; margin: 0 auto; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35)); }
 .rack-action-name { font-size: 13px; font-weight: 700; color: var(--text); min-width: 0; }
 .rack-action-name span { display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
-.rack-action-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.rack-action-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.rack-action-btns > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .rack-slot.droppable { outline: 2px dashed var(--gold); outline-offset: 2px; border-radius: 6px; cursor: pointer; }
 .rack-slot.droppable .rack-empty { background: rgba(196,162,74,0.15); }
 .rack-add-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -764,9 +766,19 @@ a.wine-type-grape { cursor: pointer; padding: 4px; margin: -4px; }
 .rack-setup-del { flex-shrink: 0; width: 30px; height: 30px; border-radius: 8px; border: none; background: var(--red-alert); color: #fff; font-size: 13px; cursor: pointer; }
 .input-with-scan { display: flex; gap: 8px; }
 .input-with-scan input { flex: 1; min-width: 0; }
-.sort-row { padding: 0 16px 12px; }
+.sort-row { padding: 0 16px 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.sort-extra { display: flex; gap: 8px; flex-shrink: 0; }
+.sort-extra .filter-chip { border-radius: 10px; }
+#filter-scroll { display: block; }
+.chip-title { font-size: 11px; font-weight: 700; color: var(--text-muted); margin: 12px 2px 6px; display: flex; align-items: center; gap: 8px; }
+.chip-title .filter-chip { padding: 2px 9px; font-size: 12px; }
+.chip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.chip-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.chip-grid .filter-chip { border-radius: 10px; padding: 8px 2px; min-width: 0; line-height: 1.2; overflow-wrap: anywhere; }
+.chip-grid .filter-chip.action { border-color: var(--gold); }
 .sort-select {
-  width: 100%;
+  flex: 1 1 200px;   /* reicht der Platz nicht (Liste + Nachbestellen), rutschen die Knöpfe darunter */
+  min-width: 0;
   padding: 7px 12px;
   border-radius: 10px;
   border: 1px solid var(--border);
@@ -1152,8 +1164,9 @@ input[type="file"] { display: none; }
       <option value="country" data-i18n="sort_country">↕ Land</option>
       <option value="abv" data-i18n="sort_abv">↕ ABV</option>
       <option value="score" data-i18n="sort_score">↕ Punkte</option>
-      
+
     </select>
+    <div class="sort-extra" id="sort-extra"></div>
   </div>
   <div class="wine-list" id="wine-list"></div>
 </div>
@@ -2417,7 +2430,8 @@ function persistAll() {
 // Cloud-Stand übernehmen (ersetzt die lokalen Daten); alles wird vorher bereinigt
 function applyData(d) {
   if (!d || typeof d !== 'object') return;
-  wines = cleanWines(d.wines); wishes = cleanWishes(d.wishes); drunkWines = cleanDrunk(d.drunkWines);
+  const oldW = wines, oldD = drunkWines;
+  wines = keepLocalPhotos(oldW, cleanWines(d.wines)); wishes = cleanWishes(d.wishes); drunkWines = keepLocalPhotos(oldD, cleanDrunk(d.drunkWines));
   if (Array.isArray(d.tastings)) tastings = cleanTastings(d.tastings);   // ältere Geräte schicken keine Proben mit: dann bleiben die lokalen erhalten
   settings.cellars = cleanCellars(d.cellars);
   settings.racks = cleanRacks(d.racks);
@@ -2434,11 +2448,21 @@ function mergeById(local, remote) {
   const other = new Map(remote.map(x => [x.id, x])), seen = new Set(local.map(x => x.id));
   return local.map(x => { const o = other.get(x.id); return o && (o.mod || 0) > (x.mod || 0) ? o : x; }).concat(remote.filter(x => !seen.has(x.id)));
 }
+// Ein Foto, das nur auf diesem Gerät liegt, nicht verlieren, wenn die Fassung eines anderen Geräts übernommen wird
+// (das andere Gerät kennt die Datei nicht; ohne Verweis würde photoGC sie löschen)
+function keepLocalPhotos(local, next) {
+  const old = new Map(local.map(x => [x.id, x]));
+  next.forEach(x => {
+    const o = old.get(x.id);
+    if (o && o !== x && o.photo && !o.photoCloud && photoCache.has(o.photo) && !x.photoCloud && !(x.photo && photoCache.has(x.photo))) { x.photo = o.photo; x.photoCloud = false; }
+  });
+  return next;
+}
 function mergeData(d) {
   if (!d || typeof d !== 'object') return;
-  wines = mergeById(wines, cleanWines(d.wines));
+  wines = keepLocalPhotos(wines, mergeById(wines, cleanWines(d.wines)));
   wishes = mergeById(wishes, cleanWishes(d.wishes));
-  drunkWines = mergeById(drunkWines, cleanDrunk(d.drunkWines));
+  drunkWines = keepLocalPhotos(drunkWines, mergeById(drunkWines, cleanDrunk(d.drunkWines)));
   if (Array.isArray(d.tastings)) tastings = mergeById(tastings, cleanTastings(d.tastings));
   // Regale: gleiche id -> die zuletzt geänderte Fassung; ein fremdes Regal mit schon vergebenem Namen wird nicht doppelt angelegt
   const haveN = new Set(settings.racks.map(r => r.name)), haveI = new Set(settings.racks.map(r => r.id));
@@ -2542,7 +2566,9 @@ async function photoSyncCycle(allowDelete) {
       if (r && r.found && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(r.data) && r.data.length < 4000000) { await photoPut(id, r.data); got = true; }
     }
   }
-  if (allowDelete && wines.length) {
+  // Nur löschen, wenn dieser Stand wirklich mit der Cloud abgeglichen ist: nach "Abbrechen" bei der Schrumpf-Abfrage
+  // (z. B. alte Sicherung importiert) gehören die übrigen Fotos noch zum Cloud-Stand.
+  if (allowDelete && wines.length && syncBase === dataStamp) {
     const used = new Set(want.map(w => w.photo)), now = Date.now(), next = {};
     let seen = {};
     try { seen = JSON.parse(localStorage.getItem(PHOTO_ORPHAN_KEY) || '{}') || {}; } catch (e) {}
@@ -2659,7 +2685,7 @@ async function connectWithCode(typed) {
       // Kein Eintrag zu diesem Code: NICHT verbinden und nichts hochladen (sonst entsteht ein leerer Cloud-Eintrag)
       restore(); showToast(t('sync_code_notfound'));
     } else {
-      const hasLocal = wines.length || wishes.length || drunkWines.length;
+      const hasLocal = wines.length || wishes.length || drunkWines.length || tastings.length || (settings.recipes || []).length || settings.racks.length;
       if (hasLocal && !confirm(t('sync_merge_confirm', { n: wines.length }))) {
         restore();                                    // Abbruch: nichts ändern
       } else {
@@ -3266,10 +3292,13 @@ async function handlePhotoPick(e) {
   if (!file) return;
   { const cur = document.getElementById('f-photo').value; if (cur && photoCache.has(cur) && !confirm(t('photo_replace_ask'))) return; }
   photoBusy('add-modal', true);
+  const tok = formToken;   // wurde das Formular inzwischen geschlossen oder ein anderer Eintrag geöffnet, verfällt das Foto
   try {
     const pr = await photoPrepare(file, 'f-photo-box');
+    if (tok !== formToken) { updateFormPhoto(); photoBusy('add-modal', false); return; }
     const id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     await photoPut(id, pr.url);
+    if (tok !== formToken) { photoDel(id); updateFormPhoto(); photoBusy('add-modal', false); return; }
     if (formPhotoPending) photoDel(formPhotoPending);   // ein früher gewähltes, nicht gespeichertes Foto verwerfen
     formPhotoPending = id;
     document.getElementById('f-photo').value = id;
@@ -4357,7 +4386,10 @@ async function enrichAllWines() {
   await nextFrame();
   try {
     for (let i = 0; i < targets.length; i++) {
-      const w = targets[i];
+      // Ein Cloud-Abgleich kann die Liste inzwischen ersetzt haben: immer am aktuellen Eintrag arbeiten
+      let w = wines.find(x => x.id === targets[i].id);
+      if (!w) continue;
+      const fresh = () => { w = wines.find(x => x.id === w.id) || w; };
       showEnrichProgress(i, targets.length, w.name);
       await nextFrame();
       try {
@@ -4369,13 +4401,14 @@ async function enrichAllWines() {
         if ((needsFields || needsImageFallback) && !(isNativeApp() && aiOutOfCredits)) {
           await workerPace();
           const info = await lookupWineData(w.name, w.year);
+          fresh();
           if (info) {
             if (!w.region && info.region) { w.region = info.region; changed = true; }
             if (!w.country && info.land) { w.country = info.land; changed = true; }
             if (!w.grape && info.grape) { w.grape = info.grape; changed = true; }
             if (!w.price && info.price != null) { w.price = parseFloat(info.price)||null; changed = true; }
             // KI-Direktbild / og:image, falls noch kein Bild da ist
-            if (!w.image && !autoImagesOff()) { const alt = await resolveWineImage(info); if (alt) { w.image = alt; changed = true; } }
+            if (!w.image && !autoImagesOff()) { const alt = await resolveWineImage(info); fresh(); if (alt) { w.image = alt; changed = true; } }
           }
         }
         if (changed) { updated++; save(); }
@@ -23924,16 +23957,24 @@ function renderKeller() {
   document.getElementById('keller-subtitle').textContent = `${wines.length} ${wines.length===1?t('keller_sub_one'):t('keller_sub_many')}`;
 
   // filter chips
-  document.getElementById('filter-scroll').innerHTML = TYPES.map(ty => `
-    <button class="filter-chip ${activeFilter===ty?'active':''}" onclick="setFilter('${ty}')">${TYPE_LABELS[ty]}</button>
-  `).join('') + `
-    ${stateChipsHtml()}
-    <button class="filter-chip ${viewMode==='list'?'active':''}" onclick="toggleViewMode()">${t('list_chip')}</button>
-    <button class="filter-chip ${legendOpen?'active':''}" onclick="toggleLegend()" title="${esc(t('legend_title'))}" aria-label="${esc(t('legend_title'))}">ⓘ</button>
-    ${shoppingChipHtml()}
-    <button class="filter-chip" onclick="scStart()">🛒 ${t('sc_btn')}</button>
-    <button class="filter-chip" onclick="openTastings()">${t('tast_btn')}</button>
+  // In Gruppen: Aktionen, Sorte (mit Farblegende), Filter; Listenansicht und Einkaufsliste stehen neben der Sortierung
+  document.getElementById('filter-scroll').innerHTML = `
+    <div class="chip-grid two">
+      <button class="filter-chip action" onclick="scStart()">🛒 ${t('sc_btn')}</button>
+      <button class="filter-chip action" onclick="openTastings()">${t('tast_btn')}</button>
+    </div>
+    <div class="chip-title">${t('l_type')}<button class="filter-chip ${legendOpen?'active':''}" onclick="toggleLegend()" title="${esc(t('legend_title'))}" aria-label="${esc(t('legend_title'))}">ⓘ</button></div>
+    <div class="chip-grid">${TYPES.map(ty => `<button class="filter-chip ${activeFilter===ty?'active':''}" onclick="setFilter('${ty}')">${TYPE_LABELS[ty]}</button>`).join('')}</div>
+    <div class="chip-title">${t('filter_head')}</div>
+    <div class="chip-grid">${stateChipsHtml()}</div>
   `;
+  document.getElementById('sort-extra').innerHTML = `<button class="filter-chip ${viewMode==='list'?'active':''}" onclick="toggleViewMode()">${t('list_chip')}</button>${shoppingChipHtml()}`;
+  // Lange Beschriftungen etwas kleiner setzen, damit nicht einzelne Zeichen umbrechen; reicht das nicht, darf umbrochen werden
+  document.querySelectorAll('#filter-scroll .chip-grid .filter-chip').forEach(b => {
+    b.style.whiteSpace = 'nowrap';
+    for (let s = 11; s >= 9 && b.scrollWidth > b.clientWidth; s -= 0.5) b.style.fontSize = s + 'px';
+    if (b.scrollWidth > b.clientWidth) { b.style.whiteSpace = ''; b.style.fontSize = ''; }   // mehrere Wörter: normal groß in zwei Zeilen
+  });
 
   renderLegend();
 
@@ -24204,6 +24245,11 @@ const REVIEW_MIN_WINES = 5, REVIEW_MIN_DRUNK = 3, REVIEW_MIN_STARS = 4, REVIEW_G
 const APP_STORE_ID = '6847808911';   // Apple-ID der App aus App Store Connect; ist sie leer, bleibt der Setup-Knopf ausgeblendet
 const RATE_TEXT = { de: 'App bewerten', en: 'Rate the app', es: 'Valorar la app', sv: 'Betygsätt appen', da: 'Bedøm appen', fi: 'Arvioi sovellus', ru: 'Оценить приложение', it: "Valuta l'app", fr: "Noter l'application", pl: 'Oceń aplikację', hu: 'Alkalmazás értékelése', cs: 'Ohodnotit aplikaci', sk: 'Ohodnotiť aplikáciu', ro: 'Evaluarea aplicației', hr: 'Ocijeni aplikaciju', pt: 'Avaliar a app', no: 'Vurder appen', nl: 'App beoordelen', el: 'Αξιολόγηση της εφαρμογής', uk: 'Оцінити застосунок', ja: 'アプリを評価する', ko: '앱 평가하기', zh: '评价应用', hi: 'ऐप को रेट करें' };
 Object.keys(RATE_TEXT).forEach(l => { if (I18N[l]) I18N[l].rate_app = RATE_TEXT[l]; });
+const FILTER_HEAD_TEXT = {
+  de: 'Filter', en: 'Filter', es: 'Filtro', sv: 'Filter', da: 'Filter', fi: 'Suodatin', ru: 'Фильтр', it: 'Filtro', fr: 'Filtre', pl: 'Filtr', hu: 'Szűrő', cs: 'Filtr',
+  sk: 'Filter', ro: 'Filtru', hr: 'Filtar', pt: 'Filtro', no: 'Filter', nl: 'Filter', el: 'Φίλτρο', uk: 'Фільтр', ja: '絞り込み', ko: '필터', zh: '筛选', hi: 'फ़िल्टर'
+};
+Object.keys(FILTER_HEAD_TEXT).forEach(l => { if (I18N[l]) I18N[l].filter_head = FILTER_HEAD_TEXT[l]; });
 const SYNC_BLOCKED_TEXT = {
   de: 'Noch nicht gesichert: In der Cloud ist deutlich mehr als hier. Bitte neu synchronisieren und entscheiden.',
   en: 'Not backed up yet: the cloud holds much more than this device. Sync again and decide.',
@@ -24795,7 +24841,8 @@ function saveWine() {
     photo: document.getElementById('f-photo').value || null,
     photoCloud: !!document.getElementById('f-photo').value && (photoCloudOn() ? document.getElementById('f-photo-where').value === 'cloud' : !!(editId && (wines.find(x => x.id === editId) || {}).photoCloud)),
     minMax: readMinMaxFields(),
-    added: editId ? (wines.find(w=>w.id===editId)||{}).added : new Date().toISOString()
+    added: editId ? (wines.find(w=>w.id===editId)||{}).added : new Date().toISOString(),
+    mod: editId ? (wines.find(w=>w.id===editId)||{}).mod : undefined   // Änderungszeit behalten; modStamp setzt sie bei echten Änderungen neu
   });
   // Ort der ersten Flasche kommt aus dem Formular; weitere Flaschen (placements) bleiben beim Bearbeiten erhalten.
   // Ein Platz fasst so viele Flaschen, wie das Regal erlaubt (Weinregal: 1, Boden/Kiste: mehr).
@@ -25023,6 +25070,7 @@ async function handleLocationScan(e) {
   const file = e.target.files[0];
   if (!file) return;
   showToast(t('toast_locreading'));
+  const tok = formToken;
   try {
     const base64 = await imageToBase64(file);
     const resp = await aiFetch(AI_PROXY_URL, {
@@ -25042,6 +25090,7 @@ async function handleLocationScan(e) {
     const text = (data.content?.find(b => b.type==='text')?.text || '{}');
     let info;
     try { info = JSON.parse(text.replace(/```json?|```/g,'')); } catch { info = {}; }
+    if (tok !== formToken) return;   // späte Antwort einer alten Formular-Sitzung
     if (info.regal || info.ebene || info.platz) {
       if (info.regal) document.getElementById('f-loc-regal').value = info.regal;
       if (info.ebene) document.getElementById('f-loc-ebene').value = info.ebene;
@@ -26839,30 +26888,46 @@ async function exportBook() {
   } catch (err) { exportFailed(err); }
 }
 
+// Tabellen-PDF: die Seiten werden auf einer Zeichenfläche gesetzt (A4 quer), weil die eingebauten PDF-Schriften
+// kein Kyrillisch, Griechisch, Japanisch, Koreanisch, Chinesisch, Hindi und auch viele mitteleuropäische Zeichen nicht können.
+async function buildListPages() {
+  const W = 1754, H = 1240, M = 60;
+  const FB = '"Inter", system-ui, -apple-system, "Segoe UI", sans-serif';
+  try { await Promise.all(['400 18px ' + FB, '700 18px ' + FB].map(f => document.fonts.load(f))); } catch (e) {}
+  const short = (k) => String(t(k)).replace(/\s*[(（*].*$/, '');
+  const head = ['l_name', 'l_year', 'l_type', 'l_region', 'l_grape', 'ph_regal', 'fl', 'l_rating', 'l_price'].map(short);
+  const widths = [300, 130, 190, 220, 210, 300, 70, 110, 104];
+  const rows = wines.map(w => [w.name, w.year||'', TYPE_LABELS[w.type]||w.type, [w.region,w.country].filter(Boolean).join(', '), w.grape||'', formatLocation(w), w.count||1, w.rating?w.rating+'/5':'', w.price?fmtMoney(Number(w.price).toFixed(2)):'']);
+  const perPage = 27, total = Math.max(1, Math.ceil(rows.length / perPage)), pages = [];
+  const sub = t('pdf_sub', { n: wines.length, d: new Date().toLocaleDateString(dateLocale()) });
+  for (let p = 0; p < total; p++) {
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    const fit = (s, max) => { s = String(s); if (g.measureText(s).width <= max) return s; while (s.length > 1 && g.measureText(s + '…').width > max) s = s.slice(0, -1); return s + '…'; };
+    const line = (cells, y) => { let x = M; cells.forEach((v, i) => { g.fillText(fit(v, widths[i] - 12), x + 6, y); x += widths[i]; }); };
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#1d1710'; g.font = '700 34px ' + FB; g.fillText(fit(composeTitles(ownerForTitles()).cellar, W - 2 * M), M, M + 30);
+    g.fillStyle = '#6b6258'; g.font = '400 20px ' + FB; g.fillText(sub, M, M + 62);
+    g.fillStyle = '#c4a24a'; g.fillRect(M, M + 82, W - 2 * M, 40);
+    g.fillStyle = '#1e140a'; g.font = '700 18px ' + FB; line(head, M + 108);
+    g.font = '400 18px ' + FB;
+    rows.slice(p * perPage, (p + 1) * perPage).forEach((r, i) => {
+      const y = M + 122 + i * 36;
+      if (i % 2) { g.fillStyle = '#f5f0eb'; g.fillRect(M, y, W - 2 * M, 36); }
+      g.fillStyle = '#1d1710'; line(r, y + 25);
+    });
+    g.fillStyle = '#6b6258'; g.textAlign = 'right'; g.fillText((p + 1) + ' / ' + total, W - M, H - 30); g.textAlign = 'left';
+    pages.push(c.toDataURL('image/jpeg', 0.9));
+  }
+  return pages;
+}
 async function exportPDF() {
-  const title = composeTitles(ownerForTitles()).cellar;
-  const sub = t('pdf_sub', {n: wines.length, d: new Date().toLocaleDateString(dateLocale())});
-  const head = ['l_name', 'l_year', 'l_type', 'l_region', 'l_grape', 'ph_regal', 'fl', 'l_rating', 'l_price'].map(k => t(k));
-  const body = wines.map(w => [w.name, w.year||'', TYPE_LABELS[w.type]||w.type, [w.region,w.country].filter(Boolean).join(', '), w.grape||'', formatLocation(w), w.count||1, w.rating?w.rating+'/5':'', w.price?fmtMoney(Number(w.price).toFixed(2)):'']);
-  // Die eingebaute PDF-Schrift kennt nur westeuropäische Zeichen: sonst das Kellerbuch nehmen (wird als Bild gezeichnet)
-  if (wines.length && /[^\x00-\xFF\u20AC\u2018\u2019\u201C\u201D\u201E\u2013\u2014\u2022\u2026\u0160\u0161\u017D\u017E\u0152\u0153\u0178]/.test(JSON.stringify([title, sub, head, body]))) return exportBook();
   try { await loadLib('pdf'); } catch { showToast(t('toast_exportfail')); return; }
-  const { jsPDF } = window.jspdf;
-  const doc = new jsPDF();
-  doc.setFontSize(18);
-  doc.text(title, 14, 18);
-  doc.setFontSize(10);
-  doc.setTextColor(120);
-  doc.text(sub, 14, 25);
-  doc.autoTable({
-    head: [head],
-    body,
-    startY: 30,
-    styles: { fontSize: 8, cellPadding: 3 },
-    headStyles: { fillColor: [196,162,74], textColor: [30,20,10] },
-    alternateRowStyles: { fillColor: [245,240,235] }
-  });
   try {
+    const pages = await buildListPages();
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+    pages.forEach((src, i) => { if (i) doc.addPage(); doc.addImage(src, 'JPEG', 0, 0, 297, 210, undefined, 'FAST'); });
     await saveFile('gin-factory.pdf', doc.output('blob'));
     showToast(t('toast_pdf'));
   } catch (err) { exportFailed(err); }
@@ -26906,7 +26971,7 @@ function importBackupData(data) {
       if (!hasW && !hasWish && !hasD) throw new Error('empty');
       // Erst bereinigen, dann den Nutzer fragen, bevor bestehende Daten ersetzt werden
       const nw = hasW ? cleanWines(data.wines) : null, nwish = hasWish ? cleanWishes(data.wishes) : null, nd = hasD ? cleanDrunk(data.drunkWines) : null;
-      const hasLocalNow = !!(wines.length || wishes.length || drunkWines.length), cloudNote = (settings.storage === 'cloud' && settings.syncCode) ? '\n\n' + t('import_cloud_note') : '';
+      const hasLocalNow = !!(wines.length || wishes.length || drunkWines.length || tastings.length || (settings.recipes || []).length || settings.racks.length), cloudNote = (settings.storage === 'cloud' && settings.syncCode) ? '\n\n' + t('import_cloud_note') : '';
       if (hasLocalNow && !confirm(t('import_replace_confirm', { cur: wines.length, n: nw ? nw.length : wines.length }) + cloudNote)) return false;
       if (!hasLocalNow && cloudNote && !confirm(t('import_cloud_note'))) return false;
       reviveAll({ wines: nw, wishes: nwish, tastings: data.tastings, recipes: data.recipes });   // Importiertes gilt wieder als vorhanden, auch auf anderen Geräten
@@ -26978,7 +27043,11 @@ function importRowsIntoWines(rows) {
   let added = 0;
   rows.slice(1).forEach(cols => {
     // cleanWine begrenzt Typ, Bewertung (0-5), Anzahl (>=1), Preis (versteht Dezimalkomma) und vergibt eine saubere ID
+    // Regal über den Namen suchen: nach dem Umbenennen passt die aus dem Namen abgeleitete Kennung nicht mehr
+    const rack = settings.racks.find(r => r.name === get(cols, 'locRegal'));
+    const re = parseInt(get(cols, 'locEbene')), rp = parseInt(get(cols, 'locPlatz'));
     const w = cleanWine({
+      placements: rack && re >= 1 && rp >= 1 ? [{ rack: rack.id, e: re, p: rp }] : undefined,
       name: get(cols, 'name'), year: get(cols, 'year'), type: get(cols, 'type').toLowerCase(),
       region: get(cols, 'region'), country: get(cols, 'country'), grape: get(cols, 'grape'), location: get(cols, 'location'),
       locRegal: get(cols, 'locRegal'), locEbene: get(cols, 'locEbene'), locPlatz: get(cols, 'locPlatz'),
