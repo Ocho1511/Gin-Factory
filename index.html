@@ -586,6 +586,11 @@ a.wine-type-grape { cursor: pointer; padding: 4px; margin: -4px; }
 }
 .barcode-miss { margin: 4px 0 10px; padding: 10px 12px; border: 1px solid var(--gold); border-radius: 12px; background: var(--card); font-size: 13px; line-height: 1.4; color: var(--text); }
 .barcode-miss .scan-btn { margin: 8px 0 0; }
+.scan-back { margin: 4px 0 10px; padding: 10px 12px; border: 1px solid var(--gold); border-radius: 12px; background: var(--card); font-size: 13px; line-height: 1.4; color: var(--text); }
+.scan-back-free { margin-top: 2px; font-size: 12px; color: var(--text-muted); }
+.scan-back-row { display: flex; gap: 8px; align-items: stretch; margin-top: 8px; }
+.scan-back-row .scan-btn { margin: 0; flex: 1; min-height: 40px; }
+.scan-back-skip { flex: 0 0 auto; min-height: 40px; padding: 0 14px; border: 1px solid var(--text-muted); border-radius: 12px; background: transparent; color: var(--text-muted); font-size: 13px; cursor: pointer; }
 .scan-btn {
   width: 100%;
   padding: 8px;
@@ -1103,6 +1108,7 @@ input[type="file"] { display: none; }
 
 <!-- CAMERA INPUT -->
 <input type="file" id="camera-input" accept="image/*" capture="environment" onchange="handleScan(event)">
+<input type="file" id="camera-input-back" accept="image/*" capture="environment" onchange="handleScanBack(event)">
 <input type="file" id="wish-camera-input" accept="image/*" capture="environment" onchange="handleWishScan(event)">
 <input type="file" id="drink-camera-input" accept="image/*" capture="environment" onchange="handleDrinkScan(event)">
 <input type="file" id="location-camera-input" accept="image/*" capture="environment" onchange="handleLocationScan(event)">
@@ -1317,7 +1323,7 @@ input[type="file"] { display: none; }
         <a class="contact-line" href="mailto:t.knecht@web.de">✉️ t.knecht@web.de</a>
         <a class="contact-line" href="tel:+491722644305">📞 +49 172 2644305</a>
         <div class="contact-copyright">© 2026 Thomas Knecht. All rights reserved.</div>
-        <div class="contact-build" id="last-build">2026-12-23</div>
+        <div class="contact-build" id="last-build">2026-12-24</div>
       </div>
     </details>
   </div>
@@ -1657,6 +1663,14 @@ input[type="file"] { display: none; }
     </button>
     <div id="scan-loading" style="display:none;text-align:center;padding:12px;color:var(--text-muted);font-size:13px" data-i18n="m_scanning">
       ⏳ Etikett wird analysiert…
+    </div>
+    <div class="scan-back" id="scan-back" style="display:none">
+      <div data-i18n="scan_back_text">Fehlt noch etwas, z. B. Botanicals oder Alkoholgehalt? Das steht oft auf der Rückseite des Etiketts.</div>
+      <div class="scan-back-free" id="scan-back-free" style="display:none" data-i18n="scan_back_free">Das kostet kein weiteres KI-Guthaben.</div>
+      <div class="scan-back-row">
+        <button type="button" class="scan-btn" onclick="document.getElementById('camera-input-back').click()" data-i18n="scan_back_btn">📷 Rückseite scannen</button>
+        <button type="button" class="scan-back-skip" onclick="scanBackSkip()" data-i18n="scan_back_skip">Nicht nötig</button>
+      </div>
     </div>
     <button class="scan-btn" onclick="scanBarcodeForWine()" data-i18n="m_barcode" style="margin-top:2px">
       🔖  Barcode scannen
@@ -2088,7 +2102,7 @@ const SCAN_PROXY_URL = 'https://weinkeller-scan-proxy.scan-proxy.workers.dev';
 const AI_PROXY_URL = 'https://weinkeller-scan-proxy.scan-proxy.workers.dev';
 // Letzter Build: bei jeder Veroeffentlichung auf das aktuelle Datum setzen (ISO). Anzeige: Einstellungen > Kontakt, ganz unten.
 const APP_VERSION = '1.0';   // = MARKETING_VERSION im iOS-Projekt (Gin-Factory-App/ios/App/App.xcodeproj): bei jeder neuen App-Version beide aendern
-const BUILD_DATE = '2026-12-23';
+const BUILD_DATE = '2026-12-24';
 // Anleitung, Datenschutz und Support liegen neben der App: im Web relativ (egal, wo sie gehostet wird); die native App hat sie nicht lokal und nimmt die Webadresse.
 const PAGES_URL = 'https://ocho1511.github.io/Gin-Factory/';
 const siteUrl = (p) => (isNativeApp() ? PAGES_URL : '') + p;
@@ -3901,7 +3915,8 @@ async function aiFetch(url, init) {
   init = init || {};
   await ensureInstallId();
   init.headers = Object.assign({}, init.headers, { 'X-Install-Id': getInstallId() });
-  if (isNativeApp() && aiOutOfCredits) { showCreditsModal(); const e0 = new Error('no_credits'); e0.noCredits = true; throw e0; }
+  // die bezahlte Rückseite (Folge-Token) geht auch mit 0 Guthaben
+  if (isNativeApp() && aiOutOfCredits && !init.headers['X-Scan-Followup']) { showCreditsModal(); const e0 = new Error('no_credits'); e0.noCredits = true; throw e0; }
   if (!ensureAiConsent()) { const e2 = new Error('no_consent'); e2.noConsent = true; throw e2; }
   const resp = await fetch(url, init);
   const left = resp.headers.get('X-Credits-Left');
@@ -23127,6 +23142,34 @@ hi: {
 }
 };
 // Englisch (US): fehlende Schlüssel kommen automatisch aus Englisch (t() fällt auf I18N.en zurück); hier nur US-Schreibweisen
+// Texte zum Rückseiten-Scan: je Sprache [Hinweis, Knopf, Überspringen, kostenlos, läuft, fertig, nichts Neues]
+const SCAN_BACK_I18N = {
+de: ["Fehlt noch etwas, z. B. Botanicals oder Alkoholgehalt? Das steht oft auf der Rückseite des Etiketts.", "📷 Rückseite scannen", "Nicht nötig", "Das kostet kein weiteres KI-Guthaben.", "⏳ Rückseite wird analysiert…", "Rückseite ausgewertet ✓", "Auf der Rückseite nichts Neues gefunden"],
+en: ["Missing something, like the botanicals or ABV? It's often on the back of the label.", "📷 Scan back label", "Not needed", "This doesn't use another AI credit.", "⏳ Analyzing back label…", "Back label read ✓", "Nothing new found on the back"],
+es: ["¿Falta algo, por ejemplo los botánicos o la graduación? Suele estar en el reverso de la etiqueta.", "📷 Escanear contraetiqueta", "No hace falta", "No gasta otro crédito de IA.", "⏳ Analizando contraetiqueta…", "Contraetiqueta analizada ✓", "No se encontró nada nuevo en el reverso"],
+sv: ["Saknas något, till exempel botanicals eller alkoholhalt? Det står ofta på etikettens baksida.", "📷 Skanna baksidan", "Behövs inte", "Det kostar ingen ny AI-kredit.", "⏳ Baksidan analyseras…", "Baksidan avläst ✓", "Inget nytt hittades på baksidan"],
+da: ["Mangler der noget, f.eks. botanicals eller alkoholprocent? Det står ofte på etikettens bagside.", "📷 Scan bagsiden", "Ikke nødvendigt", "Det koster ikke en ekstra AI-kredit.", "⏳ Bagsiden analyseres…", "Bagsiden aflæst ✓", "Intet nyt fundet på bagsiden"],
+fi: ["Puuttuuko jotain, esimerkiksi yrtit tai alkoholipitoisuus? Ne ovat usein etiketin takapuolella.", "📷 Skannaa takapuoli", "Ei tarvita", "Tämä ei kuluta uutta tekoälykrediittiä.", "⏳ Takapuolta analysoidaan…", "Takapuoli luettu ✓", "Takapuolelta ei löytynyt mitään uutta"],
+ru: ["Чего-то не хватает, например ботаникалов или крепости? Это часто указано на обратной стороне этикетки.", "📷 Сканировать оборот", "Не нужно", "Это не тратит ещё один ИИ-кредит.", "⏳ Анализ обратной стороны…", "Обратная сторона обработана ✓", "На обратной стороне ничего нового не найдено"],
+it: ["Manca qualcosa, ad esempio le botaniche o la gradazione? Spesso si trova sul retro dell'etichetta.", "📷 Scansiona il retro", "Non serve", "Non consuma altri crediti IA.", "⏳ Analisi del retro…", "Retro analizzato ✓", "Nessuna novità sul retro"],
+fr: ["Il manque quelque chose, par exemple les plantes ou le degré d'alcool ? Cela figure souvent au dos de l'étiquette.", "📷 Scanner le dos", "Pas nécessaire", "Cela ne consomme pas de crédit IA supplémentaire.", "⏳ Analyse du dos…", "Dos analysé ✓", "Rien de nouveau trouvé au dos"],
+pl: ["Czegoś brakuje, np. botaników lub mocy alkoholu? Często jest to na odwrocie etykiety.", "📷 Skanuj tył", "Nie trzeba", "Nie zużywa to kolejnego kredytu AI.", "⏳ Analiza tyłu etykiety…", "Tył etykiety odczytany ✓", "Na odwrocie nie znaleziono nic nowego"],
+hu: ["Hiányzik valami, például a fűszerek vagy az alkoholtartalom? Ez gyakran a címke hátoldalán áll.", "📷 Hátoldal beolvasása", "Nem szükséges", "Ez nem használ fel újabb MI-kreditet.", "⏳ A hátoldal elemzése…", "Hátoldal feldolgozva ✓", "A hátoldalon nem találtam újat"],
+cs: ["Něco chybí, například byliny nebo obsah alkoholu? Často to bývá na zadní straně etikety.", "📷 Naskenovat zadní stranu", "Není třeba", "Nespotřebuje to další AI kredit.", "⏳ Analýza zadní strany…", "Zadní strana zpracována ✓", "Na zadní straně nebylo nic nového"],
+sk: ["Niečo chýba, napríklad byliny alebo obsah alkoholu? Často to býva na zadnej strane etikety.", "📷 Naskenovať zadnú stranu", "Netreba", "Nespotrebuje to ďalší AI kredit.", "⏳ Analýza zadnej strany…", "Zadná strana spracovaná ✓", "Na zadnej strane nebolo nič nové"],
+ro: ["Lipsește ceva, de exemplu plantele sau tăria alcoolică? Apar adesea pe spatele etichetei.", "📷 Scanează spatele", "Nu e nevoie", "Nu consumă un credit IA în plus.", "⏳ Se analizează spatele…", "Spatele etichetei a fost citit ✓", "Nu s-a găsit nimic nou pe spate"],
+hr: ["Nešto nedostaje, npr. biljke ili postotak alkohola? To često piše na poleđini etikete.", "📷 Skeniraj poleđinu", "Nije potrebno", "To ne troši dodatni AI kredit.", "⏳ Analiza poleđine…", "Poleđina je obrađena ✓", "Na poleđini nije pronađeno ništa novo"],
+pt: ["Falta alguma coisa, como os botânicos ou o teor alcoólico? Costuma estar no verso do rótulo.", "📷 Digitalizar o verso", "Não é preciso", "Não gasta mais um crédito de IA.", "⏳ A analisar o verso…", "Verso analisado ✓", "Nada de novo encontrado no verso"],
+no: ["Mangler det noe, f.eks. botanicals eller alkoholprosent? Det står ofte på etikettens bakside.", "📷 Skann baksiden", "Ikke nødvendig", "Det koster ingen ekstra KI-kreditt.", "⏳ Baksiden analyseres…", "Baksiden er lest ✓", "Fant ikke noe nytt på baksiden"],
+nl: ["Ontbreekt er iets, zoals de botanicals of het alcoholpercentage? Dat staat vaak op de achterkant van het etiket.", "📷 Achterkant scannen", "Niet nodig", "Dit kost geen extra AI-tegoed.", "⏳ Achterkant wordt geanalyseerd…", "Achterkant verwerkt ✓", "Niets nieuws gevonden op de achterkant"],
+el: ["Λείπει κάτι, π.χ. τα βοτανικά ή ο αλκοολικός βαθμός; Συχνά αναγράφονται στο πίσω μέρος της ετικέτας.", "📷 Σάρωση πίσω όψης", "Δεν χρειάζεται", "Δεν καταναλώνει επιπλέον πίστωση AI.", "⏳ Ανάλυση πίσω όψης…", "Η πίσω όψη διαβάστηκε ✓", "Δεν βρέθηκε τίποτα νέο στην πίσω όψη"],
+uk: ["Чогось бракує, наприклад ботанікалів чи міцності? Це часто вказано на зворотному боці етикетки.", "📷 Сканувати зворотний бік", "Не потрібно", "Це не витрачає ще один ШІ-кредит.", "⏳ Аналіз зворотного боку…", "Зворотний бік оброблено ✓", "На зворотному боці нічого нового не знайдено"],
+ja: ["ボタニカルやアルコール度数など、足りない情報はありますか？ラベルの裏面に書かれていることがよくあります。", "📷 裏面をスキャン", "不要", "AIクレジットは追加で消費されません。", "⏳ 裏面を解析中…", "裏面を読み取りました ✓", "裏面に新しい情報は見つかりませんでした"],
+ko: ["보태니컬이나 알코올 도수 등 빠진 정보가 있나요? 라벨 뒷면에 적힌 경우가 많아요.", "📷 뒷면 스캔", "필요 없음", "AI 크레딧이 추가로 차감되지 않아요.", "⏳ 뒷면 분석 중…", "뒷면을 읽었어요 ✓", "뒷면에서 새로운 정보를 찾지 못했어요"],
+zh: ["还缺少信息吗，例如植物成分或酒精度？它们常常印在背标上。", "📷 扫描背标", "不需要", "不会额外消耗 AI 额度。", "⏳ 正在分析背标…", "已识别背标 ✓", "背标上没有发现新内容"],
+hi: ["क्या कुछ कम है, जैसे बोटैनिकल्स या अल्कोहल की मात्रा? यह अक्सर लेबल के पीछे लिखा होता है।", "📷 पिछला हिस्सा स्कैन करें", "ज़रूरत नहीं", "इसमें कोई और AI क्रेडिट खर्च नहीं होता।", "⏳ पिछले हिस्से का विश्लेषण हो रहा है…", "पिछला हिस्सा पढ़ लिया गया ✓", "पीछे कुछ नया नहीं मिला"]
+};
+['text', 'btn', 'skip', 'free', 'analyzing', 'done', 'none'].forEach((k, i) => Object.keys(SCAN_BACK_I18N).forEach(l => { if (I18N[l]) I18N[l]['scan_back_' + k] = SCAN_BACK_I18N[l][i]; }));
 I18N.us = {
   photo_hint: "The photo stays on this device and is not synchronized."
 };
@@ -24469,6 +24512,7 @@ function editWine(id) {
   const w = wines.find(x => x.id === id);
   if (!w) return;
   showBarcodeMiss(false);
+  scanBackHide();
   formToken++;
   editId = id;
   document.getElementById('f-name').value = w.name||'';
@@ -24725,6 +24769,7 @@ function fabAdd() {
 }
 function openAddModal() {
   showBarcodeMiss(false);
+  scanBackHide();
   formToken++;
   editId = null;
   lastAutoLookupKey = '';
@@ -24744,7 +24789,7 @@ function openAddModal() {
   document.getElementById('add-modal').classList.add('show');
 }
 
-function closeModal(id) { if (id === 'wish-modal') wishToken++;if (id === 'drink-modal') tasteDiscard('drink'); if (id === 'hist-edit-modal') tasteDiscard('hist-edit'); if (id === 'bulk-modal') { bulkQueue = []; bulkCur = null; renderKeller(); } if (id === 'add-modal') { storeFromScan = false; const sb = document.getElementById('add-save-btn'); if (sb) { sb.dataset.i18n = 'btn_save'; sb.textContent = t('btn_save'); } formToken++; if (formPhotoPending) { photoDel(formPhotoPending); formPhotoPending = null; } } document.getElementById(id).classList.remove('show'); }
+function closeModal(id) { if (id === 'wish-modal') wishToken++;if (id === 'drink-modal') tasteDiscard('drink'); if (id === 'hist-edit-modal') tasteDiscard('hist-edit'); if (id === 'bulk-modal') { bulkQueue = []; bulkCur = null; renderKeller(); } if (id === 'add-modal') { storeFromScan = false; scanBackHide(); const sb = document.getElementById('add-save-btn'); if (sb) { sb.dataset.i18n = 'btn_save'; sb.textContent = t('btn_save'); } formToken++; if (formPhotoPending) { photoDel(formPhotoPending); formPhotoPending = null; } } document.getElementById(id).classList.remove('show'); }
 
 // Fenster per Wischen nach unten schließen (wie iOS-Sheets). Gilt nur am Griff und am oberen Rand des Fensters (und nur ganz oben im Fenster),
 // damit das Scrollen im Fenster nie versehentlich schließt. Das Fenster folgt dem Finger, bei zu kurzem Zug schnappt es zurück.
@@ -24905,9 +24950,88 @@ function saveWine() {
 // ═══════════════════════════════════════
 // KI SCAN
 // ═══════════════════════════════════════
-async function handleScan(e) { await handleScan0(e); fillFocus(); }
+const SCAN_SYSTEM = 'Du bist ein Gin-Etikett-Experte. Antworte NUR mit einem JSON-Objekt ohne Markdown-Backticks. Felder: name (Destillerie + Gin-Name), year (Abfüllungsjahr als Zahl oder null), type (rot = London Dry, plym = Plymouth, weiß = Old Tom, west = New Western/Contemporary, rosé = Pink/Fruchtgin/Flavoured/Sloe, sekt = Navy Strength, gene = Genever, barr = Barrel Aged, other = sonstiger Gin), region (Herkunftsregion oder null), land (Herkunftsland auf Deutsch, z.B. Frankreich, oder null), grape (wichtigste Botanicals, kommagetrennt, max. 5, oder null), abv ist der Alkoholgehalt in % vol. als Zahl oder null. Zusätzlich art (welche Art Getränk auf dem Etikett steht: gin, whiskey, wine oder other). Wenn etwas nicht erkennbar ist, nutze null.';
+const SCAN_BACK_HINT = ' Dir liegen zwei Fotos desselben Gins vor: zuerst die Vorderseite, dann die Rückseite des Etiketts. Werte beide gemeinsam aus und übernimm Angaben von beiden Seiten; auf der Rückseite stehen oft Botanicals, Alkoholgehalt und Herkunft. Widersprechen sich die Seiten, gilt die Angabe, die du sicherer lesen kannst.';
+const SCAN_BACK_FIELDS = ['f-name', 'f-year', 'f-type', 'f-region', 'f-country', 'f-grape', 'f-abv'];
+let scanFront = null;   // Vorderseite des letzten Etikett-Scans (Foto, Folge-Token, Stand der Felder), solange die Rückseite noch angeboten wird
+function scanBackHide() {
+  scanFront = null;
+  const b = document.getElementById('scan-back'); if (b) b.style.display = 'none';
+}
+function scanBackSkip() { scanBackHide(); fillFocus(); }
+// Nach dem Scan der Vorderseite: fehlen Botanicals, Alkoholgehalt, Region oder Land, wird die Rückseite angeboten (der Hinweis ist jederzeit wegklickbar)
+function scanBackOffer(tok, base64, fuToken, info) {
+  const g = id => document.getElementById(id);
+  const snap = {}; SCAN_BACK_FIELDS.forEach(id => { snap[id] = g(id).value; });
+  if (snap['f-grape'] && snap['f-abv'] && snap['f-region'] && snap['f-country']) { scanBackHide(); return; }
+  scanFront = { tok, b64: base64, token: fuToken || '', t: Date.now(), info: info || {}, snap };
+  g('scan-back-free').style.display = fuToken ? 'block' : 'none';
+  const b = g('scan-back'); b.style.display = 'block';
+  try { b.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+}
+// Angaben der Rückseite ergänzen nur, was noch fehlt: Felder, die der Scan der Vorderseite gefüllt hat oder die von Hand geändert wurden, bleiben unangetastet.
+function scanBackMerge(sf, info) {
+  if (!info || typeof info !== 'object') return 0;
+  const g = id => document.getElementById(id), snap = sf.snap; let n = 0;
+  const put = (id, v) => { v = v == null ? '' : String(v).trim(); if (!v || g(id).value !== '' || snap[id] !== '') return; g(id).value = v; n++; };
+  put('f-name', info.name);
+  put('f-region', info.region);
+  put('f-country', info.land);
+  put('f-grape', info.grape);
+  const y = parseInt(info.year); if (y >= 1900 && y <= 2100) put('f-year', y);
+  const abv = parseFloat(info.abv); if (abv > 0 && abv <= 100) put('f-abv', abv);
+  const type = g('f-type');
+  if (!sf.info.type && type.value === snap['f-type'] && info.type && info.type !== type.value && [...type.options].some(o => o.value === info.type)) { type.value = info.type; n++; }
+  return n;
+}
+async function handleScanBack(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const sf = scanFront;
+  if (!sf || sf.tok !== formToken) { scanBackHide(); e.target.value = ''; return; }
+  const loading = document.getElementById('scan-loading');
+  loading.textContent = t('scan_back_analyzing');
+  loading.style.display = 'block';
+  try {
+    const back = await imageToBase64(file, 1400);
+    const free = !!sf.token && Date.now() - sf.t < 9 * 60 * 1000;   // das Folge-Token gilt 10 Minuten
+    const resp = await aiFetch(AI_PROXY_URL, {
+      method: 'POST',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, free ? { 'X-Scan-Followup': sf.token } : {}),
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 900,
+        followup: free ? 'use' : undefined,
+        system: SCAN_SYSTEM + SCAN_BACK_HINT,
+        messages: [{ role: 'user', content: [
+          { type: 'text', text: 'Vorderseite:' },
+          { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: sf.b64 } },
+          { type: 'text', text: 'Rückseite:' },
+          { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: back } },
+          { type: 'text', text: 'Werte beide Seiten dieses Gin-Etiketts gemeinsam aus.' }
+        ]}]
+      })
+    });
+    const data = await aiJson(resp);
+    if (sf.tok !== formToken || scanFront !== sf) return;
+    const text = data.content?.find(b => b.type === 'text')?.text || '{}';
+    let info; try { info = JSON.parse(text.replace(/```json?|```/g, '')); } catch { info = {}; }
+    const n = scanBackMerge(sf, info);
+    scanBackHide();
+    showToast(t(n ? 'scan_back_done' : 'scan_back_none'));
+    fillFocus();
+  } catch {
+    if (sf.tok === formToken) showToast(t('toast_scanfail'));   // der Hinweis bleibt stehen: ein zweiter Versuch ist möglich
+  } finally {
+    loading.style.display = 'none';
+    loading.textContent = t('m_scanning');
+    e.target.value = '';
+  }
+}
+async function handleScan(e) { await handleScan0(e); if (!scanFront) fillFocus(); }   // wird die Rückseite angeboten, bleibt der Hinweis sichtbar
 async function handleScan0(e) {
   formScanned = true;
+  scanBackHide();
   const file = e.target.files[0];
   if (!file) return;
   const tok = formToken;   // wird das Formular inzwischen geschlossen oder ein anderer Gin geöffnet, verfällt die Antwort
@@ -24924,13 +25048,15 @@ async function handleScan0(e) {
       body: JSON.stringify({
         model: 'claude-sonnet-4-6',
         max_tokens: 1000,
-        system: 'Du bist ein Gin-Etikett-Experte. Antworte NUR mit einem JSON-Objekt ohne Markdown-Backticks. Felder: name (Destillerie + Gin-Name), year (Abfüllungsjahr als Zahl oder null), type (rot = London Dry, plym = Plymouth, weiß = Old Tom, west = New Western/Contemporary, rosé = Pink/Fruchtgin/Flavoured/Sloe, sekt = Navy Strength, gene = Genever, barr = Barrel Aged, other = sonstiger Gin), region (Herkunftsregion oder null), land (Herkunftsland auf Deutsch, z.B. Frankreich, oder null), grape (wichtigste Botanicals, kommagetrennt, max. 5, oder null), abv ist der Alkoholgehalt in % vol. als Zahl oder null. Zusätzlich art (welche Art Getränk auf dem Etikett steht: gin, whiskey, wine oder other). Wenn etwas nicht erkennbar ist, nutze null.' + photoBoxPrompt(HU),
+        followup: 'offer',   // der Worker gibt ein Token zurück, mit dem die Rückseite zum selben Scan kein weiteres Guthaben kostet
+        system: SCAN_SYSTEM + photoBoxPrompt(HU),
         messages: [{ role: 'user', content: [
           { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: base64 } },
           { type: 'text', text: 'Analysiere dieses Gin-Etikett.' }
         ]}]
       })
     });
+    const fuToken = (resp.headers && resp.headers.get && resp.headers.get('X-Scan-Followup')) || '';
     const data = await aiJson(resp);
     const text = data.content?.find(b => b.type==='text')?.text || '{}';
     let info;
@@ -24943,7 +25069,7 @@ async function handleScan0(e) {
     if (info.grape) document.getElementById('f-grape').value = info.grape;
     if (info.abv && !document.getElementById('f-abv').value) document.getElementById('f-abv').value = info.abv;
     await scanPhotoFromLabel(big, info.bottle, bi.naturalWidth, bi.naturalHeight);
-    if (tok === formToken) showToast(t('toast_label'));
+    if (tok === formToken) { scanBackOffer(tok, base64, fuToken, info); showToast(t('toast_label')); }
   } catch {
     if (tok === formToken) showToast(t('toast_scanfail'));
   } finally {
