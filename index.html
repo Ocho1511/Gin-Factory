@@ -27645,6 +27645,9 @@ function serveApply(r, src) {
   if (r.ice && sv('f-serve-ice')) sv('f-serve-ice').value = r.ice;
   serveTips = r.tips || [];
   serveSrc = src;
+  // Leeres Tonic-Feld gleich füllen: bevorzugt eines aus der Bar, sonst die erste Empfehlung
+  const pick = serveTips.find(x => x.inBar) || serveTips[0];
+  if (pick && sv('f-tonic') && !sv('f-tonic').value.trim()) sv('f-tonic').value = pick.n;
   serveRenderReco();
   showToast(sx('applied'));
 }
