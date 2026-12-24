@@ -1596,6 +1596,22 @@ input[type="file"] { display: none; }
     </div>
   </div>
 </div>
+<div class="modal-overlay" id="tonight-modal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 data-i18n="tn_title">Was mixe ich heute?</h2>
+    <div id="tonight-moods" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"></div>
+    <div class="form-group">
+      <input id="tonight-wish" type="text" maxlength="120" autocomplete="off" data-i18n-ph="tn_ph" onkeydown="if(event.key==='Enter')tonightAsk()">
+      <div style="font-size:12px; font-weight:600; color:var(--text-muted); margin-top:4px" data-i18n="tn_hint">Die KI wählt aus deiner Bar.</div>
+    </div>
+    <div id="tonight-result"></div>
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="closeModal('tonight-modal')" data-i18n="qr_close">Schließen</button>
+      <button class="btn-primary" id="tonight-go" onclick="tonightAsk()" data-i18n="tn_go">Gin vorschlagen</button>
+    </div>
+  </div>
+</div>
 <div class="modal-overlay" id="sc-modal">
   <div class="modal">
     <div class="modal-handle"></div>
@@ -23170,6 +23186,36 @@ zh: ["还缺少信息吗，例如植物成分或酒精度？它们常常印在�
 hi: ["क्या कुछ कम है, जैसे बोटैनिकल्स या अल्कोहल की मात्रा? यह अक्सर लेबल के पीछे लिखा होता है।", "📷 पिछला हिस्सा स्कैन करें", "ज़रूरत नहीं", "इसमें कोई और AI क्रेडिट खर्च नहीं होता।", "⏳ पिछले हिस्से का विश्लेषण हो रहा है…", "पिछला हिस्सा पढ़ लिया गया ✓", "पीछे कुछ नया नहीं मिला"]
 };
 ['text', 'btn', 'skip', 'free', 'analyzing', 'done', 'none'].forEach((k, i) => Object.keys(SCAN_BACK_I18N).forEach(l => { if (I18N[l]) I18N[l]['scan_back_' + k] = SCAN_BACK_I18N[l][i]; }));
+// "Was mixe ich heute?": [Knopf, Titel, Hinweis, Platzhalter, Vorschlagen, sucht, keine, Bar leer, Fehler, ohne Einwilligung, angebrochen, erfrischend, Sommerabend, gemütlich, Gäste, Aperitif, nach dem Essen]
+const TONIGHT_I18N = {
+  de: ['Was mixe ich heute?', 'Was mixe ich heute?', 'Die KI wählt aus deiner Bar und bevorzugt angebrochene und lange nicht getrunkene Gins. Nutzt einen KI-Aufruf.', 'Wunsch (optional), z. B. etwas Fruchtiges', 'Gin vorschlagen', 'Ich suche …', 'Dazu passt nichts aus deiner Bar.', 'Deine Bar hat noch keinen Gin.', 'Das hat nicht geklappt. Bitte erneut versuchen.', 'Ohne Einwilligung gibt es keinen KI-Vorschlag.', 'angebrochen', 'Erfrischend', 'Sommerabend', 'Gemütlich', 'Gäste', 'Aperitif', 'Nach dem Essen'],
+  en: ['What shall I mix today?', 'What shall I mix today?', 'The AI picks from your bar and prefers opened gins and ones you have not had for a while. Uses one AI call.', 'Any wish? (optional), e.g. something fruity', 'Suggest a gin', 'Looking …', 'Nothing in your bar fits this.', 'There is no gin in your bar yet.', 'That did not work. Please try again.', 'No AI suggestion without your consent.', 'opened', 'Refreshing', 'Summer evening', 'Cosy', 'Guests', 'Aperitif', 'After dinner'],
+  es: ['¿Qué preparo hoy?', '¿Qué preparo hoy?', 'La IA elige de tu bar y prefiere ginebras abiertas y las que hace tiempo que no tomas. Usa una llamada de IA.', 'Deseo (opcional), p. ej. algo afrutado', 'Sugerir ginebra', 'Buscando …', 'Nada de tu bar encaja con esto.', 'Aún no hay ginebra en tu bar.', 'No ha funcionado. Inténtalo de nuevo.', 'Sin tu consentimiento no hay sugerencia de la IA.', 'abierta', 'Refrescante', 'Noche de verano', 'Acogedor', 'Invitados', 'Aperitivo', 'Después de cenar'],
+  sv: ['Vad ska jag blanda i dag?', 'Vad ska jag blanda i dag?', 'AI:n väljer ur din bar och föredrar öppnade gin och sådana du inte druckit på länge. Använder ett AI-anrop.', 'Önskemål (valfritt), t.ex. något fruktigt', 'Föreslå en gin', 'Letar …', 'Inget i din bar passar till detta.', 'Det finns ingen gin i din bar ännu.', 'Det gick inte. Försök igen.', 'Inget AI-förslag utan ditt samtycke.', 'öppnad', 'Uppfriskande', 'Sommarkväll', 'Mysigt', 'Gäster', 'Aperitif', 'Efter maten'],
+  da: ['Hvad skal jeg mixe i dag?', 'Hvad skal jeg mixe i dag?', 'AI vælger fra din bar og foretrækker åbnede gins og dem, du længe ikke har drukket. Bruger ét AI-kald.', 'Ønske (valgfrit), fx noget frugtagtigt', 'Foreslå en gin', 'Leder …', 'Intet i din bar passer til det.', 'Der er endnu ingen gin i din bar.', 'Det lykkedes ikke. Prøv igen.', 'Intet AI-forslag uden dit samtykke.', 'åbnet', 'Forfriskende', 'Sommeraften', 'Hyggeligt', 'Gæster', 'Aperitif', 'Efter middagen'],
+  fi: ['Mitä sekoittaisin tänään?', 'Mitä sekoittaisin tänään?', 'Tekoäly valitsee baaristasi ja suosii avattuja ginejä sekä niitä, joita et ole juonut vähään aikaan. Käyttää yhden tekoälykutsun.', 'Toive (valinnainen), esim. jotain hedelmäistä', 'Ehdota giniä', 'Etsitään …', 'Mikään baarissasi ei sovi tähän.', 'Baarissasi ei ole vielä giniä.', 'Se ei onnistunut. Yritä uudelleen.', 'Ilman suostumustasi ei tekoälyehdotusta.', 'avattu', 'Raikas', 'Kesäilta', 'Kotoisa', 'Vieraita', 'Aperitiivi', 'Ruoan jälkeen'],
+  ru: ['Что смешать сегодня?', 'Что смешать сегодня?', 'ИИ выбирает из вашего бара и предпочитает открытые джины и те, что вы давно не пили. Использует один вызов ИИ.', 'Пожелание (необязательно), например что-то фруктовое', 'Предложить джин', 'Ищу …', 'В вашем баре ничего подходящего нет.', 'В вашем баре пока нет джина.', 'Не получилось. Попробуйте ещё раз.', 'Без вашего согласия ИИ не предлагает.', 'открыт', 'Освежающее', 'Летний вечер', 'Уютно', 'Гости', 'Аперитив', 'После ужина'],
+  it: ['Cosa preparo oggi?', 'Cosa preparo oggi?', 'L’IA sceglie dal tuo bar e preferisce i gin già aperti e quelli che non bevi da tempo. Usa una chiamata IA.', 'Desiderio (facoltativo), es. qualcosa di fruttato', 'Suggerisci un gin', 'Cerco …', 'Niente nel tuo bar è adatto.', 'Nel tuo bar non c’è ancora nessun gin.', 'Non ha funzionato. Riprova.', 'Senza il tuo consenso nessun suggerimento IA.', 'aperto', 'Rinfrescante', 'Sera d’estate', 'Accogliente', 'Ospiti', 'Aperitivo', 'Dopo cena'],
+  fr: ['Que préparer aujourd’hui ?', 'Que préparer aujourd’hui ?', 'L’IA choisit dans votre bar et privilégie les gins entamés et ceux que vous n’avez pas bus depuis longtemps. Utilise un appel IA.', 'Envie (facultatif), p. ex. quelque chose de fruité', 'Proposer un gin', 'Recherche …', 'Rien dans votre bar ne convient.', 'Votre bar ne contient pas encore de gin.', 'Cela n’a pas fonctionné. Réessayez.', 'Pas de suggestion IA sans votre accord.', 'entamé', 'Rafraîchissant', 'Soirée d’été', 'Cosy', 'Invités', 'Apéritif', 'Après le dîner'],
+  pl: ['Co dziś zmiksować?', 'Co dziś zmiksować?', 'AI wybiera z Twojego baru i woli otwarte giny oraz te dawno niepite. Zużywa jedno wywołanie AI.', 'Życzenie (opcjonalnie), np. coś owocowego', 'Zaproponuj gin', 'Szukam …', 'Nic z Twojego baru tu nie pasuje.', 'W Twoim barze nie ma jeszcze ginu.', 'Nie udało się. Spróbuj ponownie.', 'Bez Twojej zgody nie ma propozycji AI.', 'otwarty', 'Orzeźwiające', 'Letni wieczór', 'Przytulnie', 'Goście', 'Aperitif', 'Po kolacji'],
+  hu: ['Mit keverjek ma?', 'Mit keverjek ma?', 'Az MI a bárodból választ, és előnyben részesíti a felbontott és rég nem ivott gineket. Egy MI-hívást használ.', 'Kívánság (nem kötelező), pl. valami gyümölcsös', 'Gin ajánlása', 'Keresem …', 'A bárodból semmi nem illik ehhez.', 'A bárodban még nincs gin.', 'Ez nem sikerült. Próbáld újra.', 'Hozzájárulás nélkül nincs MI-ajánlás.', 'felbontva', 'Frissítő', 'Nyári este', 'Meghitt', 'Vendégek', 'Aperitif', 'Vacsora után'],
+  cs: ['Co si dnes namíchat?', 'Co si dnes namíchat?', 'AI vybírá z tvého baru a upřednostňuje otevřené giny a ty, které jsi dlouho nepil. Použije jedno volání AI.', 'Přání (volitelné), např. něco ovocného', 'Navrhnout gin', 'Hledám …', 'Nic z tvého baru se k tomu nehodí.', 'V baru zatím nemáš žádný gin.', 'Nepovedlo se to. Zkus to znovu.', 'Bez souhlasu není návrh od AI.', 'otevřený', 'Osvěžující', 'Letní večer', 'Útulně', 'Hosté', 'Aperitiv', 'Po večeři'],
+  sk: ['Čo si dnes namiešať?', 'Čo si dnes namiešať?', 'AI vyberá z tvojho baru a uprednostňuje otvorené giny a tie, ktoré si dlho nepil. Použije jedno volanie AI.', 'Želanie (voliteľné), napr. niečo ovocné', 'Navrhnúť gin', 'Hľadám …', 'Nič z tvojho baru sa k tomu nehodí.', 'V bare zatiaľ nemáš žiadny gin.', 'Nepodarilo sa. Skús to znova.', 'Bez súhlasu nie je návrh od AI.', 'otvorený', 'Osviežujúce', 'Letný večer', 'Útulne', 'Hostia', 'Aperitív', 'Po večeri'],
+  ro: ['Ce prepar astăzi?', 'Ce prepar astăzi?', 'AI alege din barul tău și preferă ginurile desfăcute și cele nebăute de mult. Folosește un apel AI.', 'Dorință (opțional), de ex. ceva fructat', 'Sugerează un gin', 'Caut …', 'Nimic din barul tău nu se potrivește.', 'În barul tău nu există încă gin.', 'Nu a funcționat. Încearcă din nou.', 'Fără acordul tău nu există sugestie AI.', 'desfăcut', 'Răcoritor', 'Seară de vară', 'Intim', 'Oaspeți', 'Aperitiv', 'După cină'],
+  hr: ['Što danas miješati?', 'Što danas miješati?', 'AI bira iz tvog bara i daje prednost otvorenim ginovima i onima koje dugo nisi pio. Koristi jedan AI poziv.', 'Želja (neobavezno), npr. nešto voćno', 'Predloži gin', 'Tražim …', 'Ništa iz tvog bara tome ne odgovara.', 'U tvom baru još nema gina.', 'Nije uspjelo. Pokušaj ponovno.', 'Bez tvoje privole nema AI prijedloga.', 'otvoren', 'Osvježavajuće', 'Ljetna večer', 'Ugodno', 'Gosti', 'Aperitiv', 'Nakon večere'],
+  pt: ['O que preparo hoje?', 'O que preparo hoje?', 'A IA escolhe do teu bar e prefere gins já abertos e os que não bebes há muito. Usa uma chamada de IA.', 'Desejo (opcional), p. ex. algo frutado', 'Sugerir um gin', 'A procurar …', 'Nada no teu bar combina com isto.', 'Ainda não há gin no teu bar.', 'Não resultou. Tenta novamente.', 'Sem o teu consentimento não há sugestão da IA.', 'aberto', 'Refrescante', 'Noite de verão', 'Aconchegante', 'Convidados', 'Aperitivo', 'Depois do jantar'],
+  no: ['Hva skal jeg mikse i dag?', 'Hva skal jeg mikse i dag?', 'KI velger fra baren din og foretrekker åpnede gin og dem du ikke har drukket på lenge. Bruker ett KI-kall.', 'Ønske (valgfritt), f.eks. noe fruktig', 'Foreslå en gin', 'Leter …', 'Ingenting i baren din passer til dette.', 'Det er ingen gin i baren din ennå.', 'Det gikk ikke. Prøv igjen.', 'Ingen KI-forslag uten ditt samtykke.', 'åpnet', 'Forfriskende', 'Sommerkveld', 'Koselig', 'Gjester', 'Aperitiff', 'Etter middagen'],
+  nl: ['Wat zal ik vandaag mixen?', 'Wat zal ik vandaag mixen?', 'De AI kiest uit je bar en geeft de voorkeur aan geopende gins en gins die je lang niet hebt gedronken. Gebruikt één AI-aanroep.', 'Wens (optioneel), bijv. iets fruitigs', 'Stel een gin voor', 'Zoeken …', 'Niets in je bar past hierbij.', 'Er staat nog geen gin in je bar.', 'Dat is niet gelukt. Probeer het opnieuw.', 'Zonder je toestemming geen AI-voorstel.', 'geopend', 'Verfrissend', 'Zomeravond', 'Gezellig', 'Gasten', 'Aperitief', 'Na het eten'],
+  el: ['Τι να φτιάξω σήμερα;', 'Τι να φτιάξω σήμερα;', 'Η AI διαλέγει από το μπαρ σου και προτιμά ανοιγμένα gin και όσα δεν έχεις πιει καιρό. Χρησιμοποιεί μία κλήση AI.', 'Επιθυμία (προαιρετικά), π.χ. κάτι φρουτώδες', 'Πρότεινε gin', 'Ψάχνω …', 'Τίποτα από το μπαρ σου δεν ταιριάζει.', 'Δεν υπάρχει ακόμη gin στο μπαρ σου.', 'Δεν τα κατάφερα. Δοκίμασε ξανά.', 'Χωρίς τη συγκατάθεσή σου δεν υπάρχει πρόταση AI.', 'ανοιγμένο', 'Δροσιστικό', 'Καλοκαιρινή βραδιά', 'Ζεστή ατμόσφαιρα', 'Καλεσμένοι', 'Απεριτίφ', 'Μετά το φαγητό'],
+  uk: ['Що змішати сьогодні?', 'Що змішати сьогодні?', 'ШІ обирає з вашого бару й надає перевагу відкритим джинам і тим, що ви давно не пили. Використовує один виклик ШІ.', 'Побажання (необов’язково), наприклад щось фруктове', 'Запропонувати джин', 'Шукаю …', 'У вашому барі немає нічого відповідного.', 'У вашому барі ще немає джину.', 'Не вийшло. Спробуйте ще раз.', 'Без вашої згоди ШІ не пропонує.', 'відкрито', 'Освіжаюче', 'Літній вечір', 'Затишно', 'Гості', 'Аперитив', 'Після вечері'],
+  ja: ['今日は何を作る？', '今日は何を作る？', 'AIがあなたのバーから選びます。開栓済みや、しばらく飲んでいないジンを優先します。AIを1回使用します。', '希望（任意）例：フルーティーなもの', 'ジンを提案', '探しています…', 'あなたのバーには合うものがありません。', 'バーにまだジンがありません。', 'うまくいきませんでした。もう一度お試しください。', '同意がないとAIの提案はできません。', '開栓済み', 'さっぱり', '夏の夜', 'くつろぎ', '来客', '食前酒', '食後'],
+  ko: ['오늘은 뭘 만들까?', '오늘은 뭘 만들까?', 'AI가 내 바에서 골라 주며, 개봉한 진과 오랫동안 마시지 않은 진을 우선합니다. AI 호출 1회를 사용합니다.', '원하는 것(선택), 예: 과일 향', '진 추천', '찾는 중…', '내 바에는 어울리는 것이 없습니다.', '바에 아직 진이 없습니다.', '실패했습니다. 다시 시도해 주세요.', '동의 없이는 AI 추천을 할 수 없습니다.', '개봉함', '상쾌하게', '여름밤', '아늑하게', '손님', '식전주', '식후'],
+  zh: ['今天调什么？', '今天调什么？', 'AI 从你的酒吧中挑选，优先推荐已开瓶和很久没喝的金酒。使用一次 AI 调用。', '要求（可选），例如果香', '推荐金酒', '正在查找…', '你的酒吧里没有合适的。', '你的酒吧里还没有金酒。', '没有成功，请重试。', '未经同意无法提供 AI 推荐。', '已开瓶', '清爽', '夏夜', '惬意', '有客人', '餐前', '餐后'],
+  hi: ['आज क्या बनाऊँ?', 'आज क्या बनाऊँ?', 'AI आपके बार से चुनता है और खुली हुई तथा काफ़ी समय से न पी गई जिन को प्राथमिकता देता है। एक AI कॉल लगती है।', 'इच्छा (वैकल्पिक), जैसे कुछ फलों वाला', 'जिन सुझाएँ', 'खोज रहा है…', 'आपके बार में इसके लिए कुछ नहीं है।', 'आपके बार में अभी कोई जिन नहीं है।', 'यह नहीं हो पाया। फिर से कोशिश करें।', 'आपकी सहमति के बिना AI सुझाव नहीं मिलता।', 'खुली', 'ताज़गीभरा', 'गर्मी की शाम', 'आरामदेह', 'मेहमान', 'भोजन से पहले', 'भोजन के बाद']
+};
+['tn_btn', 'tn_title', 'tn_hint', 'tn_ph', 'tn_go', 'tn_busy', 'tn_none', 'tn_empty', 'tn_fail', 'tn_noconsent', 'tn_open', 'tn_m_refresh', 'tn_m_summer', 'tn_m_cosy', 'tn_m_guests', 'tn_m_aperitif', 'tn_m_dinner']
+  .forEach((k, i) => Object.keys(TONIGHT_I18N).forEach(l => { if (I18N[l]) I18N[l][k] = TONIGHT_I18N[l][i]; }));
+
 I18N.us = {
   photo_hint: "The photo stays on this device and is not synchronized."
 };
@@ -24005,6 +24051,7 @@ function renderKeller() {
     <div class="chip-grid two">
       <button class="filter-chip action" onclick="scStart()">🛒 ${t('sc_btn')}</button>
       <button class="filter-chip action" onclick="openTastings()">${t('tast_btn')}</button>
+      <button class="filter-chip action" style="grid-column:1/-1" onclick="openTonight()">🍸 ${t('tn_btn')}</button>
     </div>
     <div class="chip-title">${t('l_type')}<button class="filter-chip ${legendOpen?'active':''}" onclick="toggleLegend()" title="${esc(t('legend_title'))}" aria-label="${esc(t('legend_title'))}">ⓘ</button></div>
     <div class="chip-grid">${TYPES.map(ty => `<button class="filter-chip ${activeFilter===ty?'active':''}" onclick="setFilter('${ty}')">${TYPE_LABELS[ty]}</button>`).join('')}</div>
@@ -27270,6 +27317,62 @@ function aiLangName() {
   return ({ de: 'Deutsch', en: 'Englisch', es: 'Spanisch', sv: 'Schwedisch', da: 'Dänisch', fi: 'Finnisch', ru: 'Russisch', it: 'Italienisch', fr: 'Französisch',
     pl: 'Polnisch', hu: 'Ungarisch', cs: 'Tschechisch', sk: 'Slowakisch', ro: 'Rumänisch', hr: 'Kroatisch', pt: 'Portugiesisch', no: 'Norwegisch',
     nl: 'Niederländisch', el: 'Griechisch', uk: 'Ukrainisch', ja: 'Japanisch', ko: 'Koreanisch', zh: 'Chinesisch', hi: 'Hindi' })[baseLang()] || 'Englisch';
+}
+
+// ═══════════════════════════════════════
+// "Was mixe ich heute?": die KI wählt 1–3 Gins aus der eigenen Bar passend zur Stimmung
+// ═══════════════════════════════════════
+const TONIGHT_MOODS = { refresh: 'erfrischend', summer: 'Sommerabend', cosy: 'gemütlicher Abend', guests: 'Gäste sind da', aperitif: 'als Aperitif', dinner: 'nach dem Essen' };
+function openTonight() {
+  document.getElementById('tonight-moods').innerHTML = Object.keys(TONIGHT_MOODS).map(k => '<button type="button" class="occ-chip" data-mood="' + k + '" onclick="this.classList.toggle(\'active\')">' + esc(t('tn_m_' + k)) + '</button>').join('');
+  document.getElementById('tonight-wish').value = '';
+  document.getElementById('tonight-result').innerHTML = '';
+  document.getElementById('tonight-modal').classList.add('show');
+}
+// Kandidaten: angebrochene Flaschen zuerst, dann die am längsten nicht getrunkenen
+function tonightBar() {
+  const last = new Map();
+  drunkWines.forEach(d => { const k = d.name.toLowerCase() + '|' + (d.year || ''), ts = Date.parse(d.date); if (ts > (last.get(k) || 0)) last.set(k, ts); });
+  return wines.filter(w => w.type !== 'tonic' && (w.count || 1) > 0).map(w => {
+    const ts = last.get(w.name.toLowerCase() + '|' + (w.year || '')), open = !!(w.opened && w.opened.length);
+    return { w, open, ts: ts || 0, info: { id: w.id, name: w.name, style: TYPE_LABELS[w.type] || w.type, botanicals: w.grape || '', open, daysSinceDrunk: ts ? Math.max(0, Math.round((Date.now() - ts) / 864e5)) : null, stars: w.rating || null, garnish: (w.serve && w.serve.garnish) || '' } };
+  }).sort((a, b) => (b.open - a.open) || (a.ts - b.ts)).slice(0, 120);
+}
+async function tonightAsk() {
+  const go = document.getElementById('tonight-go'), out = document.getElementById('tonight-result');
+  if (go.disabled) return;
+  const bar = tonightBar();
+  if (!bar.length) { showToast(t('tn_empty')); return; }
+  const moods = [...document.querySelectorAll('#tonight-moods .occ-chip.active')].map(c => TONIGHT_MOODS[c.getAttribute('data-mood')]);
+  const wish = document.getElementById('tonight-wish').value.trim().slice(0, 120);
+  const tonics = tonicNames().slice(0, 40), home = settings.herbs.map(ingName);
+  out.innerHTML = '<span class="pair-busy">' + esc(t('tn_busy')) + '</span>';
+  go.disabled = true;
+  aiConsentDeclinedAt = 0;
+  try {
+    const resp = await aiFetch(AI_PROXY_URL, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6', max_tokens: 700,
+        system: 'Du bist ein erfahrener Barkeeper für Gin. Der Nutzer will heute einen Gin aus SEINER Bar trinken. Antworte NUR mit einem JSON-Objekt ohne Markdown. Feld: picks (Liste mit 1 bis 3 Einträgen, der beste zuerst). Jeder Eintrag hat id (genau eine id aus der Ginliste), drink (Gin & Tonic mit passendem Tonic oder ein Cocktail, höchstens 8 Wörter), garnish (höchstens 6 Wörter), glass (höchstens 3 Wörter) und why (ein Satz, höchstens 20 Wörter, warum das heute passt). Nimm ausschließlich Gins aus der Liste. Gibt es vorhandene Tonic Waters oder Zutaten zu Hause, bevorzuge diese. Wenn mehrere Gins gleich gut passen, bevorzuge angebrochene Flaschen (open) und lange nicht getrunkene (daysSinceDrunk groß oder null), ohne dafür die Stimmung zu vernachlässigen. Schreibe drink, garnish, glass und why in der Sprache: ' + aiLangName() + '.',
+        messages: [{ role: 'user', content: 'Stimmung: ' + (moods.join(', ') || 'keine Angabe') + (wish ? '\nWunsch: ' + wish : '') + '\nVorhandene Tonic Waters: ' + (tonics.join('; ') || '(keine)') + '\nZutaten zu Hause: ' + (home.join(', ') || '(keine Angabe)') + '\nGinliste (JSON): ' + JSON.stringify(bar.map(x => x.info)) }]
+      })
+    });
+    const info = aiJsonFrom(await aiJson(resp));
+    const seen = new Set(), picks = [];
+    (Array.isArray(info.picks) ? info.picks : []).forEach(p => {
+      const hit = p && bar.find(x => x.w.id === String(p.id));
+      if (!hit || seen.has(hit.w.id) || !cleanStr(p.why, 200).trim()) return;
+      seen.add(hit.w.id);
+      picks.push({ hit, drink: cleanStr(p.drink, 80).trim(), garnish: cleanStr(p.garnish, 60).trim(), glass: cleanStr(p.glass, 40).trim(), why: cleanStr(p.why, 200).trim() });
+    });
+    out.innerHTML = picks.length ? picks.slice(0, 3).map(x => '<div class="stats-card tonight-pick" onclick="closeModal(\'tonight-modal\');goToWine(\'' + x.hit.w.id + '\')"><div><span class="tp-name">' + esc(x.hit.w.name) + '</span>' + (x.hit.open ? '<span class="tp-tag" style="color:var(--gold)">' + esc(t('tn_open')) + '</span>' : '') + '</div><div class="tp-why" style="font-weight:700">' + esc([x.drink, x.garnish, x.glass].filter(Boolean).join(' · ')) + '</div><div class="tp-why">' + esc(x.why) + '</div></div>').join('')
+      : '<div class="stats-card" style="color:var(--text-muted);font-size:13px">' + esc(t('tn_none')) + '</div>';
+  } catch (e) {
+    out.innerHTML = '';
+    if (e && e.noConsent) showToast(t('tn_noconsent')); else if (!(e && e.noCredits)) showToast(t('tn_fail'));
+  }
+  go.disabled = false;
 }
 
 // ---- Katalog: Kräuter, Früchte, Gewürze (Namen: I18N ing_<id>) ----
