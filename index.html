@@ -3890,7 +3890,7 @@ async function refreshCredits() {
   } catch (e) { /* offline: Anzeige bleibt wie sie ist */ }
 }
 // Einwilligung: Fotos und Weinnamen gehen für die Auswertung an Anthropic (USA). Einmal bestätigen, danach nicht mehr fragen.
-const AI_CONSENT_KEY = 'wk_ai_consent';
+const AI_CONSENT_KEY = 'wk_ai_consent_v2';   // v2: Text nennt auch Bar-Liste, Bewertungen, Wunsch
 let aiConsentDeclinedAt = 0;
 function hasAiConsent() { try { return localStorage.getItem(AI_CONSENT_KEY) === '1'; } catch (e) { return false; } }
 function ensureAiConsent() {
@@ -23215,6 +23215,36 @@ const TONIGHT_I18N = {
 };
 ['tn_btn', 'tn_title', 'tn_hint', 'tn_ph', 'tn_go', 'tn_busy', 'tn_none', 'tn_empty', 'tn_fail', 'tn_noconsent', 'tn_open', 'tn_m_refresh', 'tn_m_summer', 'tn_m_cosy', 'tn_m_guests', 'tn_m_aperitif', 'tn_m_dinner']
   .forEach((k, i) => Object.keys(TONIGHT_I18N).forEach(l => { if (I18N[l]) I18N[l][k] = TONIGHT_I18N[l][i]; }));
+
+// Gültiger Einwilligungstext (ersetzt ai_consent aus den Sprachblöcken): nennt alles, was KI-Funktionen senden.
+// Ändert sich der Umfang erneut, auch AI_CONSENT_KEY hochzählen, damit neu gefragt wird.
+const AI_CONSENT_I18N = {
+  de: 'Für die KI-Funktionen werden das Foto bzw. die nötigen Angaben über unseren Server an Anthropic (Claude, USA) zur Auswertung gesendet, z. B. Gin-Namen, Botanicals, Bewertungen, Tage seit dem letzten Trinken, deine Tonics, Kräuter und dein Wunsch. Dein Name und Kontodaten werden nicht übermittelt. Einverstanden?',
+  en: 'For the AI features, the photo or the required details are sent via our server to Anthropic (Claude, USA) for analysis, e.g. gin names, botanicals, ratings, days since you last drank them, your tonics, herbs and your wish. Your name and account details are not sent. Agree?',
+  es: 'Para las funciones de IA, la foto o los datos necesarios se envían a través de nuestro servidor a Anthropic (Claude, EE. UU.) para su análisis, p. ej. nombres de ginebras, botánicos, valoraciones, días desde la última vez que las tomaste, tus tónicas, hierbas y tu deseo. No se transmiten tu nombre ni datos de cuenta. ¿Aceptas?',
+  sv: 'För AI-funktionerna skickas fotot eller de uppgifter som behövs via vår server till Anthropic (Claude, USA) för analys, t.ex. ginnamn, botanicals, betyg, dagar sedan du senast drack dem, dina tonic, örter och ditt önskemål. Ditt namn och kontouppgifter överförs inte. Godkänner du?',
+  da: 'Til AI-funktionerne sendes fotoet eller de nødvendige oplysninger via vores server til Anthropic (Claude, USA) til analyse, fx ginnavne, botanicals, bedømmelser, dage siden du sidst drak dem, dine tonics, urter og dit ønske. Dit navn og kontooplysninger overføres ikke. Accepterer du?',
+  fi: 'Tekoälytoimintoja varten kuva tai tarvittavat tiedot lähetetään palvelimemme kautta Anthropicille (Claude, USA) analysoitavaksi, esim. ginien nimet, kasviaineet, arviot, päivät viime nauttimisesta, tonicisi, yrttisi ja toiveesi. Nimeäsi tai tilitietoja ei lähetetä. Hyväksytkö?',
+  ru: 'Для функций ИИ фото или необходимые данные отправляются через наш сервер в Anthropic (Claude, США) для анализа, например названия джинов, ботаникалы, оценки, дни с последнего употребления, ваши тоники, травы и пожелание. Ваше имя и данные аккаунта не передаются. Согласны?',
+  it: 'Per le funzioni IA, la foto o i dati necessari vengono inviati tramite il nostro server ad Anthropic (Claude, USA) per l’analisi, p. es. nomi dei gin, botaniche, valutazioni, giorni dall’ultima bevuta, le tue toniche, le erbe e il tuo desiderio. Il tuo nome e i dati dell’account non vengono trasmessi. Accetti?',
+  fr: 'Pour les fonctions IA, la photo ou les informations nécessaires sont envoyées via notre serveur à Anthropic (Claude, États-Unis) pour analyse, p. ex. noms des gins, botaniques, notes, jours depuis votre dernière dégustation, vos tonics, herbes et votre envie. Votre nom et vos données de compte ne sont pas transmis. Accepter ?',
+  pl: 'W funkcjach AI zdjęcie lub potrzebne dane są wysyłane przez nasz serwer do Anthropic (Claude, USA) w celu analizy, np. nazwy ginów, składniki botaniczne, oceny, liczba dni od ostatniego picia, Twoje toniki, zioła i życzenie. Twoje imię ani dane konta nie są przesyłane. Zgadzasz się?',
+  hu: 'Az MI-funkciókhoz a fotót vagy a szükséges adatokat a szerverünkön keresztül elemzésre elküldjük az Anthropicnak (Claude, USA), pl. gin-nevek, botanikai összetevők, értékelések, az utolsó fogyasztás óta eltelt napok, a tonikjaid, fűszernövényeid és a kívánságod. A neved és fiókadataid nem kerülnek átadásra. Egyetértesz?',
+  cs: 'Pro funkce AI se fotografie nebo potřebné údaje odesílají přes náš server společnosti Anthropic (Claude, USA) k analýze, např. názvy ginů, botanické složky, hodnocení, dny od posledního pití, tvoje toniky, bylinky a přání. Tvoje jméno ani údaje o účtu se nepřenášejí. Souhlasíš?',
+  sk: 'Pre funkcie AI sa fotografia alebo potrebné údaje odosielajú cez náš server spoločnosti Anthropic (Claude, USA) na analýzu, napr. názvy ginov, botanické zložky, hodnotenia, dni od posledného pitia, tvoje toniky, bylinky a želanie. Tvoje meno ani údaje o účte sa neprenášajú. Súhlasíš?',
+  ro: 'Pentru funcțiile AI, fotografia sau datele necesare sunt trimise prin serverul nostru către Anthropic (Claude, SUA) pentru analiză, de ex. numele ginurilor, botanicele, evaluările, zilele de când le-ai băut ultima dată, apele tonice, ierburile și dorința ta. Numele tău și datele de cont nu se transmit. Ești de acord?',
+  hr: 'Za AI funkcije fotografija ili potrebni podaci šalju se putem našeg poslužitelja tvrtki Anthropic (Claude, SAD) na analizu, npr. nazivi ginova, botanički sastojci, ocjene, dani od zadnjeg pijenja, tvoji toniki, začinsko bilje i tvoja želja. Tvoje ime i podaci o računu ne prenose se. Slažeš li se?',
+  pt: 'Para as funções de IA, a foto ou os dados necessários são enviados através do nosso servidor para a Anthropic (Claude, EUA) para análise, p. ex. nomes de gins, botânicos, avaliações, dias desde que os bebeste, as tuas tónicas, ervas e o teu desejo. O teu nome e dados de conta não são transmitidos. Concordas?',
+  no: 'For KI-funksjonene sendes bildet eller de nødvendige opplysningene via serveren vår til Anthropic (Claude, USA) for analyse, f.eks. ginnavn, botanicals, vurderinger, dager siden du sist drakk dem, tonicene dine, urter og ønsket ditt. Navnet ditt og kontoopplysninger overføres ikke. Godtar du?',
+  nl: 'Voor de AI-functies worden de foto of de benodigde gegevens via onze server naar Anthropic (Claude, VS) gestuurd voor analyse, bijv. ginnamen, botanicals, beoordelingen, dagen sinds je ze voor het laatst dronk, je tonics, kruiden en je wens. Je naam en accountgegevens worden niet doorgegeven. Akkoord?',
+  el: 'Για τις λειτουργίες AI, η φωτογραφία ή τα απαραίτητα στοιχεία αποστέλλονται μέσω του διακομιστή μας στην Anthropic (Claude, ΗΠΑ) για ανάλυση, π.χ. ονόματα gin, βοτανικά, βαθμολογίες, ημέρες από την τελευταία κατανάλωση, τα tonic, τα βότανα και η επιθυμία σας. Το όνομά σας και στοιχεία λογαριασμού δεν διαβιβάζονται. Συμφωνείτε;',
+  uk: 'Для функцій ШІ фото або потрібні дані надсилаються через наш сервер до Anthropic (Claude, США) для аналізу, наприклад назви джинів, ботанікали, оцінки, дні з останнього вживання, ваші тоніки, трави та побажання. Ваше ім’я та дані облікового запису не передаються. Погоджуєтесь?',
+  ja: 'AI機能では、写真または必要な情報が当社サーバー経由でAnthropic（Claude、米国）に送信され、解析されます（例：ジン名、ボタニカル、評価、最後に飲んでからの日数、トニック、ハーブ、ご希望）。あなたの氏名やアカウント情報は送信されません。同意しますか？',
+  ko: 'AI 기능에서는 사진 또는 필요한 정보가 당사 서버를 통해 Anthropic(Claude, 미국)으로 전송되어 분석됩니다(예: 진 이름, 보태니컬, 평점, 마지막으로 마신 뒤 지난 날수, 토닉, 허브, 원하는 것). 사용자의 이름과 계정 정보는 전송되지 않아요. 동의하시나요?',
+  zh: '使用 AI 功能时，照片或所需信息会通过我们的服务器发送至 Anthropic（Claude，美国）进行分析，例如金酒名称、植物原料、评分、距上次饮用的天数、你的汤力水、香草和你的要求。不会传输你的姓名或账户信息。是否同意？',
+  hi: 'AI सुविधाओं के लिए फ़ोटो या ज़रूरी जानकारी हमारे सर्वर के ज़रिए विश्लेषण हेतु Anthropic (Claude, USA) को भेजी जाती है, जैसे जिन के नाम, बोटैनिकल्स, रेटिंग, पिछली बार पीने के बाद के दिन, आपके टॉनिक, जड़ी-बूटियाँ और आपकी इच्छा। आपका नाम और खाता जानकारी नहीं भेजी जाती। सहमत हैं?'
+};
+Object.keys(AI_CONSENT_I18N).forEach(l => { if (I18N[l]) I18N[l].ai_consent = AI_CONSENT_I18N[l]; });
 
 I18N.us = {
   photo_hint: "The photo stays on this device and is not synchronized."
