@@ -23823,7 +23823,8 @@ function tastFinishDo() {
   });
   x.status = 'done'; x.doneAt = new Date().toISOString();
   save(); saveDrunk(); saveTastings();
-  tastView.mode = 'result'; renderTasting();
+  // nach dem Abschluss alle Fenster zu; das Ergebnis steht weiter unter den Proben
+  document.querySelectorAll('.modal-overlay.show').forEach(o => closeModal(o.id));
   showToast(t('tast_finished'));
   try { rerenderActive(); } catch (e) {}
 }
