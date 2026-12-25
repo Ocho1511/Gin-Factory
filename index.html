@@ -1698,6 +1698,7 @@ input[type="file"] { display: none; }
       🔖  Barcode scannen
     </button>
     <input type="hidden" id="f-ean">
+    <div id="f-ean-show" style="display:none;margin:6px 0;font-size:12px;font-weight:600;color:var(--text-muted)"></div>
     <div class="barcode-miss" id="barcode-miss" style="display:none">
       <div data-i18n="barcode_miss_text">Dieser Barcode steht nicht in der Datenbank. Die Nummer wird trotzdem am Gin gespeichert, damit die Flasche beim nächsten Scan erkannt wird. Jetzt das Etikett fotografieren?</div>
       <button type="button" class="scan-btn" onclick="barcodeMissScan()" data-i18n="m_scan">📷  Etikett scannen (KI)</button>
@@ -3313,6 +3314,7 @@ function scToCellar() {
   closeModal('sc-modal');
   openAddModal();
   document.getElementById('f-ean').value = c.ean;
+  showFormEan();
   document.getElementById('f-name').value = src.name || '';
   if (src.type && VALID_TYPES.includes(src.type)) document.getElementById('f-type').value = src.type;
   if (c.cellarWine && !c.info) {   // schon in der Sammlung: Stammdaten übernehmen
@@ -24788,6 +24790,7 @@ function editWine(id) {
   document.getElementById('f-price').value = w.price||'';
   document.getElementById('f-image').value = urlImage(w) || '';
   document.getElementById('f-ean').value = w.ean || '';
+  showFormEan();
   document.getElementById('f-photo').value = w.photo || '';
   document.getElementById('f-photo-where').value = w.photoCloud ? 'cloud' : 'local';
   formPhotoPending = null;
@@ -24996,6 +24999,7 @@ function openAddModal() {
   editId = null;
   lastAutoLookupKey = '';
   ['f-name','f-year','f-region','f-country','f-grape','f-loc-regal','f-loc-ebene','f-loc-platz','f-note','f-abv','f-size','f-value','f-nose','f-palate','f-finish','f-score','f-tonic','f-price','f-image','f-ean','f-photo'].forEach(id => document.getElementById(id).value = '');
+  showFormEan();
   serveWriteForm(null);
   updateImagePreview();
   if (formPhotoPending) photoDel(formPhotoPending);
@@ -25324,7 +25328,7 @@ async function handleScan0(e) {
     const text = data.content?.find(b => b.type==='text')?.text || '{}';
     let info;
     try { info = JSON.parse(text.replace(/```json?|```/g,'')); } catch { info = {}; } if (tok !== formToken) return;
-    if (!scanKindOk(info)) { if (!editId) document.getElementById('f-ean').value = ''; return; }
+    if (!scanKindOk(info)) { if (!editId) { document.getElementById('f-ean').value = ''; showFormEan(); } return; }
     if (info.name) document.getElementById('f-name').value = info.name;
     if (info.year) document.getElementById('f-year').value = info.year;
     if (info.type) document.getElementById('f-type').value = info.type;
@@ -25353,6 +25357,12 @@ function validEan(s) {
   let sum = 0;
   for (let i = d.length - 1, w = 3; i >= 0; i--, w = 4 - w) sum += d[i] * w;
   return (10 - (sum % 10)) % 10 === check;
+}
+// gescannten Barcode im Formular sichtbar machen
+function showFormEan() {
+  const v = document.getElementById('f-ean').value, el = document.getElementById('f-ean-show');
+  el.textContent = v ? 'EAN ' + v + ' ✓' : '';
+  el.style.display = v ? 'block' : 'none';
 }
 function loadScriptOnce(src) {
   return new Promise((resolve, reject) => {
@@ -25432,7 +25442,10 @@ async function scanBarcodeForWine0() {
     askStoreAfterAdd(have.id);
     return;
   }
-  document.getElementById('f-ean').value = ean;   // wird mit dem Wein gespeichert: beim nächsten Scan kennt die App die Flasche
+  const eanField = document.getElementById('f-ean'), prevEan = eanField.value, recId = editId;
+  if (recId && prevEan && prevEan !== ean && !confirm(t('sc_assign_replace'))) return;
+  eanField.value = ean;   // wird mit dem Wein gespeichert: beim nächsten Scan kennt die App die Flasche
+  showFormEan();
   const tok = formToken;
   let auto = false;
   beginSingleProgress(t('barcode_looking'));
@@ -25443,7 +25456,7 @@ async function scanBarcodeForWine0() {
     if (tok !== formToken) return;
     if (!d.found) { showBarcodeMiss(true); return; }
     const bk = barcodeKind(d);
-    if (bk === 'no') { document.getElementById('f-ean').value = ''; showToast(t('kind_only')); return; }
+    if (bk === 'no') { eanField.value = prevEan; showFormEan(); showToast(t('kind_only')); return; }
     if (bk === 'unsure') { showBarcodeMiss(true); showToast(t('kind_photo')); return; }   // das Etikettfoto entscheidet, der Barcode bleibt für den Gin erhalten
     if (d.kind === 'tonic') d.type = 'tonic';
     // Gin-Factory: der Server-Filter 'notWine' gilt nur für Wein und wird ignoriert
@@ -25461,7 +25474,12 @@ async function scanBarcodeForWine0() {
     }
   } catch (e) {
     showToast(t('barcode_error'));
-  } finally { endSingleProgress(); }
+  } finally {
+    endSingleProgress();
+    // beim Bearbeiten gehört der Barcode sofort zum Datensatz, auch ohne "Speichern"
+    const rec = recId && eanField.value === ean && wines.find(w => w.id === recId);
+    if (rec) { rec.ean = ean; save(); }
+  }
   // Wie nach dem Etikett-Scan: nachschlagen (auch den Typ, den der Barcode meist nicht liefert), danach Perfect Serve
   if (auto && tok === formToken) autoLookupAfterScan(document.getElementById('f-type').value !== 'tonic').then(() => autoServeAfterScan(tok));
 }
