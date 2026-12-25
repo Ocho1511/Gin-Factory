@@ -70,7 +70,7 @@
 <!-- ───────────────── 2 ───────────────── -->
 <h2 id="add">2. Adăugarea unui gin și a unei ape tonice</h2>
 
-<p>Apasă <kbd>+</kbd> în Bar. Există mai multe moduri de a adăuga un gin – pot fi combinate.</p>
+<p>Apasă <kbd>+</kbd> în Bar. Există mai multe moduri de a adăuga un gin – pot fi combinate. După apăsare, aplicația întreabă cum vrei să adaugi sticla: <em>Scanează eticheta (IA)</em>, <em>Scanează codul de bare / QR</em> sau <em>Introdu manual</em>. Dacă opțiunea <em>Scanează direct la adăugare</em> este dezactivată în setări, se deschide direct formularul.</p>
 <h3>a) Manual</h3>
 <p>Completează câmpurile: <strong>Nume / Distilerie, Anul îmbutelierii, Sticle, Stoc (Min și Max), Stil de gin, Regiune, Țară, Botanice, ABV (% vol.), Apă tonică potrivită, Perfect serve, Loc de depozitare, Preț, Fotografie proprie, Evaluare, Notă</strong>. Doar numele este obligatoriu. <em>Salvează</em> creează ginul.</p>
 <ul>
@@ -89,6 +89,7 @@
 <li>Dacă sticla este deja în Bar, aplicația întreabă dacă adaugi încă o sticlă – o metodă rapidă de a crește numărul când mai cumperi.</li>
 <li>Dacă codul de bare <strong>nu</strong> este în baza de date (frecvent la distilerii mici), apare un indiciu cu butonul <em>Scanează eticheta (IA)</em>. Numărul este totuși salvat împreună cu ginul, astfel încât sticla să fie recunoscută imediat data viitoare.</li>
 </ul>
+<p>Se pot scana și <strong>coduri QR</strong>, dacă conțin numărul de articol (link GS1). Un cod QR care duce doar la un site nu are număr – atunci fotografiază eticheta (<em>Scanează eticheta (IA)</em>). O sticlă pe care aplicația o cunoaște deja (și din lista de dorințe sau deja terminată) este recunoscută fără baza de produse. La editarea unui gin, scanarea doar îi atribuie numărul.</p>
 <h3>d) Caută gin (AI)</h3>
 <p><em>Caută gin (AI)</em> lasă IA să caute pe web regiunea, țara, botanicele, ABV-ul, prețul mediu actual și – în versiunea web – o imagine a sticlei. Câmpurile pe care le-ai completat deja nu sunt suprascrise. Acest lucru se întâmplă și automat odată ce ai introdus numele și nu există încă un preț.</p>
 <div class="note">Aplicația pentru iPhone nu încarcă imagini ale sticlelor de pe internet (regulă App Store). În schimb poți face propriile fotografii.</div>
@@ -172,7 +173,7 @@
 
 <p>Butonul <em>+</em> te ghidează prin câțiva pași pentru a adăuga o sticlă.</p>
 <ul>
-<li><strong>Scanare cu +:</strong> După ce apeși <em>+</em>, camera pornește imediat pentru scanarea etichetei. Dacă anulezi, rămâi în formular și introduci datele manual. Dacă preferi să introduci mereu manual, dezactivează opțiunea din <em>Setări → Scanează direct la adăugare</em>.</li>
+<li><strong>Alegere la +:</strong> După ce apeși <em>+</em>, alegi între <em>Scanează eticheta (IA)</em>, <em>Scanează codul de bare / QR</em> și <em>Introdu manual</em>. Dacă preferi să ajungi direct la formular, dezactivează opțiunea din <em>Setări → Scanează direct la adăugare</em>.</li>
 <li><strong>Nivel de umplere (obligatoriu):</strong> Câmpul este setat la 1 (plină). Introdu 0,5 pentru pe jumătate plină sau 0,25 pentru un sfert; funcționează și procente precum 50. Apasă <em>Enter</em> sau <em>OK ›</em> pentru a continua.</li>
 <li><strong>Loc de depozitare (opțional):</strong> Raftul, nivelul și locul sunt completate cu ultimul loc folosit. Le poți modifica. Într-un loc încap oricâte sticle. Poți salva și fără loc (lasă goală alegerea raftului) și așeza sticla mai târziu. Rafturile se creează în <em>Setări</em>.</li>
 <li><strong>De la un câmp la altul:</strong> După nivelul de umplere, cursorul sare la raft, apoi la nivel, apoi la loc și, în final, la butonul <em>Salvează</em>. Nu se salvează nimic până nu îl apeși.</li>
@@ -323,7 +324,7 @@
 <li><strong>Limbă:</strong> 25 de variante de limbă, inclusiv germană, engleză, engleză (US) și multe altele. <strong>Moneda se schimbă automat</strong> (suedeză → coroană, engleză (US) → US $, engleză (UK) → £). Exemplu: când treci la suedeză, aplicația trece la SEK și întreabă dacă să <strong>convertească toate prețurile la cursul de astăzi al Băncii Centrale Europene</strong> („OK”) sau doar să schimbe eticheta („Anulează”). Nu există cursuri pentru RUB și UAH. Poți schimba moneda manual oricând.</li>
 <li><strong>Confetti și sunet la băut:</strong> ambele, doar confetti sau dezactivat.</li>
 <li><strong>Font:</strong> zece fonturi la alegere.</li>
-<li><strong>Scanează direct la adăugare:</strong> <em>Pornit – camera pornește cu +</em> sau <em>Oprit – completez formularul manual</em>.</li>
+<li><strong>Scanează direct la adăugare:</strong> <em>Da – alegere la +</em> sau <em>Oprit – completez formularul manual</em>.</li>
 <li><strong>🖼️ Atribuie mai multe fotografii:</strong> alege mai multe imagini din bibliotecă sau din fișiere și atribuie-le pe rând sticlelor tale (<em>Atribuie</em> sau <em>Omite</em>). Dacă numele fișierului se potrivește cu un gin, acesta este preselectat; 📷 marchează ginurile care au deja o fotografie (va fi înlocuită). Aceste fotografii nu sunt decupate și nu sunt trimise la IA.</li>
 </ul>
 <h3>Stocare</h3>

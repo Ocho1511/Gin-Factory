@@ -70,7 +70,7 @@
 <!-- ───────────────── 2 ───────────────── -->
 <h2 id="add">2. Ginek és tonikok hozzáadása</h2>
 
-<p>Koppints a <kbd>+</kbd> gombra a bárban. Többféleképpen is hozzáadhatsz egy ginet – ezek kombinálhatók.</p>
+<p>Koppints a <kbd>+</kbd> gombra a bárban. Többféleképpen is hozzáadhatsz egy ginet – ezek kombinálhatók. Koppintás után az alkalmazás megkérdezi, hogyan szeretnéd hozzáadni az üveget: <em>Címke beolvasása (MI)</em>, <em>Vonalkód beolvasása / QR</em> vagy <em>Beírás kézzel</em>. Ha a beállításokban az <em>Azonnali szkennelés hozzáadáskor</em> ki van kapcsolva, rögtön az űrlap nyílik meg.</p>
 <h3>a) Kézzel</h3>
 <p>Töltsd ki a mezőket: <strong>Név / Szeszfőzde, Palackozás éve, Palackok, Gin stílusa, Régió, Ország, Botanikumok, ABV (% vol.), Illő tonik, Perfect serve, Tárolóhely, Ár, Értékelés, Megjegyzés</strong>. Csak a név kötelező. A <em>Mentés</em> létrehozza a ginet.</p>
 <ul>
@@ -89,6 +89,7 @@
 <li>Ha az üveg már szerepel a bárban, az alkalmazás megkérdezi: „Hozzáadsz még egy palackot?” – gyors módja annak, hogy növeld a darabszámot, ha többet vásárolsz.</li>
 <li>Ha a vonalkód <strong>nincs</strong> az adatbázisban (kisebb szeszfőzdéknél gyakori), megjelenik egy tipp a <em>Címke beolvasása (MI)</em> gombbal. A szám ettől még elmentődik a ginnel, így legközelebb az üveget azonnal felismeri.</li>
 </ul>
+<p><strong>QR-kódot</strong> is beolvashatsz, ha tartalmazza a cikkszámot (GS1-link). A csak weboldalra mutató QR-kódban nincs szám – ilyenkor fényképezd le a címkét (<em>Címke beolvasása (MI)</em>). Az alkalmazás által már ismert üveget (a kívánságlistáról vagy egy már elfogyottat is) a termékadatbázis nélkül felismeri. Gin szerkesztésekor a beolvasás egyszerűen hozzárendeli a számot.</p>
 <h3>d) Gin keresése (MI)</h3>
 <p>A <em>Gin keresése (MI)</em> funkcióval az MI az interneten keresi a régiót, az országot, a botanikumokat, az ABV-t, az aktuális átlagárat és – a webes változatban – egy palackképet. A már kitöltött mezőket nem írja felül. Ez automatikusan is megtörténik, ha megadtad a nevet és az évet, és még nincs ár.</p>
 <div class="note">Az iPhone-alkalmazás nem tölt le palackképeket az internetről (App Store-szabály). Helyette készíthetsz saját fotókat.</div>
@@ -168,7 +169,7 @@
 
 <p>A <em>+</em> néhány lépésben végigvezet egy palack hozzáadásán.</p>
 <ul>
-<li><strong>Szkennelés a +-szal:</strong> A <em>+</em> megérintése után a kamera azonnal elindul a címke szkenneléséhez. Ha megszakítod, az űrlapon maradsz, és kézzel adod meg az adatokat. Ha inkább mindig kézzel írnál be mindent, kapcsold ki itt: <em>Beállítások → Azonnali szkennelés hozzáadáskor</em>.</li>
+<li><strong>Választás a + gombbal:</strong> A <em>+</em> megérintése után választhatsz: <em>Címke beolvasása (MI)</em>, <em>Vonalkód beolvasása / QR</em> vagy <em>Beírás kézzel</em>. Ha inkább rögtön az űrlapot szeretnéd, kapcsold ki itt: <em>Beállítások → Azonnali szkennelés hozzáadáskor</em>.</li>
 <li><strong>Töltöttségi szint (kötelező):</strong> A mező értéke 1 (tele). Írj be 0,5-öt félig teli palackhoz vagy 0,25-öt negyedhez; százalék, például 50, szintén megadható. A folytatáshoz nyomd meg a <em>Return</em> gombot vagy az <em>OK ›</em> gombot.</li>
 <li><strong>Tárolóhely (nem kötelező):</strong> A polc, a szint és a hely előre ki van töltve az utoljára használt hellyel. Megváltoztathatod őket. Egy helyre tetszőleges számú palack elfér. Hely nélkül is menthetsz (hagyd üresen a polcválasztást), és a palackot később is elhelyezheted. Polcot itt hozhatsz létre: <em>Beállítások</em>.</li>
 <li><strong>Mezőről mezőre:</strong> A töltöttségi szint után a kurzor a polcra ugrik, majd a szintre, a helyre, végül a <em>Mentés</em> gombra. Addig semmi nem mentődik, amíg meg nem érinted.</li>
@@ -337,7 +338,7 @@
 <li><strong>Nyelv:</strong> 25 nyelvi változat, köztük német, angol, angol (US) és sok más. <strong>A pénznem automatikusan változik</strong> (svéd → korona, angol (US) → US $, angol (UK) → £). Példa: ha svédre váltasz, az alkalmazás SEK-re vált, és megkérdezi, hogy <strong>az összes árat átszámítsa-e a mai Európai Központi Banki árfolyamon</strong> („OK”), vagy csak a jelölést módosítsa („Mégse”). RUB-ra és UAH-ra nincs árfolyam. A pénznemet bármikor kézzel is módosíthatod.</li>
 <li><strong>Konfetti és hang ivásnál:</strong> mindkettő, csak konfetti, vagy kikapcsolva.</li>
 <li><strong>Betűtípus:</strong> tíz betűtípus közül választhatsz.</li>
-<li><strong>Azonnali szkennelés hozzáadáskor:</strong> <em>Be – a kamera a +-ra indul</em> vagy <em>Ki – az űrlap kézi kitöltése</em>.</li>
+<li><strong>Azonnali szkennelés hozzáadáskor:</strong> <em>Be – választás a + gombbal</em> vagy <em>Ki – az űrlap kézi kitöltése</em>.</li>
 <li><strong>🖼️ Több fotó hozzárendelése:</strong> válassz több képet a fotótárból vagy a fájlok közül, és rendeld őket egymás után a palackjaidhoz (<em>Hozzárendel</em> vagy <em>Kihagyás</em>). Ha a fájlnév illik egy ginhez, az előre ki van választva; a 📷 azokat a gineket jelöli, amelyeknek már van fotójuk (ezt lecseréli). Ezek a fotók nincsenek körbevágva, és nem kerülnek az MI-hez.</li>
 </ul>
 <h3>Tárolás helye</h3>

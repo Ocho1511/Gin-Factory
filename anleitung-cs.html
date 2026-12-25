@@ -70,7 +70,7 @@
 <!-- ───────────────── 2 ───────────────── -->
 <h2 id="add">2. Přidání ginů a toniků</h2>
 
-<p>V baru klepněte na <kbd>+</kbd>. Gin lze přidat několika způsoby – ty se dají kombinovat.</p>
+<p>V baru klepněte na <kbd>+</kbd>. Gin lze přidat několika způsoby – ty se dají kombinovat. Po klepnutí se aplikace zeptá, jak chcete láhev přidat: <em>Naskenovat etiketu (AI)</em>, <em>Naskenovat čárový kód / QR</em> nebo <em>Zadat ručně</em>. Pokud je v nastavení volba <em>Při přidání ihned skenovat</em> vypnutá, otevře se rovnou formulář.</p>
 <h3>a) Ručně</h3>
 <p>Vyplňte pole: <strong>Název / Destilerie, Rok stáčení, Lahve, Styl ginu, Region, Země, Botanicals, ABV (% vol.), Vhodný tonik, Perfect serve, Místo uložení, Cena, Hodnocení, Poznámka</strong>. Povinný je pouze název. <em>Uložit</em> gin vytvoří.</p>
 <ul>
@@ -89,6 +89,7 @@
 <li>Pokud je láhev už v baru, aplikace se zeptá „Přidat další láhev?“ – rychlý způsob, jak zvýšit počet při dalším nákupu.</li>
 <li>Pokud čárový kód v databázi <strong>není</strong> (časté u menších destilerií), objeví se nápověda s tlačítkem <em>Naskenovat etiketu (AI)</em>. Číslo se přesto uloží ke ginu, takže láhev se příště pozná hned.</li>
 </ul>
+<p>Skenovat lze i <strong>QR kódy</strong>, pokud obsahují číslo výrobku (odkaz GS1). QR kód, který vede jen na web, žádné číslo nemá – vyfoťte pak etiketu (<em>Naskenovat etiketu (AI)</em>). Láhev, kterou aplikace už zná (i ze seznamu přání nebo už vypitou), se pozná bez databáze produktů. Při úpravě ginu se skenováním číslo jednoduše přiřadí k němu.</p>
 <h3>d) Vyhledat gin (AI)</h3>
 <p><em>Vyhledat gin (AI)</em> nechá AI vyhledat na webu region, zemi, botanicals, ABV, aktuální průměrnou cenu a – ve webové verzi – obrázek láhve. Pole, která jste už vyplnili, se nepřepisují. Děje se to také automaticky, jakmile je zadán název a rok a ještě není cena.</p>
 <div class="note">Aplikace pro iPhone nenačítá obrázky láhví z internetu (pravidlo App Store). Místo toho můžete pořizovat vlastní fotografie.</div>
@@ -168,7 +169,7 @@
 
 <p>Tlačítko <em>+</em> tě provede přidáním lahve v několika krocích.</p>
 <ul>
-<li><strong>Sken tlačítkem +:</strong> Po klepnutí na <em>+</em> se hned spustí fotoaparát pro skenování etikety. Pokud skenování zrušíš, zůstaneš ve formuláři a údaje zadáš ručně. Pokud raději zadáváš vždy ručně, vypni to v <em>Nastavení → Při přidání ihned skenovat</em>.</li>
+<li><strong>Výběr přes +:</strong> Po klepnutí na <em>+</em> se zobrazí výběr <em>Naskenovat etiketu (AI)</em>, <em>Naskenovat čárový kód / QR</em> nebo <em>Zadat ručně</em>. Pokud chceš raději rovnou formulář, vypni to v <em>Nastavení → Při přidání ihned skenovat</em>.</li>
 <li><strong>Stav naplnění (povinné):</strong> Pole je nastaveno na 1 (plná). Pro poloprázdnou zadej 0,5, pro čtvrtinu 0,25; funguje i procento, například 50. Pokračuj klávesou <em>Enter</em> nebo tlačítkem <em>OK ›</em>.</li>
 <li><strong>Místo uložení (nepovinné):</strong> Regál, úroveň a pozice jsou předvyplněny posledním použitým místem. Můžeš je změnit. Na jedno místo se vejde libovolný počet lahví. Uložit můžeš i bez místa (nech výběr regálu prázdný) a láhev zařadit později. Regály vytvoříš v <em>Nastavení</em>.</li>
 <li><strong>Z pole do pole:</strong> Po stavu naplnění kurzor přeskočí na regál, pak na úroveň, pak na pozici a nakonec na tlačítko <em>Uložit</em>. Uloží se až po klepnutí na něj.</li>
@@ -337,7 +338,7 @@
 <li><strong>Jazyk:</strong> 25 jazykových variant, včetně němčiny, angličtiny, angličtiny (US) a mnoha dalších. <strong>Měna se mění automaticky</strong> (švédština → koruna, angličtina (US) → US $, angličtina (UK) → £). Příklad: když přepnete na švédštinu, aplikace přejde na SEK a zeptá se, zda <strong>přepočítat všechny ceny dnešním kurzem Evropské centrální banky</strong> („OK“), nebo jen změnit označení („Zrušit“). Pro RUB a UAH kurzy nejsou. Měnu můžete kdykoli změnit ručně.</li>
 <li><strong>Konfety a zvuk při pití:</strong> obojí, jen konfety, nebo vypnuto.</li>
 <li><strong>Písmo:</strong> na výběr je deset písem.</li>
-<li><strong>Při přidání ihned skenovat:</strong> <em>Zap. – fotoaparát se spustí tlačítkem +</em> nebo <em>Vyp. – formulář vyplnit ručně</em>.</li>
+<li><strong>Při přidání ihned skenovat:</strong> <em>Zapnuto – výběr přes +</em> nebo <em>Vyp. – formulář vyplnit ručně</em>.</li>
 <li><strong>🖼️ Přiřadit více fotek:</strong> vyberte několik obrázků z knihovny fotek nebo ze souborů a postupně je přiřaďte svým lahvím (<em>Přiřadit</em> nebo <em>Přeskočit</em>). Odpovídá-li název souboru nějakému ginu, je předvybraný; 📷 označuje giny, které už fotku mají (bude nahrazena). Tyto fotky se neořezávají a neposílají se do AI.</li>
 </ul>
 <h3>Úložiště</h3>

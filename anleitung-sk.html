@@ -70,7 +70,7 @@
 <!-- ───────────────── 2 ───────────────── -->
 <h2 id="add">2. Pridanie ginu a toniku</h2>
 
-<p>V Bare ťuknite na <kbd>+</kbd>. Gin môžete pridať viacerými spôsobmi – dajú sa kombinovať.</p>
+<p>V Bare ťuknite na <kbd>+</kbd>. Gin môžete pridať viacerými spôsobmi – dajú sa kombinovať. Po ťuknutí sa aplikácia opýta, ako chcete fľašu pridať: <em>Naskenovať etiketu (AI)</em>, <em>Naskenovať čiarový kód / QR</em> alebo <em>Zadať ručne</em>. Ak je v nastaveniach voľba <em>Pri pridaní ihneď skenovať</em> vypnutá, otvorí sa rovno formulár.</p>
 <h3>a) Ručne</h3>
 <p>Vyplňte polia: <strong>Názov / Destilérka, Rok plnenia, Fľaše, Zásoba (Min a Max), Štýl ginu, Región, Krajina, Botanicals, ABV (% vol.), Vhodný tonik, Perfect serve, Miesto uloženia, Cena, Vlastné foto, Hodnotenie, Poznámka</strong>. Povinný je iba názov. <em>Uložiť</em> gin vytvorí.</p>
 <ul>
@@ -89,6 +89,7 @@
 <li>Ak je fľaša už v Bare, aplikácia sa opýta, či pridať ďalšiu fľašu – rýchly spôsob, ako zvýšiť počet pri ďalšom nákupe.</li>
 <li>Ak čiarový kód v databáze <strong>nie je</strong> (časté pri menších destilériách), zobrazí sa nápoveda s tlačidlom <em>Naskenovať etiketu (AI)</em>. Číslo sa napriek tomu uloží ku ginu, takže fľašu nabudúce spoznáme hneď.</li>
 </ul>
+<p>Skenovať možno aj <strong>QR kódy</strong>, ak obsahujú číslo výrobku (odkaz GS1). QR kód, ktorý vedie iba na web, žiadne číslo nemá – vtedy odfoťte etiketu (<em>Naskenovať etiketu (AI)</em>). Fľaša, ktorú aplikácia už pozná (aj zo zoznamu želaní alebo už vypitá), sa rozpozná bez databázy produktov. Pri úprave ginu mu skenovanie jednoducho priradí číslo.</p>
 <h3>d) Vyhľadať gin (AI)</h3>
 <p><em>Vyhľadať gin (AI)</em> nechá AI vyhľadať na webe región, krajinu, botanicals, ABV, aktuálnu priemernú cenu a – vo webovej verzii – obrázok fľaše. Polia, ktoré ste už vyplnili, sa neprepisujú. Deje sa to aj automaticky, keď je zadaný názov a ešte nie je cena.</p>
 <div class="note">Aplikácia pre iPhone nenačítava obrázky fliaš z internetu (pravidlo App Store). Namiesto toho môžete robiť vlastné fotografie.</div>
@@ -172,7 +173,7 @@
 
 <p>Tlačidlo <em>+</em> ťa prevedie pridaním fľaše v niekoľkých krokoch.</p>
 <ul>
-<li><strong>Skenovanie cez +:</strong> Po ťuknutí na <em>+</em> sa hneď spustí fotoaparát na skenovanie etikety. Ak zrušíš, zostaneš vo formulári a údaje zadáš ručne. Ak radšej vždy zadávaš ručne, vypni to v <em>Nastavenia → Pri pridaní ihneď skenovať</em>.</li>
+<li><strong>Výber cez +:</strong> Po ťuknutí na <em>+</em> sa zobrazí výber <em>Naskenovať etiketu (AI)</em>, <em>Naskenovať čiarový kód / QR</em> alebo <em>Zadať ručne</em>. Ak chceš radšej rovno formulár, vypni to v <em>Nastavenia → Pri pridaní ihneď skenovať</em>.</li>
 <li><strong>Stav naplnenia (povinné):</strong> Pole je nastavené na 1 (plná). Zadaj 0,5 pre polovicu alebo 0,25 pre štvrtinu; fungujú aj percentá, napríklad 50. Pokračuj stlačením <em>Enter</em> alebo <em>OK ›</em>.</li>
 <li><strong>Miesto uloženia (nepovinné):</strong> Regál, úroveň a miesto sú predvyplnené naposledy použitým miestom. Môžeš ich zmeniť. Na jedno miesto sa zmestí ľubovoľný počet fliaš. Uložiť môžeš aj bez miesta (nechaj výber regálu prázdny) a fľašu zaradiť neskôr. Regály vytvoríš v <em>Nastavenia</em>.</li>
 <li><strong>Z poľa do poľa:</strong> Po stave naplnenia kurzor skočí na regál, potom na úroveň, potom na miesto a nakoniec na tlačidlo <em>Uložiť</em>. Nič sa neuloží, kým naň neklepneš.</li>
@@ -323,7 +324,7 @@
 <li><strong>Jazyk:</strong> 25 jazykových variantov, vrátane nemčiny, angličtiny, angličtiny (US) a mnohých ďalších. <strong>Mena sa mení automaticky</strong> (švédčina → koruna, angličtina (US) → US $, angličtina (UK) → £). Príklad: keď prepnete na švédčinu, aplikácia prejde na SEK a opýta sa, či <strong>prepočítať všetky ceny dnešným kurzom Európskej centrálnej banky</strong> („OK“), alebo len zmeniť označenie („Zrušiť“). Pre RUB a UAH kurzy nie sú. Menu môžete kedykoľvek zmeniť ručne.</li>
 <li><strong>Konfety a zvuk pri pití:</strong> oboje, len konfety, alebo vypnuté.</li>
 <li><strong>Písmo:</strong> na výber je desať písiem.</li>
-<li><strong>Pri pridaní ihneď skenovať:</strong> <em>Zap. – fotoaparát sa spustí tlačidlom +</em> alebo <em>Vyp. – formulár vyplniť ručne</em>.</li>
+<li><strong>Pri pridaní ihneď skenovať:</strong> <em>Zapnuté – výber cez +</em> alebo <em>Vyp. – formulár vyplniť ručne</em>.</li>
 <li><strong>🖼️ Priradiť viac fotiek:</strong> vyberte viac obrázkov z knižnice fotiek alebo zo súborov a postupne ich priraďte svojim fľašiam (<em>Priradiť</em> alebo <em>Preskočiť</em>). Ak názov súboru zodpovedá niektorému ginu, je predvybraný; 📷 označuje giny, ktoré už fotku majú (nahradí sa). Tieto fotky sa neorezávajú a neposielajú sa do AI.</li>
 </ul>
 <h3>Úložisko</h3>
