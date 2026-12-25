@@ -27651,7 +27651,7 @@ async function tonightAsk() {
       seen.add(hit.w.id);
       picks.push({ hit, drink: cleanStr(p.drink, 80).trim(), garnish: cleanStr(p.garnish, 60).trim(), glass: cleanStr(p.glass, 40).trim(), why: cleanStr(p.why, 200).trim() });
     });
-    out.innerHTML = picks.length ? picks.slice(0, 3).map(x => '<div class="stats-card tonight-pick" onclick="closeModal(\'tonight-modal\');goToWine(\'' + x.hit.w.id + '\')"><div><span class="tp-name">' + esc(x.hit.w.name) + '</span>' + (x.hit.open ? '<span class="tp-tag" style="color:var(--gold)">' + esc(t('tn_open')) + '</span>' : '') + '</div><div class="tp-why" style="font-weight:700">' + esc([x.drink, x.garnish, x.glass].filter(Boolean).join(' · ')) + '</div><div class="tp-why">' + esc(x.why) + '</div></div>').join('')
+    out.innerHTML = picks.length ? picks.slice(0, 3).map(x => '<div class="stats-card tonight-pick" onclick="closeModal(\'tonight-modal\');goToWine(\'' + x.hit.w.id + '\')"><div><span class="tp-name">' + esc(x.hit.w.name) + '</span>' + (x.hit.open ? '<span class="tp-tag" style="color:var(--gold)">' + esc(t('tn_open')) + '</span>' : '') + '</div><div class="tp-why" style="font-weight:700">' + esc([x.drink, x.garnish, x.glass].filter(Boolean).join(' · ')) + '</div><div class="tp-why">' + esc(x.why) + '</div><button type="button" class="wine-btn primary" style="width:100%;margin-top:8px" onclick="event.stopPropagation();closeModal(\'tonight-modal\');drinkOne(\'' + x.hit.w.id + '\')">' + esc(t('btn_drink')) + '</button></div>').join('')
       : '<div class="stats-card" style="color:var(--text-muted);font-size:13px">' + esc(t('tn_none')) + '</div>';
   } catch (e) {
     out.innerHTML = '';
