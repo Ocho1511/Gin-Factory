@@ -3201,6 +3201,7 @@ async function scStart() {
       const resp = await fetch(SCAN_PROXY_URL + '/barcode', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ean }) });
       if (!resp.ok) throw new Error('http ' + resp.status);
       const d = await resp.json();
+      if (d.found && !kindAllowed(d.kind)) { showToast(t('kind_only')); return; }
       if (d.found) {   // der Weinfilter 'notWine' des Servers gilt hier nicht
         let name = cleanStr(d.name || d.brand || '', 200).trim();
         if (d.brand && d.name && !String(d.name).toLowerCase().includes(String(d.brand).toLowerCase())) name = cleanStr(d.brand + ' – ' + d.name, 200).trim();
@@ -23248,6 +23249,35 @@ const PROBE_I18N = {
 ['tp_list', 'tp_racks', 'tp_place', 'tp_booked', 'tp_empty']
   .forEach((k, i) => Object.keys(PROBE_I18N).forEach(l => { if (I18N[l]) I18N[l][k] = PROBE_I18N[l][i]; }));
 
+// Abweisung beim Scannen, wenn das Produkt weder Gin noch Tonic Water ist
+const KIND_ONLY_I18N = {
+  de: 'Das ist weder Gin noch Tonic Water – nicht übernommen.',
+  en: 'This is neither gin nor tonic water – not added.',
+  es: 'No es ginebra ni tónica: no se ha añadido.',
+  sv: 'Det här är varken gin eller tonic – inte tillagd.',
+  da: 'Det er hverken gin eller tonic – ikke tilføjet.',
+  fi: 'Tämä ei ole giniä eikä tonicia – ei lisätty.',
+  ru: 'Это не джин и не тоник — не добавлено.',
+  it: 'Non è né gin né acqua tonica: non aggiunto.',
+  fr: 'Ce n’est ni un gin ni un tonic : non ajouté.',
+  pl: 'To nie gin ani tonik – nie dodano.',
+  hu: 'Ez sem gin, sem tonik – nem került be.',
+  cs: 'To není gin ani tonik – nepřidáno.',
+  sk: 'Toto nie je gin ani tonik – nepridané.',
+  ro: 'Nu este nici gin, nici apă tonică – nu a fost adăugat.',
+  hr: 'Ovo nije ni gin ni tonik – nije dodano.',
+  pt: 'Não é gin nem água tónica – não foi adicionado.',
+  no: 'Dette er verken gin eller tonic – ikke lagt til.',
+  nl: 'Dit is geen gin of tonic – niet toegevoegd.',
+  el: 'Δεν είναι ούτε gin ούτε tonic – δεν προστέθηκε.',
+  uk: 'Це не джин і не тонік — не додано.',
+  ja: 'ジンでもトニックウォーターでもないため、追加しませんでした。',
+  ko: '진이나 토닉 워터가 아니어서 추가하지 않았어요.',
+  zh: '这既不是金酒也不是汤力水，未添加。',
+  hi: 'यह न जिन है, न टॉनिक वाटर – नहीं जोड़ा गया।'
+};
+Object.keys(KIND_ONLY_I18N).forEach(l => { if (I18N[l]) I18N[l].kind_only = KIND_ONLY_I18N[l]; });
+
 // Gültiger Einwilligungstext (ersetzt ai_consent aus den Sprachblöcken): nennt alles, was KI-Funktionen senden.
 // Ändert sich der Umfang erneut, auch AI_CONSENT_KEY hochzählen, damit neu gefragt wird.
 const AI_CONSENT_I18N = {
@@ -24603,10 +24633,13 @@ function findMatchingWine(info) {
 
 // Getränkeart: die KI meldet auf dem Etikett "art"; passt sie nicht zu dieser App, wird nachgefragt (nichts wird blockiert)
 const APP_KIND = 'gin';
+// Nur Gin und Tonic Water werden übernommen; ist die Art nicht erkennbar (leer), wird nicht abgewiesen
+const kindAllowed = a => !a || a === 'gin' || a === 'tonic';
 function scanKindOk(info) {
-  const a = String((info && info.art) || '').toLowerCase();
-  if (!a || a === APP_KIND || !['gin', 'whiskey', 'wine'].includes(a)) return true;
-  return confirm(t('kind_ask', { what: t('kind_' + a), app: t('kind_' + APP_KIND) }));
+  const a = String((info && info.art) || '').trim().toLowerCase();
+  if (!kindAllowed(a)) { showToast(t('kind_only')); return false; }
+  if (a === 'tonic') info.type = 'tonic';
+  return true;
 }
 async function handleDrinkScan(e) {
   const file = e.target.files[0];
@@ -25092,7 +25125,7 @@ function saveWine() {
 // ═══════════════════════════════════════
 // KI SCAN
 // ═══════════════════════════════════════
-const SCAN_SYSTEM = 'Du bist ein Gin-Etikett-Experte. Antworte NUR mit einem JSON-Objekt ohne Markdown-Backticks. Felder: name (Destillerie + Gin-Name), year (Abfüllungsjahr als Zahl oder null), type (rot = London Dry, plym = Plymouth, weiß = Old Tom, west = New Western/Contemporary, rosé = Pink/Fruchtgin/Flavoured/Sloe, sekt = Navy Strength, gene = Genever, barr = Barrel Aged, other = sonstiger Gin), region (Herkunftsregion oder null), land (Herkunftsland auf Deutsch, z.B. Frankreich, oder null), grape (wichtigste Botanicals, kommagetrennt, max. 5, oder null), abv ist der Alkoholgehalt in % vol. als Zahl oder null. Zusätzlich art (welche Art Getränk auf dem Etikett steht: gin, whiskey, wine oder other). Wenn etwas nicht erkennbar ist, nutze null.';
+const SCAN_SYSTEM = 'Du bist ein Gin-Etikett-Experte. Antworte NUR mit einem JSON-Objekt ohne Markdown-Backticks. Felder: name (Destillerie + Gin-Name), year (Abfüllungsjahr als Zahl oder null), type (rot = London Dry, plym = Plymouth, weiß = Old Tom, west = New Western/Contemporary, rosé = Pink/Fruchtgin/Flavoured/Sloe, sekt = Navy Strength, gene = Genever, barr = Barrel Aged, other = sonstiger Gin), region (Herkunftsregion oder null), land (Herkunftsland auf Deutsch, z.B. Frankreich, oder null), grape (wichtigste Botanicals, kommagetrennt, max. 5, oder null), abv ist der Alkoholgehalt in % vol. als Zahl oder null. Zusätzlich art (was auf dem Foto zu sehen ist: gin (auch Sloe Gin, Gin-Likör und Genever), tonic (Tonic Water), whiskey, wine, beer oder other für alles andere). Wenn etwas nicht erkennbar ist, nutze null.';
 const SCAN_BACK_HINT = ' Dir liegen zwei Fotos desselben Gins vor: zuerst die Vorderseite, dann die Rückseite des Etiketts. Werte beide gemeinsam aus und übernimm Angaben von beiden Seiten; auf der Rückseite stehen oft Botanicals, Alkoholgehalt und Herkunft. Widersprechen sich die Seiten, gilt die Angabe, die du sicherer lesen kannst.';
 const SCAN_BACK_FIELDS = ['f-name', 'f-year', 'f-type', 'f-region', 'f-country', 'f-grape', 'f-abv'];
 let scanFront = null;   // Vorderseite des letzten Etikett-Scans (Foto, Folge-Token, Stand der Felder), solange die Rückseite noch angeboten wird
@@ -25319,6 +25352,8 @@ async function scanBarcodeForWine0() {
     const d = await resp.json();
     if (tok !== formToken) return;
     if (!d.found) { showBarcodeMiss(true); return; }
+    if (!kindAllowed(d.kind)) { document.getElementById('f-ean').value = ''; showToast(t('kind_only')); return; }
+    if (d.kind === 'tonic') d.type = 'tonic';
     // Gin-Factory: der Server-Filter 'notWine' gilt nur für Wein und wird ignoriert
     let name = d.name || d.brand || '';
     if (d.brand && d.name && !d.name.toLowerCase().includes(d.brand.toLowerCase())) name = d.brand + ' – ' + d.name;
@@ -25390,7 +25425,7 @@ async function handleWishScan(e) {
       body: JSON.stringify({
         model: 'claude-sonnet-4-6',
         max_tokens: 1000,
-        system: 'Du bist ein Gin-Etikett-Experte. Antworte NUR mit einem JSON-Objekt ohne Markdown-Backticks. Felder: name (Destillerie + Gin-Name), year (Abfüllungsjahr als Zahl oder null), type (rot = London Dry, plym = Plymouth, weiß = Old Tom, west = New Western/Contemporary, rosé = Pink/Fruchtgin/Flavoured/Sloe, sekt = Navy Strength, gene = Genever, barr = Barrel Aged, other = sonstiger Gin), region (Herkunftsregion oder null), land (Herkunftsland auf Deutsch, z.B. Frankreich, oder null), grape (wichtigste Botanicals, kommagetrennt, max. 5, oder null). Zusätzlich art (welche Art Getränk auf dem Etikett steht: gin, whiskey, wine oder other). Wenn etwas nicht erkennbar ist, nutze null.',
+        system: 'Du bist ein Gin-Etikett-Experte. Antworte NUR mit einem JSON-Objekt ohne Markdown-Backticks. Felder: name (Destillerie + Gin-Name), year (Abfüllungsjahr als Zahl oder null), type (rot = London Dry, plym = Plymouth, weiß = Old Tom, west = New Western/Contemporary, rosé = Pink/Fruchtgin/Flavoured/Sloe, sekt = Navy Strength, gene = Genever, barr = Barrel Aged, other = sonstiger Gin), region (Herkunftsregion oder null), land (Herkunftsland auf Deutsch, z.B. Frankreich, oder null), grape (wichtigste Botanicals, kommagetrennt, max. 5, oder null). Zusätzlich art (was auf dem Foto zu sehen ist: gin (auch Sloe Gin, Gin-Likör und Genever), tonic (Tonic Water), whiskey, wine, beer oder other für alles andere). Wenn etwas nicht erkennbar ist, nutze null.',
         messages: [{ role: 'user', content: [
           { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: base64 } },
           { type: 'text', text: 'Analysiere dieses Gin-Etikett.' }
