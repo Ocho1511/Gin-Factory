@@ -25215,11 +25215,10 @@ function scanBackHide() {
   const b = document.getElementById('scan-back'); if (b) b.style.display = 'none';
 }
 function scanBackSkip() { scanBackHide(); fillFocus(); }
-// Nach dem Scan der Vorderseite: fehlen Botanicals, Alkoholgehalt, Region oder Land, wird die Rückseite angeboten (der Hinweis ist jederzeit wegklickbar)
+// Nach dem Scan der Vorderseite wird immer die Rückseite angeboten (der Hinweis ist jederzeit wegklickbar)
 function scanBackOffer(tok, base64, fuToken, info) {
   const g = id => document.getElementById(id);
   const snap = {}; SCAN_BACK_FIELDS.forEach(id => { snap[id] = g(id).value; });
-  if (snap['f-grape'] && snap['f-abv'] && snap['f-region'] && snap['f-country']) { scanBackHide(); return; }
   scanFront = { tok, b64: base64, token: fuToken || '', t: Date.now(), info: info || {}, snap };
   g('scan-back-free').style.display = fuToken ? 'block' : 'none';
   const b = g('scan-back'); b.style.display = 'block';
