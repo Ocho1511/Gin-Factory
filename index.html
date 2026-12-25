@@ -1759,8 +1759,7 @@ input[type="file"] { display: none; }
     <div class="form-group" id="serve-group">
       <label data-i18n="serve_title">Perfect Serve (Kräuter, Garnitur, Mischung)</label>
       <div class="serve-btns">
-        <button type="button" class="wine-btn" onclick="serveFill('rules')" data-i18n="serve_rules_btn">🌿 Regel-Empfehlung</button>
-        <button type="button" class="wine-btn primary" onclick="serveFill('ai')" data-i18n="serve_ai_btn">🤖 KI-Empfehlung</button>
+        <button type="button" class="wine-btn primary" onclick="serveFill()" data-i18n="serve_ai_btn">🤖 KI-Empfehlung</button>
       </div>
       <div id="serve-reco"></div>
       <input id="f-serve-garnish" type="text" oninput="serveRenderReco()" data-i18n-ph="serve_garnish_ph" placeholder="Kräuter und Garnitur, mit Komma getrennt">
@@ -25214,7 +25213,8 @@ function scanBackOffer(tok, base64, fuToken, info) {
 function scanBackMerge(sf, info) {
   if (!info || typeof info !== 'object') return 0;
   const g = id => document.getElementById(id), snap = sf.snap; let n = 0;
-  const put = (id, v) => { v = v == null ? '' : String(v).trim(); if (!v || g(id).value !== '' || snap[id] !== '') return; g(id).value = v; n++; };
+  // auch Werte, die nur das Nachschlagen nach dem Scan eingetragen hat (sf.looked), darf die Rückseite ersetzen: sie liest genauer
+  const put = (id, v) => { v = v == null ? '' : String(v).trim(); if (!v || snap[id] !== '' || (g(id).value !== '' && g(id).value !== (sf.looked || {})[id])) return; g(id).value = v; n++; };
   put('f-name', info.name);
   put('f-region', info.region);
   put('f-country', info.land);
@@ -25270,8 +25270,8 @@ async function handleScanBack(e) {
   }
 }
 async function handleScan(e) { const ok = await handleScan0(e); if (!scanFront) fillFocus(); if (ok) autoLookupAfterScan(); }   // wird die Rückseite angeboten, bleibt der Hinweis sichtbar
-// Nach dem Etikett-Scan Preis und Bild nachschlagen (abschaltbar, ein weiterer KI-Aufruf). Ist die Rückseite noch angeboten,
-// bleiben die übrigen Felder leer: die liest die Rückseite genauer als die Websuche.
+// Nach dem Etikett-Scan Preis, Bild und fehlende Angaben nachschlagen (abschaltbar, ein weiterer KI-Aufruf).
+// Ist die Rückseite noch angeboten, merkt sich die App die nachgeschlagenen Werte: ein Foto der Rückseite darf sie ersetzen.
 async function autoLookupAfterScan() {
   const g = id => document.getElementById(id), tok = formToken;
   const name = g('f-name').value.trim(), year = g('f-year').value.trim();
@@ -25283,10 +25283,10 @@ async function autoLookupAfterScan() {
   try {
     const info = await lookupWineData(name, year);
     if (tok !== formToken || !info) return;
-    if (!scanFront) {
-      setIfEmpty('f-region', info.region); setIfEmpty('f-country', info.land);
-      setIfEmpty('f-grape', info.grape); setIfEmpty('f-abv', info.abv);
-    }
+    const empty = ['f-region', 'f-country', 'f-grape', 'f-abv'].filter(id => g(id).value === '');
+    setIfEmpty('f-region', info.region); setIfEmpty('f-country', info.land);
+    setIfEmpty('f-grape', info.grape); setIfEmpty('f-abv', info.abv);
+    if (scanFront) { scanFront.looked = {}; empty.forEach(id => { if (g(id).value !== '') scanFront.looked[id] = g(id).value; }); }
     if (info.price != null) { setIfEmpty('f-price', info.price); showToast(t('toast_price_ok', { p: fmtMoney(Math.round(info.price)) })); }
     if (g('f-photo').value) return;   // das eigene Foto der Flasche bleibt
     const img = await resolveWineImage(info);
@@ -27659,51 +27659,6 @@ async function tonightAsk() {
 const SERVE_ING = { lime: 1, lemon: 1, grapefruit: 1, orange: 1, cucumber: 1, rosemary: 1, thyme: 1, basil: 1, mint: 1, sage: 1, lavender: 1, rose: 1,
   pinkpepper: 1, cinnamon: 1, staranise: 1, juniper: 1, strawberry: 1, raspberry: 1, ginger: 1, cardamom: 1 };
 function ingName(id) { return t('ing_' + id); }
-// ---- Tonic-Stile: Schlüsselwörter zum Erkennen eigener Tonics (Name/Begründung: I18N tonic_<id>_n / tonic_<id>_why) ----
-const SERVE_TONIC = {
-  classic: { kw: ['indian', 'classic', 'original', 'premium'] },
-  light: { kw: ['light', 'slim', 'zero', 'mild'] },
-  med: { kw: ['mediterr'] },
-  elder: { kw: ['elder', 'holunder'] },
-  ginger: { kw: ['ginger', 'ingwer', 'spice'] },
-  pink: { kw: ['pink', 'grapefruit', 'rosa'] },
-  citrus: { kw: ['citrus', 'zitrus', 'lemon', 'bitter lemon'] }
-};
-// ---- Regeln: Stichwort in Botanicals/Name -> Tonic-Stile und Garnitur ----
-const SERVE_RULES = [
-  [/wacholder|juniper/i, { t: ['classic'], g: ['lime', 'rosemary'] }],
-  [/zitr|citrus|lemon|orange|bergamot|limette|lime|pomelo|grapefruit/i, { t: ['citrus', 'med'], g: ['grapefruit', 'thyme'] }],
-  [/gurke|cucumber/i, { t: ['light'], g: ['cucumber', 'mint'] }],
-  [/\brose|rosen|hibiscus|bl[üu]te|flower|holunder|elder|lavendel|lavender|veilchen|violet/i, { t: ['elder', 'light'], g: ['rose', 'lavender'] }],
-  [/pfeffer|pepper|ingwer|ginger|zimt|cinnamon|kardamom|cardamom|koriander|coriander|nelke|clove|muskat/i, { t: ['ginger', 'classic'], g: ['pinkpepper', 'cinnamon', 'orange'] }],
-  [/beere|berry|schlehe|sloe|himbeere|raspberry|erdbeere|strawberry|frucht|fruit|cassis/i, { t: ['pink', 'light'], g: ['strawberry', 'basil'] }],
-  [/kr[äa]uter|herb|basilikum|basil|thymian|thyme|rosmarin|rosemary|salbei|sage|minze|mint|oregano|dill|estragon/i, { t: ['med'], g: ['rosemary', 'thyme', 'basil'] }],
-  [/lakritz|licorice|liquorice|anis|fenchel|fennel/i, { t: ['classic'], g: ['staranise'] }]
-];
-function serveByRules(g) {
-  const text = [g.name, g.grape, g.region].filter(Boolean).join(' ');
-  const tonics = [], garn = [];
-  SERVE_RULES.forEach(([re, eff]) => {
-    if (re.test(text)) {
-      eff.t.forEach(x => { if (!tonics.includes(x)) tonics.push(x); });
-      eff.g.forEach(x => { if (!garn.includes(x)) garn.push(x); });
-    }
-  });
-  let ratio = '1:2';
-  if (styleFam(g.type) === 'sekt') { ratio = serveLang() === 'de' ? '1:1,5' : '1:1.5'; if (!tonics.includes('classic')) tonics.unshift('classic'); }
-  if (styleFam(g.type) === 'weiß') { if (!tonics.includes('light')) tonics.unshift('light'); if (!garn.includes('lemon')) garn.unshift('lemon'); }
-  if (styleFam(g.type) === 'rosé') { if (!tonics.includes('pink')) tonics.unshift('pink'); if (!tonics.includes('light')) tonics.push('light'); }
-  if (!tonics.length) tonics.push('classic');
-  if (!garn.length) garn.push('lime', 'rosemary');
-  if (tonics.length < 2) tonics.push(tonics.includes('classic') ? 'light' : 'classic');
-  const mine = tonicNames();
-  const tips = tonics.slice(0, 3).map(id => {
-    const d = SERVE_TONIC[id];
-    const bar = mine.find(n => d.kw.some(k => n.toLowerCase().includes(k)));
-    return { n: bar || t('tonic_' + id + '_n'), why: t('tonic_' + id + '_why'), inBar: !!bar };
-  });
-  return { tips, garnish: garn.slice(0, 4).map(ingName), ratio, glass: sx('glass_copa'), ice: sx('ice_big') };
-}
 async function aiServe(g) {
   const mine = tonicNames();
   const lang = aiLangName();
@@ -27806,19 +27761,15 @@ function serveApply(r, src) {
   serveRenderReco();
   showToast(sx('applied'));
 }
-async function serveFill(mode) {
+async function serveFill() {
   const g = serveGinFromForm();
   if (!g.name) { showToast(sx('need_name')); return; }
   if (g.type === 'tonic') return;
-  if (mode === 'ai') {
-    showToast(sx('busy'));
-    let r = null;
-    try { r = await aiServe(g); } catch (e) { if (e && (e.noCredits || e.noConsent)) return; }
-    if (!r) { showToast(sx('none')); return; }
-    serveApply(r, 'ai');
-  } else {
-    serveApply(serveByRules(g), 'rules');
-  }
+  showToast(sx('busy'));
+  let r = null;
+  try { r = await aiServe(g); } catch (e) { if (e && (e.noCredits || e.noConsent)) return; }
+  if (!r) { showToast(sx('none')); return; }
+  serveApply(r, 'ai');
 }
 function serveSetFav(i) {
   const x = serveTips[i];
