@@ -24279,7 +24279,7 @@ function renderKeller() {
 
   const el = document.getElementById('wine-list');
   if (!list.length) {
-    el.innerHTML = `<div class="empty-state"><div class="icon">${ginIco()}</div><p>${t('empty_keller')}</p></div>`;
+    el.innerHTML = `<div class="empty-state"><div class="icon">${ginBottle('height="170" width="85"', 'E')}</div><p>${t('empty_keller')}</p></div>`;
     return;
   }
 
@@ -27559,7 +27559,35 @@ document.addEventListener('visibilitychange', () => {
    Texte in diesem Block: Deutsch und Englisch (andere Sprachen zeigen Englisch)
 ═══════════════════════════════════════ */
 // Funktion statt const: wird schon beim ersten Rendern gebraucht (const waere dort noch nicht initialisiert)
-function ginIco() { return '<svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true" style="display:inline-block;vertical-align:-.15em"><defs><linearGradient id="glI" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9dde8"/><stop offset=".3" stop-color="#f6fbfd"/><stop offset=".68" stop-color="#d3e5ee"/><stop offset="1" stop-color="#a9c3d3"/></linearGradient><linearGradient id="lqI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f0" stop-opacity=".75"/><stop offset="1" stop-color="#7fb7cf" stop-opacity=".85"/></linearGradient><linearGradient id="lbI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d4a7c"/><stop offset="1" stop-color="#14213b"/></linearGradient><linearGradient id="ckI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c08a"/><stop offset="1" stop-color="#b78650"/></linearGradient><clipPath id="bdI"><path d="M13.4 5.8h5.2v6.4c0 1.8 4.2 2.6 4.2 6.6v7.8a3 3 0 0 1-3 3H12.2a3 3 0 0 1-3-3v-7.8c0-4 4.2-4.8 4.2-6.6z"/></clipPath></defs><ellipse cx="16" cy="30.7" rx="7.6" ry="1" fill="#000" opacity=".28"/><path d="M13.4 5.8h5.2v6.4c0 1.8 4.2 2.6 4.2 6.6v7.8a3 3 0 0 1-3 3H12.2a3 3 0 0 1-3-3v-7.8c0-4 4.2-4.8 4.2-6.6z" fill="url(#glI)"/><g clip-path="url(#bdI)"><rect x="7" y="14.5" width="18" height="17" fill="url(#lqI)"/></g><rect x="9.2" y="17.8" width="13.6" height="8.6" fill="url(#lbI)"/><rect x="10.1" y="18.7" width="11.8" height="6.8" rx=".6" fill="none" stroke="#e9c46a" stroke-width=".55"/><path d="M11.4 21.5q1.3-1.5 2.6 0t2.6 0t2.6 0t1.3 0" stroke="#f1d27f" stroke-width=".9" fill="none" stroke-linecap="round"/><rect x="12.4" y="23.4" width="7.2" height="1" rx=".5" fill="#f4efe0"/><rect x="12.5" y="1.6" width="7" height="4.6" rx="1.3" fill="url(#ckI)"/><rect x="13" y="5.5" width="6" height="1.5" rx=".4" fill="#14213b"/><path d="M11 19.4v6.4" stroke="#fff" stroke-opacity=".75" stroke-width="1.1" stroke-linecap="round"/><path d="M14.6 8.2v2.8" stroke="#fff" stroke-opacity=".7" stroke-width=".9" stroke-linecap="round"/></svg>'; }
+// Gezeichnete Gin-Flasche (Korken, Halsbanderole, dickes Glas, Papieretikett mit Wacholderzweig).
+// k hält die Verlaufs-Namen je Größe getrennt: ein Verlauf in einem ausgeblendeten Bereich würde sonst die anderen leer lassen.
+function ginBottle(size, k) {
+  const body = 'M32 22H48V46C48 58 65 59 65 75V144Q65 153 56 153H24Q15 153 15 144V75C15 59 32 58 32 46Z';
+  const berry = (x, y) => '<circle cx="' + x + '" cy="' + y + '" r="2.7" fill="#2f4270"/><circle cx="' + (x - .9) + '" cy="' + (y - .9) + '" r=".8" fill="#aab9de"/>';
+  const stop = (o, c, a) => '<stop offset="' + o + '" stop-color="' + c + '" stop-opacity="' + (a == null ? 1 : a) + '"/>';
+  const grad = (id, stops) => '<linearGradient id="' + id + k + '" x1="0" y1="0" x2="1" y2="0">' + stops + '</linearGradient>';
+  return '<svg viewBox="0 0 80 160" ' + size + ' aria-hidden="true" style="display:inline-block;vertical-align:-.15em"><defs>'
+    + grad('gbG', stop(0, '#2e6a6c') + stop(.14, '#8fc4c2') + stop(.34, '#e3f4f2') + stop(.68, '#9fcfcc') + stop(.9, '#4c8a8b') + stop(1, '#2b5f62'))
+    + grad('gbC', stop(0, '#6e4a26') + stop(.3, '#d2a36a') + stop(.55, '#b98a52') + stop(1, '#5f3f20'))
+    + grad('gbS', stop(0, '#0c1830') + stop(.35, '#35528a') + stop(1, '#0c1830'))
+    + grad('gbP', stop(0, '#cbbd99') + stop(.3, '#f8f1dd') + stop(.75, '#efe5ca') + stop(1, '#b7a983'))
+    + '<clipPath id="gbB' + k + '"><path d="' + body + '"/></clipPath></defs>'
+    + '<ellipse cx="40" cy="154.5" rx="31" ry="4" fill="#000" opacity=".35"/>'
+    + '<path d="' + body + '" fill="url(#gbG' + k + ')"/>'
+    + '<g clip-path="url(#gbB' + k + ')"><rect x="10" y="62" width="60" height="100" fill="#3f8f92" opacity=".22"/><path d="M10 62Q40 66 70 62" stroke="#fff" stroke-opacity=".6" stroke-width=".8" fill="none"/><rect x="10" y="144" width="60" height="12" fill="#1d4a4e" opacity=".55"/><path d="M19 146Q40 151 61 146" stroke="#dff6f4" stroke-opacity=".7" stroke-width="1.2" fill="none"/></g>'
+    + '<path d="' + body + '" fill="none" stroke="#d6efed" stroke-opacity=".55" stroke-width=".8"/>'
+    + '<rect x="30" y="18" width="20" height="5.5" rx="2" fill="url(#gbG' + k + ')" stroke="#d6efed" stroke-opacity=".6" stroke-width=".6"/>'
+    + '<rect x="31" y="4" width="18" height="14.5" rx="2.5" fill="url(#gbC' + k + ')"/><path d="M33 8h14M33 12h9" stroke="#000" stroke-opacity=".18" stroke-width=".7"/>'
+    + '<rect x="31.5" y="23.5" width="17" height="14" fill="url(#gbS' + k + ')"/><path d="M31.5 27h17M31.5 34h17" stroke="#d8b768" stroke-width=".9"/>'
+    + '<rect x="19" y="83" width="42" height="52" rx="2" fill="url(#gbP' + k + ')"/><rect x="21.5" y="85.5" width="37" height="47" rx="1" fill="none" stroke="#a9874a" stroke-width=".8"/>'
+    + '<path d="M29 105Q40 101 52 91M34 103l-3-6M37 101.5l1-7M42 99l-2-7M45 97l3-6M36 102l2 5M44 98l4 4" stroke="#3f6b4a" stroke-width="1.1" fill="none" stroke-linecap="round"/>'
+    + berry(33, 104.5) + berry(47, 100.5) + berry(40.5, 105.5)
+    + '<text x="40" y="121" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" letter-spacing="1" fill="#14213b">GIN</text>'
+    + '<path d="M28 124.5h24" stroke="#a9874a" stroke-width=".7"/><text x="40" y="130" text-anchor="middle" font-family="Georgia, serif" font-size="4.2" letter-spacing=".8" fill="#5b4a26">LONDON DRY</text>'
+    + '<path d="M21.5 76V141" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round"/><path d="M59 80V138" stroke="#fff" stroke-opacity=".3" stroke-width="1.4" stroke-linecap="round"/><path d="M36 40V47" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>'
+    + '</svg>';
+}
+function ginIco() { return ginBottle('width="1em" height="1.25em"', 'I'); }
 // Alle Sprachtexte der Perfect-Serve-/Rezept-/Glas-Funktionen stehen in I18N (Schlüssel sx_*, ing_*, tonic_*, rec_*, glass_*).
 function sx(k, vars) { return t('sx_' + k, vars); }
 // Nur noch für das Suchwort 'Glas Gin' und den Dezimaltrenner; alle Sprachtexte kommen aus t().
